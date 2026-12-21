@@ -1,0 +1,10 @@
+{
+  "name": "gibraltar-reclaimed",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/your-town/:slug", "destination": "/api/page?lang=en&slug=:slug" },
+    { "source": "/your-town/:slug/", "destination": "/api/page?lang=en&slug=:slug" },
+    { "source": "/es/tu-pueblo/:slug", "destination": "/api/page?lang=es&slug=:slug" },
+    { "source": "/es/tu-pueblo/:slug/", "destination": "/api/page?lang=es&slug=:slug" },
+    { "source": "/og/town/:v/:lang(en|es)/:code(\\d{5}).jpg", "destination": "/api/og?lang=:lang&code=:code" }
+  ],
+  "functions": {
+    "api/page.js": { "memory": 512, "maxDuration": 10, "includeFiles": "{index.html,es/index.html,data/muni.json}" },
+    "api/og.js": { "memory": 1024, "maxDuration": 10, "includeFiles": "{data/muni.json,data/geo/**,api/_lib/fonts/**}" }
+  },
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+    ] },
+    { "source": "/app.js", "headers": [ { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" } ] },
+    { "source": "/img/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=2592000, s-maxage=31536000" } ] },
+    { "source": "/og/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=86400, s-maxage=31536000" } ] },
+    { "source": "/data/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=86400, s-maxage=31536000" } ] }
+  ]
+}

@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--META--><title>¿Y si Gibraltar no dejara de crecer?</title>
+<meta name="description" content="Compara Gibraltar con cualquiera de los 8.132 municipios de España.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://gibraltarreclaimed.com/es/comparar"><link rel="alternate" hreflang="en" href="https://gibraltarreclaimed.com/compare"><link rel="alternate" hreflang="es" href="https://gibraltarreclaimed.com/es/comparar">
+<meta property="og:site_name" content="Gibraltar Reclaimed"><meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:locale:alternate" content="en_GB">
+<meta property="og:url" content="https://gibraltarreclaimed.com/es/comparar"><meta property="og:title" content="¿Y si Gibraltar no dejara de crecer?"><meta property="og:description" content="Compara Gibraltar con cualquiera de los 8.132 municipios de España.">
+<meta property="og:image" content="https://gibraltarreclaimed.com/og/compare-es.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="Compara Gibraltar con cualquiera de los 8.132 municipios de España.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="¿Y si Gibraltar no dejara de crecer?"><meta name="twitter:description" content="Compara Gibraltar con cualquiera de los 8.132 municipios de España."><meta name="twitter:image" content="https://gibraltarreclaimed.com/og/compare-es.jpg"><meta name="twitter:image:alt" content="Compara Gibraltar con cualquiera de los 8.132 municipios de España."><!--/META-->
+<meta name="google-site-verification" content="ywvMxLHQkHlkcXJhYtnGTL7I32B9rlmFDKEpBjNYJhs">
+<meta name="gr-contact" content="privacy@gibraltarreclaimed.com">
+<meta name="gr-root" content="/"><meta name="gr-dist" content="1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#061433">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{if(localStorage.getItem('gr_consent')==='granted')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}</script>
+<meta name="gr-consent" content="1">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WJW98F7D');</script>
+<link rel="preload" as="script" href="/app.js?v=55794b97fb"><link rel="preload" as="image" href="/img/lo/rock.webp" type="image/webp" fetchpriority="high"><link rel="preload" as="image" href="/img/lo/bay.webp" type="image/webp"><link rel="preload" as="image" href="/img/lo/strait.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b2457;--deep:#071a40;--ink:#f2f6fc;--dim:rgba(242,246,252,.84);--red:#e8312a;--line:rgba(242,246,252,.28);--ui:"IBM Plex Sans Condensed",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip}
+body{font:16px/1.45 var(--ui);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sh{text-shadow:0 1px 2px rgba(4,14,36,.9),0 0 18px rgba(4,14,36,.75)}
+
+</style>
+<style>
+canvas#map,canvas#fx{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block}
+#fx{pointer-events:none;z-index:3}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.pl{position:absolute;left:0;top:0;white-space:nowrap;font:600 15px/1 var(--ui);color:var(--ink);transition:opacity .25s;display:flex;align-items:center;gap:6px;text-shadow:0 1px 2px #061433,0 0 10px #061433}
+.pl i{width:7px;height:7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px rgba(6,20,51,.7);flex:none}
+.pl b{display:none}
+.pl.reached i{background:var(--red);box-shadow:0 0 0 2px var(--ink)}
+.pl.dot span{display:none}
+.pl span{position:relative}
+.pl.reached span::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:3px;margin-top:-1px;background:var(--red);transform-origin:left;animation:strike .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes strike{from{transform:scaleX(0)}to{transform:none}}
+.pl.big{font:600 13px/1 var(--ui);letter-spacing:.24em;text-transform:uppercase;opacity:.7}.pl.big i{display:none}
+.pl.sea{font:italic 400 13px/1 var(--ui);opacity:.75}.pl.sea i{display:none}
+#scrim{position:fixed;inset:0;pointer-events:none;z-index:2;background:linear-gradient(180deg,rgba(6,20,51,.82) 0,rgba(6,20,51,.35) 30%,rgba(6,20,51,0) 46%,rgba(6,20,51,0) 62%,rgba(6,20,51,.9) 100%)}
+</style>
+<style>
+#arch{position:fixed;inset:0;pointer-events:none;background:var(--bg);opacity:0;z-index:2}
+#arch figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .5s}
+#arch .ph{position:absolute;inset:0;overflow:hidden}
+#arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(.92);will-change:transform}
+#arch .ph::after{content:"";position:absolute;inset:0;z-index:1;background:#0d3a8f;mix-blend-mode:screen}
+#arch .ph::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(7,26,64,.9) 0,rgba(7,26,64,.35) 34%,rgba(7,26,64,.05) 55%,rgba(7,26,64,.92) 100%)}
+#arch figcaption{position:absolute;right:16px;bottom:calc(204px + env(safe-area-inset-bottom));z-index:3;font:400 11px/1.3 var(--ui);color:rgba(242,246,252,.62);max-width:62%;text-align:right}
+@media(min-width:900px){#arch figcaption{right:48px;bottom:150px;max-width:36vw}}
+</style>
+<style>
+#top{position:fixed;left:0;right:0;top:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;pointer-events:none}
+#brand{white-space:nowrap;flex:none;font:700 13px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+#dirs{pointer-events:auto;display:flex;border:1px solid var(--line)}
+#dirs button{all:unset;cursor:pointer;font:600 14px/1 var(--ui);padding:10px 12px;color:var(--dim)}
+#dirs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#dirs button:focus-visible{outline:2px solid var(--red)}
+#head{position:fixed;left:16px;right:16px;top:46px;z-index:5;pointer-events:none}
+#yrrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#yr{font:700 clamp(76px,25vw,190px)/.8 var(--ui);letter-spacing:-.035em;font-variant-numeric:tabular-nums;transition:font-size .4s}
+#tr{display:flex;align-items:center;gap:10px}
+#htag{font:700 13px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--red);border:1.5px solid var(--red);padding:8px 8px 7px;background:rgba(6,20,51,.6);opacity:0;transition:opacity .3s}
+#bigstamp{position:fixed;left:50%;top:50%;z-index:5;pointer-events:none;text-align:center;opacity:0;width:min(92vw,820px)}
+#bigstamp b{display:inline-block;font:600 clamp(30px,10.5vw,88px)/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red);border:clamp(4px,1.2vw,8px) solid var(--red);padding:.18em .32em .14em;background:rgba(6,20,51,.55)}
+#bigstamp span{display:block;margin-top:30px;font:600 18px/1.3 var(--ui);color:var(--ink)}
+body.end #yr{font-size:clamp(56px,16vw,120px)}
+#story{margin-top:16px;max-width:560px;transition:opacity .2s}
+#sh{margin:0;font:700 clamp(28px,7.4vw,52px)/1.02 var(--ui);letter-spacing:-.01em;text-wrap:balance}
+#sb{margin:10px 0 0;font:500 19px/1.35 var(--ui);color:var(--ink);max-width:40ch;text-wrap:pretty}
+@media(min-width:900px){#head{left:48px;top:64px;right:auto;width:min(620px,44vw)}#top{padding:18px 48px}}
+</style>
+<style>
+#evid{position:fixed;left:16px;right:16px;bottom:calc(206px + env(safe-area-inset-bottom));z-index:4;pointer-events:none;opacity:0}
+#evhd{margin-bottom:12px}
+#evn{font:600 17px/1.15 var(--ui)}#evn b{font:700 46px/.95 var(--ui);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-right:6px}
+#tick{margin-top:8px;font:500 15px/1.35 var(--ui);color:var(--dim);min-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tick b{color:var(--ink);font-weight:700}
+#pitches{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
+.pt{aspect-ratio:3/2;border:1px solid rgba(242,246,252,.2);position:relative}
+.pt::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid;border-color:inherit}
+.pt.on{border-color:var(--ink);background:rgba(242,246,252,.14)}
+.pt.fresh{border-color:var(--red);background:rgba(232,49,42,.55);animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:scale(.1) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.pt.prop{border:1px dashed var(--red);background:none}
+@media(min-width:900px){#evid{left:auto;right:48px;width:min(660px,46vw);bottom:150px}#pitches{grid-template-columns:repeat(24,minmax(0,1fr))}#evn b{font-size:64px}}
+</style>
+<style>
+#hook{position:fixed;left:16px;right:16px;top:58px;z-index:5;pointer-events:none}
+#hook h1{margin:0;font:700 clamp(50px,14.5vw,132px)/.9 var(--ui);letter-spacing:-.025em;max-width:10.5ch;text-wrap:balance}
+#hook h1 em{font-style:normal;color:var(--red)}
+#hook p{margin:14px 0 0;font:500 18px/1.35 var(--ui)}
+#hook .cue{margin-top:16px;font:600 14px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+@media(min-width:900px){#hook{left:48px;top:88px;right:auto;width:46vw}}
+</style>
+<style>
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:0 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(7,26,64,0),rgba(7,26,64,.92) 22%)}
+#dockin{max-width:1344px;margin:0 auto;padding-top:18px}
+#track{position:relative;height:30px;cursor:pointer;touch-action:none}
+#track::before{content:"";position:absolute;left:0;right:0;top:14px;height:2px;background:var(--line)}
+#fill{position:absolute;left:0;top:14px;height:2px;background:var(--red);width:0}
+#thumb{position:absolute;top:7px;width:16px;height:16px;margin-left:-8px;background:var(--red);border:2px solid var(--ink)}
+.tk{position:absolute;top:10px;width:1px;height:10px;background:var(--line)}
+.tk.on{background:var(--ink)}
+#tl{display:none;position:absolute;left:0;right:0;top:-4px;justify-content:space-between;font:500 10px/1 var(--mono);color:var(--dim);pointer-events:none}
+#row{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:8px}
+#area{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
+#ar{font:700 30px/1 var(--ui);font-variant-numeric:tabular-nums;white-space:nowrap}
+#aru{font:500 16px/1 var(--ui);color:var(--dim)}
+#ar.long{font-size:22px}
+#row>div:first-child{flex:1 1 auto;min-width:0}
+#ark{font:500 14px/1.3 var(--ui);color:var(--dim);margin-top:4px}
+#acts{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+#btns{display:flex;gap:6px}
+#send{all:unset;cursor:pointer;position:relative;display:flex;align-items:center;gap:9px;background:var(--red);color:#fff;font:700 16px/1 var(--ui);padding:0 18px 0 15px;height:52px;white-space:nowrap}
+#cn{position:absolute;right:-9px;top:-11px;min-width:26px;height:26px;padding:0 6px;box-sizing:border-box;border-radius:13px;background:var(--ink);color:var(--red);font:700 14px/26px var(--ui);text-align:center;font-style:normal;box-shadow:0 0 0 2px var(--red)}
+#send svg{width:19px;height:19px}
+#wa{all:unset;cursor:pointer;width:50px;height:50px;display:grid;place-items:center;background:#25d366;color:#06301a}
+#wa svg{width:24px;height:24px}
+#send:focus-visible,#wa:focus-visible,#track:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#cnt{font:500 14px/1.2 var(--ui);color:var(--ink);text-align:right}
+#cnt b{font-weight:700}
+#meter{min-width:0;flex:1 1 auto}
+#hl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@keyframes nudge{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
+#send.pulse{animation:nudge .6s ease}
+@media(min-width:900px){#dock{padding:0 48px 18px}#ar{font-size:36px}}
+@media(max-width:600px){
+ #row{flex-direction:column;align-items:stretch;gap:10px;margin-top:4px}
+ #meter{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+ #ark{margin:0}
+ #acts{align-items:stretch}
+ #btns{width:100%}
+ #send{flex:1;justify-content:center}
+ #cnt{text-align:center}
+ #brand{font-size:11px;letter-spacing:.06em}
+ #htag{font-size:12px;padding:7px 6px 6px}
+}
+</style>
+<style>
+#end{position:relative;z-index:7;background:var(--bg);padding:64px 16px 120px;border-top:2px solid var(--red)}
+#end .wrap{max-width:980px;margin:0 auto}
+#end h2{font:700 clamp(46px,12vw,112px)/.92 var(--ui);letter-spacing:-.025em;margin:0 0 18px}
+#end h3{font:700 26px/1.15 var(--ui);margin:56px 0 14px}
+#end p{max-width:62ch;color:var(--dim);font-size:17px}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:1.5px solid var(--ink);font:700 16px/1 var(--ui);margin:8px 8px 0 0}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#town{display:grid;gap:14px;max-width:640px}
+#town label{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+#town select{font:600 18px/1.2 var(--ui);padding:12px 14px;background:var(--deep);color:var(--ink);border:1.5px solid var(--line);min-height:50px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;font:500 15px/1.2 var(--ui)}
+.bar div{height:12px;background:var(--line)}
+.bar div i{display:block;height:100%;background:var(--ink)}
+.bar.g div i{background:var(--red)}
+#tres{font:700 clamp(26px,6vw,40px)/1.1 var(--ui)}
+#tres b{color:var(--red);font-weight:inherit}
+.moments{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.moments button{all:unset;cursor:pointer;border:1.5px solid var(--line);padding:14px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.moments button:hover{border-color:var(--ink)}
+.moments button b{font:700 34px/1 var(--ui)}
+.moments button span{font:500 14px/1.25 var(--ui);color:var(--dim)}
+.moments button:focus-visible{outline:2px solid var(--ink)}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font:600 16px/1.4 var(--ui);min-height:32px}
+details li{margin:6px 0;color:var(--dim);font-size:15px}
+.note{font-size:14px;color:var(--dim)}
+</style>
+<style>
+#sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(4,12,30,.72);align-items:flex-end;justify-content:center}
+#sheet.open{display:flex}
+#sh-in{width:min(540px,100%);max-height:94vh;overflow:auto;background:var(--deep);color:var(--ink);border-top:3px solid var(--red);padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:700px){#sheet{align-items:center}}
+#sh-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#sh-top h2{margin:0;font:700 20px/1.2 var(--ui)}
+#close{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line)}
+#prev{display:block;margin:0 auto;max-height:50vh;max-width:100%}
+#fmt{display:flex;gap:6px;justify-content:center;margin:12px 0}
+#fmt button{all:unset;cursor:pointer;padding:9px 12px;border:1px solid var(--line);font:600 12px/1 var(--mono)}
+#fmt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#sh-text{font:500 16px/1.4 var(--ui);border:1px solid var(--line);padding:12px;margin:0 0 12px}
+#targets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#targets a,#targets button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 12px/1.1 var(--ui);text-align:center;padding:6px 0}
+#targets i{width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--line);font-style:normal}
+#targets svg{width:24px;height:24px}
+#targets .w i{background:#25d366;color:#06301a;border-color:#25d366}
+#sh-count{margin-top:14px;display:flex;justify-content:space-between;font:500 12px/1.35 var(--ui);color:var(--dim);border-top:1px solid var(--line);padding-top:12px;gap:12px}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font:600 14px/1 var(--ui);padding:12px 16px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+#load{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;place-items:center;font:500 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);transition:opacity .4s}
+#load.done{opacity:0;pointer-events:none}
+</style>
+<style>
+#sh .kn{display:inline-block;color:var(--red);font-size:1.45em;line-height:.8;font-variant-numeric:tabular-nums;animation:knin .6s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes knin{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+#srcd{margin-top:10px;pointer-events:auto;max-width:44ch}
+#srcd summary{cursor:pointer;font:600 13px/1.2 var(--ui);color:var(--dim);list-style:none;display:inline-block;padding:6px 0;border-bottom:1px solid var(--line)}
+#srcd summary::-webkit-details-marker{display:none}
+#srcd summary::before{content:"+ ";}
+#srcd[open] summary::before{content:"− ";}
+#srcd p{margin:8px 0 0;padding:10px 12px;background:rgba(6,20,51,.92);font:400 14px/1.4 var(--ui);color:var(--ink)}
+#srcd a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+#yr.rng{font-size:clamp(60px,17vw,150px)}
+#arp{font:600 16px/1 var(--ui);margin-right:6px}
+#cn,#cnt,#sh-n{display:none!important}
+.pt.base{border-color:rgba(242,246,252,.34);background:rgba(242,246,252,.07)}
+.pt.base.on{border-color:var(--red)}
+#pitches{grid-template-columns:repeat(34,minmax(0,1fr));gap:2px}
+#pitches .pt{aspect-ratio:3/2;min-height:0;height:auto}
+.pt.on{border-color:var(--red);background:rgba(232,49,42,.8)}
+.pt::after{display:none}
+#evn b{font:700 88px/.9 var(--ui);color:var(--red);letter-spacing:-.03em;margin-right:8px}
+#evn span{font:600 20px/1 var(--ui)}
+#leg{display:flex;justify-content:space-between;margin-top:8px;font:600 14px/1.2 var(--ui);color:var(--dim)}
+#leg .l2{color:var(--ink)}
+#leg span::before{content:"";display:inline-block;width:12px;height:8px;margin-right:6px;border:1px solid rgba(242,246,252,.5);vertical-align:1px}
+#leg .l2::before{background:var(--red);border-color:var(--red)}
+@media(min-width:900px){#pitches{grid-template-columns:repeat(44,minmax(0,1fr))}#evn b{font-size:120px}}
+#evn{display:flex;align-items:baseline;flex-wrap:wrap}
+@media(max-width:599px){body.proj #brand{display:none}}
+#bigstamp b{max-width:88vw}
+#evid{bottom:calc(214px + env(safe-area-inset-bottom))}
+#evhd{margin-bottom:10px}
+@media(min-width:900px){#evid{bottom:120px}}
+</style>
+<style>
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#btns{display:flex;gap:6px;align-items:stretch}
+#btns .ic{display:grid;place-items:center;width:44px;min-height:44px;border:1px solid var(--line);color:var(--ink);background:rgba(6,20,51,.6);padding:0;cursor:pointer}
+#btns .ic svg{width:20px;height:20px}
+#fb{color:#fff}#btns #wa{width:44px}
+@media(max-width:599px){#btns .ic{width:40px}#send{flex:1}}
+#sea{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0}
+#league{position:fixed;left:16px;right:16px;bottom:calc(206px + env(safe-area-inset-bottom));z-index:4;pointer-events:none;opacity:0;display:grid;grid-template-columns:1fr 132px;grid-template-rows:auto auto;gap:6px 12px;align-items:end}
+#lgn{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#lgc{font:700 56px/.9 var(--ui);color:var(--red);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#lgn span{font:600 16px/1.2 var(--ui);max-width:22ch}
+#lgl{list-style:none;margin:0;padding:0;font:500 15px/1.2 var(--ui)}
+#lgl li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line);white-space:nowrap}
+#lgl li b{font-weight:600}
+#lgl li.gone{color:rgba(242,246,252,.62)}
+#lgl li.gone b::before{content:'\2713';color:var(--red);font-weight:700;margin-right:7px}
+#lgl li.me{color:var(--ink);background:rgba(232,49,42,.88);padding:6px 8px;border:0}
+#lgl li.me+li{border-top:0}
+#lgl li i{font-style:normal;color:var(--dim)}
+#lgl li.me i{color:var(--ink)}
+#lgsw{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
+#lgs{width:132px;height:110px}
+#lgsl{display:flex;justify-content:space-between;font:600 12px/1.2 var(--ui);color:var(--dim)}
+#lgsl span:first-child{color:var(--red)}
+@media(min-width:900px){#league{left:auto;right:48px;width:min(560px,42vw);bottom:150px;grid-template-columns:1fr 180px}#lgs{width:180px;height:150px}#lgc{font-size:80px}}
+body.fut #yr{font-size:clamp(40px,11vw,72px);opacity:.85}
+body.fut #ar{font-size:44px}
+@media(min-width:900px){body.fut #ar{font-size:56px}}
+#simp{position:fixed;left:16px;right:16px;bottom:calc(170px + env(safe-area-inset-bottom));z-index:6;opacity:0;pointer-events:none;transition:opacity .25s;background:rgba(6,20,51,.9);padding:14px 14px 12px;border-top:2px solid var(--red)}
+body.sim #simp{opacity:1;pointer-events:auto}
+body.sim #meter{visibility:hidden!important}
+#simro{display:grid;grid-template-columns:repeat(4,auto);gap:4px 14px;justify-content:space-between}
+#simro div{display:flex;flex-direction:column}
+#simro b{font:700 24px/1 var(--ui);font-variant-numeric:tabular-nums}
+#simro div:first-child b{color:var(--red)}
+#simro span{font:500 12px/1.2 var(--ui);color:var(--dim);max-width:14ch}
+#simr{width:100%;margin:14px 0 6px;accent-color:var(--red);height:28px}
+#simms{margin:0 0 10px;font:600 15px/1.3 var(--ui);min-height:1.3em}
+#simq{width:100%;box-sizing:border-box;font:500 16px/1.2 var(--ui);padding:10px 12px;border:1px solid var(--line);background:rgba(242,246,252,.06);color:var(--ink)}
+#simres{list-style:none;margin:0;padding:0;max-height:150px;overflow:auto}
+#simres li{padding:8px 4px;border-bottom:1px solid var(--line);cursor:pointer;font:500 15px/1.2 var(--ui)}
+#simres li span{color:var(--dim);font-size:13px;margin-left:6px}
+#simhit{display:flex;gap:12px;align-items:center;margin-top:10px}
+#simhit[hidden]{display:none}
+#simc{width:96px;height:80px;flex:none}
+#simht{margin:0;font:500 15px/1.35 var(--ui);flex:1}
+.sbtn{font:700 14px/1 var(--ui);padding:11px 14px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.sbtn.pri{background:var(--red);border-color:var(--red);margin-top:12px;width:100%}
+#simhit .sbtn{flex:none}
+@media(min-width:900px){#simp{left:auto;right:48px;width:min(520px,40vw);bottom:120px}}
+#league{background:rgba(6,20,51,.9);padding:12px 12px 10px;border-top:2px solid var(--red);left:10px;right:10px}
+@media(min-width:900px){#league{left:auto;right:48px}}
+#lgc{font-size:48px}
+@media(max-width:599px){#simro{grid-template-columns:1fr 1fr}#simro b{font-size:22px}#simp{left:10px;right:10px;padding:12px}}
+#simro b{white-space:nowrap}
+</style>
+<style>
+/* compatibility and reduced motion */
+body{overflow-x:hidden;overflow-x:clip}
+#rmfade{position:fixed;inset:0;z-index:4;background:#061433;opacity:0;pointer-events:none}
+html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important}
+#sh-text{-webkit-user-select:text;user-select:text}
+#track{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+input[type=search],input[type=text]{font-size:max(16px,1em)}
+</style>
+<style>
+#league.compact .far{display:none}
+#league.compact #lgn span{font-size:12px;max-width:30ch}
+#league.tight .gone{display:none}
+#evid.tight #evhd,#evid.compact #evhd{display:none}
+#evid,#league{transform-origin:right bottom}
+@media(max-height:720px){#prev{max-height:36vh}#sh-in{max-height:96vh}}
+@media(min-width:600px) and (max-width:899px){
+ #league,#simp{left:auto;right:24px;width:min(560px,calc(100% - 48px))}
+ #evid{left:auto;right:24px;width:min(600px,calc(100% - 48px))}
+ #head{left:24px;right:24px}
+}
+@media(min-width:1440px){#dockin{max-width:none}}
+@media(min-width:1600px){
+ #head{left:64px;top:72px;width:min(760px,40vw)}
+ #sh{font-size:62px}
+ #sb{font-size:22px}
+ #dock{padding-left:64px;padding-right:64px}
+ #league,#simp,#evid{right:64px}
+}
+</style>
+<style>
+/* ===== v16: UX refinement ===== */
+:root{--sx:max(16px,env(safe-area-inset-left));--sxr:max(16px,env(safe-area-inset-right));--dockh:118px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:40;background:var(--ink);color:var(--bg);padding:12px 16px;font:700 15px/1 var(--ui)}
+.skip:focus{left:12px}
+/* top bar: small brand, Compare Gibraltar, one language switch */
+#top{padding:calc(8px + env(safe-area-inset-top)) var(--sxr) 8px var(--sx);align-items:center}
+#brand,body.cmpbtn #brand{display:block!important;font:700 11px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+#tr{gap:8px}
+#htag{display:none!important}
+#cmpb{pointer-events:auto;display:inline-flex!important;align-items:center;gap:7px;height:40px;padding:0 12px;border:0;background:var(--red);color:#fff;font:700 12px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+#cmpb:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#dirs{border:0}
+#dirs button{display:grid;place-items:center;min-width:44px;height:40px;box-sizing:border-box;border:1px solid var(--line);color:var(--ink);font:700 13px/1 var(--ui);padding:0}
+#dirs button[aria-pressed=true]{display:none}
+/* narrative: eyebrow, date, headline, supporting line; scaled by height as well as width */
+#head{top:calc(58px + env(safe-area-inset-top));left:var(--sx);right:var(--sxr)}
+#eb{margin:0 0 8px;font:600 11px/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+#eb.h{color:var(--red)}
+#eb[hidden]{display:none}
+#story{margin-top:12px}
+#yr{font-size:clamp(50px,min(23vw,12vh),180px)}
+#yr.rng{font-size:clamp(40px,min(15.5vw,9vh),140px)}
+body.fut #yr{font-size:clamp(34px,min(10vw,6.2vh),72px)}
+#sh{font-size:clamp(23px,min(7vw,4.1vh),56px)}
+#sb{font-size:clamp(15px,min(4.2vw,2.35vh),21px);margin-top:8px}
+#srcd summary{padding:12px 0 9px}
+/* dock: sections, timeline, the running figure and two actions */
+#dock{padding:0 var(--sxr) calc(8px + env(safe-area-inset-bottom)) var(--sx);background:linear-gradient(180deg,rgba(7,26,64,0),rgba(7,26,64,.9) 34%,rgba(7,26,64,.96))}
+#dockin{padding-top:6px}
+#secs{position:relative;height:30px}
+.sec{all:unset;position:absolute;bottom:0;height:30px;display:flex;align-items:flex-end;padding:0 2px 4px;font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);cursor:pointer;white-space:nowrap}
+.sec:first-child{left:0}
+.sec.last{right:0}
+.sec.on{color:var(--ink)}
+.sec:hover{color:var(--ink)}
+.sec:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#track{height:30px}
+#track::before{top:14px}
+#fill{top:14px}
+#thumb{top:7px}
+#futl{position:absolute;top:14px;right:0;height:2px;background:repeating-linear-gradient(90deg,var(--red) 0 6px,transparent 6px 11px);pointer-events:none}
+.sd{position:absolute;top:5px;width:2px;height:20px;margin-left:-1px;background:var(--dim);pointer-events:none}
+#row,#row[style]{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between;gap:12px;margin-top:4px}
+#meter{display:block!important;flex:1 1 auto;min-width:0}
+#area{flex-wrap:nowrap;gap:0 6px}
+#ar{font-size:26px}
+#ar.long{font-size:20px}
+#aru{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#ark{font-size:12px;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#acts{flex:none;flex-direction:row;align-items:center}
+#btns{width:auto!important;gap:6px}
+#send{height:44px;padding:0 14px 0 12px;font-size:15px;flex:none!important}
+#wa{width:44px;height:44px}
+#restart{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--dockh) + 10px);z-index:7;height:40px;padding:0 16px;border:1px solid var(--line);background:rgba(6,20,51,.94);color:var(--ink);font:600 14px/1 var(--ui);cursor:pointer;white-space:nowrap}
+#restart[hidden]{display:none}
+/* compare: inline prompt on its own screen */
+#cmpcta{position:fixed;left:var(--sx);right:var(--sxr);bottom:calc(var(--dockh) + 12px);z-index:5;padding:14px;background:rgba(6,20,51,.92);border-top:2px solid var(--red)}
+#cmpcta[hidden]{display:none}
+#cmpfake{all:unset;box-sizing:border-box;cursor:text;display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:0 14px;background:#f2f6fc;color:#4a5878;font:500 18px/1.2 var(--ui)}
+#cmpfake svg,#cmpsw svg{width:20px;height:20px;flex:none;color:#061433}
+#cmpfake:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pk button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);color:var(--ink);font:600 15px/1 var(--ui)}
+.pk button:hover,.pk button:focus-visible{border-color:var(--ink);outline:none}
+/* compare: the dedicated panel */
+#cmpdim{z-index:20}
+#cmp{position:fixed;z-index:21;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100%);box-sizing:border-box;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;background:var(--deep);color:var(--ink);padding:calc(8px + env(safe-area-inset-top)) var(--sxr) calc(16px + env(safe-area-inset-bottom)) var(--sx);font-family:var(--ui)}
+#cmp[hidden]{display:none}
+#cmph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#cmph h2{margin:0;font:700 13px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase}
+#cmpx{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line)}
+#cmpx svg{width:20px;height:20px}
+#cmpx:focus-visible{outline:2px solid var(--ink)}
+#cmpsw{position:sticky;top:-8px;z-index:2;display:flex;align-items:center;gap:10px;padding:0 14px;background:#f2f6fc;box-shadow:0 0 0 8px var(--deep)}
+#cmpsw:focus-within{box-shadow:0 0 0 8px var(--deep),0 0 0 10px var(--red)}
+#cmpq{flex:1;min-width:0;min-height:54px;border:0;background:none;outline:none;color:#061433;font:500 18px/1.2 var(--ui);padding:0;-webkit-appearance:none;appearance:none}
+#cmpq::-webkit-search-cancel-button{-webkit-appearance:none}
+#cmpst{margin:12px 0 4px;min-height:1.2em;font:500 13px/1.3 var(--ui);color:var(--dim)}
+#cmpst:empty{margin:4px 0 0}
+#cmpres{list-style:none;margin:0;padding:0}
+#cmpres li{display:grid;grid-template-columns:1fr auto;grid-template-areas:"nm vd" "mt vd";gap:3px 12px;align-items:center;padding:12px 8px;border-top:1px solid var(--line);cursor:pointer}
+#cmpres li:last-child{border-bottom:1px solid var(--line)}
+#cmpres li[aria-selected=true]{background:rgba(242,246,252,.08);box-shadow:inset 3px 0 var(--red)}
+#cmpres .nm{grid-area:nm;font:700 18px/1.2 var(--ui)}
+#cmpres .nm mark{background:none;color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+#cmpres .mt{grid-area:mt;font:400 14px/1.3 var(--ui);color:var(--dim)}
+#cmpres .vd{grid-area:vd;font:600 11px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:6px 8px;border:1px solid var(--line);white-space:nowrap}
+#cmpres .vd.n{color:var(--red);border-color:var(--red)}
+#cmppk{margin-top:10px}
+#cmppk>span,#cmpv{font:600 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+#cmppk[hidden],#cmphit[hidden]{display:none}
+#cmphit{margin-top:16px}
+#cmpv{margin:0 0 6px;color:var(--ink)}
+#cmpv.h{color:var(--red)}
+#cmpt{margin:0;font:700 clamp(24px,min(6.6vw,4vh),34px)/1.08 var(--ui);outline:none;text-wrap:balance}
+#cmps{margin:8px 0 12px;font:400 15px/1.4 var(--ui);color:var(--dim)}
+#cmpfig{margin:0}
+#cmpc{display:block;width:100%;height:clamp(130px,26vh,230px)}
+#cmpfig figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font:600 13px/1.3 var(--ui);color:var(--dim)}
+#cmpfig figcaption span:last-child{text-align:right}
+#cmpbt{display:flex;gap:8px;margin-top:16px}
+#cmpshare{all:unset;box-sizing:border-box;cursor:pointer;flex:1;display:flex;align-items:center;justify-content:center;height:50px;background:var(--red);color:#fff;font:700 16px/1 var(--ui)}
+#cmpwa{display:grid;place-items:center;width:50px;height:50px;flex:none;background:#25d366;color:#06301a}
+#cmpwa svg{width:24px;height:24px}
+#cmpbt2{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:6px}
+#cmpgo,#cmpnew{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font:600 15px/1 var(--ui);text-decoration:underline;text-underline-offset:4px}
+#cmpgo[hidden]{display:none}
+#cmpshare:focus-visible,#cmpwa:focus-visible,#cmpgo:focus-visible,#cmpnew:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#cmpn{margin:auto 0 0;padding-top:18px;font:400 12px/1.4 var(--ui);color:var(--dim)}
+@media(min-width:700px){
+ #cmp{left:50%;top:50%;right:auto;height:auto;max-height:min(86vh,760px);width:min(600px,92vw);transform:translate(-50%,-50%);border-top:3px solid var(--red);padding:20px 24px 22px}
+ #cmpcta{left:auto;right:24px;width:min(460px,calc(100% - 48px))}
+}
+/* share sheet */
+#targets{grid-template-columns:repeat(4,1fr)}
+#sh-count[hidden]{display:none}
+/* the story as text */
+#text{margin:0 0 72px}
+#text h2{font:700 clamp(34px,8vw,64px)/1 var(--ui);margin:0 0 14px}
+#text h3{font:600 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:44px 0 6px;padding-top:12px;border-top:2px solid var(--ink)}
+.tx-lead{font-size:18px!important;color:var(--ink)!important}
+ol.tx{list-style:none;margin:0;padding:0}
+ol.tx>li{padding:18px 0;border-bottom:1px solid var(--line)}
+.tx-d{margin:0 0 6px;font:600 11px/1.3 var(--mono)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)!important}
+li.h .tx-d{color:var(--red)!important}
+ol.tx h4{margin:0;font:700 22px/1.2 var(--ui)}
+ol.tx p{margin:6px 0 0}
+.tx-f{font-weight:700;color:var(--ink)!important}
+ol.tx details{margin-top:10px;border:0;padding:0}
+ol.tx summary{font-size:14px;min-height:0}
+ol.tx details p,ol.tx details li{font-size:14px}
+ol.tx a{color:var(--ink)}
+.tx-t{width:100%;border-collapse:collapse;font:500 15px/1.3 var(--ui);margin-top:6px}
+.tx-t th,.tx-t td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line)}
+.tx-t thead th{font:600 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.tx-t td:last-child,.tx-t th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tx-t tbody th{font-weight:600}
+/* desktop: narrative column on the left, map clear on the right */
+@media(min-width:900px){
+ :root{--sx:48px;--sxr:48px}
+ #top{padding-top:18px;padding-bottom:18px}
+ #brand,body.cmpbtn #brand{font-size:12px}
+ #head{top:76px;left:48px;right:auto;width:min(560px,40vw)}
+ #eb{font-size:12px;margin-bottom:12px}
+ #story{margin-top:20px}
+ #sh{font-size:clamp(30px,min(3.4vw,5.4vh),60px)}
+ #sb{font-size:clamp(16px,min(1.35vw,2.3vh),22px)}
+ #yr{font-size:clamp(80px,min(10vw,16vh),190px)}
+ #yr.rng{font-size:clamp(64px,min(7vw,12vh),150px)}
+ body.fut #yr{font-size:clamp(44px,min(4.6vw,8vh),80px)}
+ #dock{padding-bottom:16px}
+ #ar{font-size:34px}
+ #send{height:48px;padding:0 20px 0 16px;font-size:16px}
+ #wa{width:48px;height:48px}
+ .sec{font-size:12px}
+}
+@media(min-width:1600px){#head{width:min(680px,36vw)}}
+@media (max-height:500px) and (orientation:landscape){#head{width:52vw}#yr{font-size:44px!important}}
+</style>
+<style>
+#btns [hidden]{display:none!important}
+/* the running figure: number, then its unit beside it on up to two lines */
+#area{display:flex!important;flex-wrap:nowrap!important;align-items:flex-end;gap:0 7px}
+#ar,#arp{flex:none}
+#aru{flex:1 1 auto;min-width:0}
+#arp:empty,#arp[style*="none"]{display:none}
+#aru{white-space:normal;overflow:visible;line-height:1.15;font-size:12.5px;padding-bottom:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:900px){#aru{font-size:14px}
+ #evid,#league,#simp{bottom:calc(var(--dockh) + 16px)!important}
+ #cmpcta{right:48px;bottom:calc(var(--dockh) + 16px)}
+}
+@media(min-width:600px) and (max-width:899px){#evid,#league,#simp{bottom:calc(var(--dockh) + 14px)!important}}
+</style>
+<style>
+#sheet{z-index:30}
+/* arriving on a shared moment: the way back to the start sits where the brand is */
+#restart{left:var(--sx);top:calc(8px + env(safe-area-inset-top));bottom:auto;transform:none;height:40px;z-index:8;padding:0 12px;font-size:13px}
+body.landing #brand{visibility:hidden}
+@media(min-width:900px){#restart{left:auto;right:auto;top:18px;margin-left:230px}body.landing #brand{visibility:visible}}
+</style>
+<style>
+#hook h1{font-size:clamp(44px,min(14.5vw,12.5vh),132px)}
+@media(min-width:900px) and (max-height:800px){#hook h1{font-size:clamp(44px,min(10vw,12vh),110px)}}
+#hook p{text-shadow:0 1px 12px rgba(4,12,30,.9),0 0 2px rgba(4,12,30,.9)}
+@media(min-width:900px){#hook p{font-size:clamp(18px,min(1.4vw,2.4vh),24px)}}
+</style>
+<style>
+/* ===== v17: final refinements ===== */
+/* opening: the 40% is the hook */
+#hook p{display:inline-block;margin-top:18px;padding:10px 14px 11px;background:rgba(6,20,51,.82);border-left:4px solid var(--red);font:700 clamp(19px,min(5.4vw,3vh),32px)/1.2 var(--ui);text-shadow:none}
+#hook p b{color:var(--red);font-size:1.55em;line-height:.8;vertical-align:-.06em}
+@media(min-width:900px){#hook p{font-size:clamp(22px,min(1.9vw,3.4vh),34px)}}
+.cue{all:unset;box-sizing:border-box;cursor:pointer;pointer-events:auto;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--dockh) + 18px);display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;background:var(--ink);color:var(--bg);font:700 16px/1 var(--ui);letter-spacing:.01em;white-space:nowrap;box-shadow:0 6px 24px rgba(4,12,30,.5);text-transform:none}
+.cue i{width:10px;height:10px;border-right:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(45deg);margin-top:-5px;animation:cueb 1.4s ease-in-out infinite}
+@keyframes cueb{0%,100%{translate:0 0}50%{translate:0 5px}}
+.cue:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+/* labels on top of imagery: solid chips */
+#eb{display:inline-block;padding:4px 7px 3px;background:rgba(6,20,51,.86);color:var(--ink);font-size:12px}
+#eb.h{background:var(--red);color:#fff}
+#illus{position:fixed;left:var(--sx);bottom:calc(var(--dockh) + 6px);z-index:5;margin:0;padding:6px 9px;max-width:calc(100% - 32px);background:rgba(6,20,51,.88);border:1px dashed var(--red);color:var(--ink);font:600 12px/1.25 var(--ui);pointer-events:none}
+#illus[hidden]{display:none}
+/* bottom bar: the unit can take three lines rather than be cut */
+#aru{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;font-size:13px!important;line-height:1.15!important;max-height:none}
+#area{align-items:center!important}
+/* timeline labels: larger, brighter, bigger targets */
+#secs{height:34px}
+.sec{height:34px;padding:0 6px 7px;font-size:12px;color:rgba(242,246,252,.78);letter-spacing:.08em}
+.sec.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+/* map labels and league table: readable on phones */
+.pl{font-size:15px}
+.pl.big{font-size:14px;opacity:.92}
+.pl.sea{font-size:14px;opacity:.9}
+#lgl{font-size:16px}
+#lgl li{padding:6px 0}
+#league.compact #lgn span{font-size:14px}
+#lgsw{position:relative}
+#lgsl{position:relative;height:2.6em;font-size:13px}
+#lgsl span{position:absolute;top:0;line-height:1.15}
+/* compare: the verdict and Share first */
+#cmpt{font-size:clamp(26px,min(7.4vw,4.6vh),40px)}
+#cmpbt{margin-top:14px}
+#cmpshare{height:56px;font-size:18px}
+#cmpwa{width:56px;height:56px}
+#cmpfig{margin-top:18px}
+#cmpfig figcaption{position:relative;display:block;min-height:3.4em}
+#cmpfig figcaption span{position:absolute;top:0;line-height:1.2;text-align:left!important}
+#cmpbt2{gap:10px;margin-top:10px}
+#cmpgo,#cmpnew{text-decoration:none;border:1px solid var(--line);padding:0 14px}
+/* simulator: inviting */
+#simdrag{display:block;margin:14px 0 0;font:600 12px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+#simr{height:36px;margin-top:6px}
+#simq{min-height:48px;font-size:17px}
+#simro b{font-size:26px}
+/* desktop: panels in the narrative column, straight under the headline */
+.deskcol{bottom:auto!important;right:auto!important;transform:none!important;box-sizing:border-box}
+#league.deskcol{grid-template-columns:1fr 220px;padding:18px 20px 16px}
+#league.deskcol #lgc{font-size:76px}
+#league.deskcol #lgn span{font-size:19px;max-width:26ch}
+#league.deskcol #lgl{font-size:18px}
+#league.deskcol #lgl li{padding:8px 0}
+#league.deskcol #lgs{width:220px;height:180px}
+#league.deskcol #lgsl{font-size:14px}
+#simp.deskcol{padding:22px 24px}
+#simp.deskcol #simro b{font-size:40px}
+#simp.deskcol #simro span{font-size:14px}
+#simp.deskcol #simr{height:44px}
+#simp.deskcol #simms{font-size:18px}
+#simp.deskcol #simq{min-height:56px;font-size:18px}
+#simp.deskcol .sbtn,#simp.deskcol #simshare{min-height:52px;font-size:17px}
+#cmpcta.deskcol{padding:20px}
+#cmpcta.deskcol #cmpfake{min-height:62px;font-size:20px}
+@media(min-width:900px){#illus{font-size:13px;padding:7px 10px}}
+</style>
+<style>
+#cue,#hook #cue{color:#061433!important;background:var(--ink)!important;font:700 16px/1 var(--ui)!important;letter-spacing:0!important;text-transform:none!important;opacity:1!important}
+#league.deskcol,#simp.deskcol,#cmpcta.deskcol{bottom:auto!important;right:auto!important;height:auto!important;max-height:none!important}
+#lgl li b{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#lgl li i{font-size:14px;flex:none}
+#row.mwide{flex-wrap:wrap!important}
+#row.mwide #meter{flex:1 1 100%}
+#row.mwide #acts{margin-left:auto}
+</style>
+<style>
+#simp.deskcol #simro{grid-template-columns:1fr 1fr;gap:14px 24px;justify-content:stretch}
+#lgl li b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}
+</style>
+<style>
+#lgl li b{margin-right:10px}
+</style>
+<style>
+@media(min-width:600px){#simp:not(.deskcol) #simro{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:flex-start}}
+</style>
+<style>
+#secs.narrow .sec{font-size:11px!important;letter-spacing:.03em!important}
+#league.min #lgl,#league.min #lgs,#league.min #lgsl{display:none!important}
+@media(max-width:350px){#brand,body.cmpbtn #brand{display:none!important}}
+@media(max-width:599px){#simro{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}#simro b{font-size:clamp(17px,5.4vw,22px)}}
+@media(max-width:599px) and (max-height:700px){#simms{display:none}#simro{gap:2px 12px}#simp{padding:10px 12px}#simdrag{margin-top:6px}}
+</style>
+<style>
+body.nosrc #srcd{visibility:hidden}
+@media(max-width:599px) and (max-height:600px){#simro div:nth-child(n+3){display:none}}
+</style>
+<style>
+html.booting #hook{z-index:41}
+html.booting #cue{visibility:hidden}
+#load{place-items:end center;padding-bottom:16vh}
+</style>
+<script>document.documentElement.classList.add('booting')</script>
+<style>
+#imcred{position:fixed;z-index:4;right:var(--sxr);bottom:calc(var(--dockh) + 1px);margin:0;font:500 10px/1.3 var(--ui);color:rgba(242,246,252,.6);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+@media(max-width:599px){#illus:not([hidden]) ~ #imcred{visibility:hidden}}
+#imcred a{color:inherit}
+#consent{position:fixed;z-index:45;left:var(--sx);right:var(--sxr);bottom:calc(var(--dockh) + 12px);margin:0;padding:16px;background:#061433;border:1px solid var(--line);border-top:3px solid var(--red);color:var(--ink);font:500 15px/1.4 var(--ui);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#consent p{margin:0 0 12px}
+#consent .ckb{display:flex;gap:10px}
+#consent button{flex:1;min-height:46px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:700 16px/1 var(--ui);cursor:pointer}
+#consent button:focus-visible,#ck-settings:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#ck-more{display:inline-block;margin-top:10px;color:var(--dim);font-size:14px}
+body.ckopen #cue,body.ckopen #restart{visibility:hidden}
+#ck-settings{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 15px/1 var(--ui);cursor:pointer}
+@media(min-width:900px){#consent{left:auto;right:48px;width:400px;bottom:calc(var(--dockh) + 16px)}}
+</style>
+</head>
+<body class="tc"><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WJW98F7D" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<a class="skip" href="#text" data-t="skip">Read the story as text</a>
+<div id="load" role="status">Loading <span id="lp">0%</span></div>
+<canvas id="map" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="scrim" aria-hidden="true"></div>
+
+
+<div id="arch" aria-hidden="true"></div>
+
+
+<header id="top"><div id="brand">Gibraltar Reclaimed</div><div id="tr"><button id="cmpb" type="button" data-t="cmp_btn">Compare Gibraltar</button><span id="htag">Hypothetical</span><div id="dirs" role="group" aria-label="Language"><button data-l="en" aria-pressed="true" lang="en" aria-label="Read in English">EN</button><button data-l="es" aria-pressed="false" lang="es" aria-label="Leer en español">ES</button></div></div></header>
+<div id="head">
+  <div id="yrrow" class="sh"><div id="yr" aria-live="polite">2026</div></div>
+  <div id="story" class="sh" aria-live="polite"><p id="eb"></p><h2 id="sh"></h2><p id="sb"></p><details id="srcd" hidden><summary data-t="src_h">Sources &amp; methodology</summary><p id="srcp"></p></details></div>
+</div>
+
+
+<canvas id="sea" aria-hidden="true"></canvas>
+<div id="league" aria-hidden="true"><div id="lgn"><b id="lgc">388</b><span data-t="lg_lab">Spanish municipalities smaller than Gibraltar, by area</span></div><ol id="lgl"></ol><div id="lgsw"><canvas id="lgs"></canvas><div id="lgsl"><span id="lgs1">Gibraltar</span><span id="lgs2"></span></div></div></div>
+<div id="rmfade" aria-hidden="true"></div>
+<p id="illus" data-t="illus" hidden>Illustrative projection, not a geographical prediction</p>
+<div id="cmpdim"></div>
+<section id="cmp" role="dialog" aria-modal="true" aria-labelledby="cmph1" hidden>
+ <div id="cmph"><h2 id="cmph1" data-t="cmp_h">Compare Gibraltar</h2><button id="cmpx" type="button" data-ta="cmp_close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div id="cmpsw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="cmpq" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cmpres" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" data-tp="cmp_q" data-ta="cmp_lbl" aria-label="Search Spanish municipalities" placeholder="Any Spanish municipality"></div>
+ <p id="cmpst" role="status" aria-live="polite"></p>
+ <ul id="cmpres" role="listbox" data-ta="cmp_list" aria-label="Municipalities"></ul>
+ <div id="cmppk"><span data-t="cmp_try">Try</span><div class="pk"></div></div>
+ <div id="cmphit" hidden>
+  <p id="cmpv"></p><h3 id="cmpt" tabindex="-1"></h3>
+  <div id="cmpbt"><button id="cmpshare" type="button" data-t="cmp_share">Share this result</button><a id="cmpwa" href="#" target="_blank" rel="noopener" aria-label="Send on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg></a></div>
+  <figure id="cmpfig"><canvas id="cmpc"></canvas><figcaption><span id="cmpl1"></span><span id="cmpl2"></span></figcaption></figure><p id="cmps"></p>
+  <div id="cmpbt2"><button id="cmpgo" type="button" data-t="cmp_go">Show me that year</button><button id="cmpnew" type="button" data-t="cmp_new">Compare another</button></div>
+</div>
+ <p id="cmpn" data-t="cmp_note">By area, using IGN figures.</p>
+</section>
+<div id="cmpcta" hidden><button id="cmpfake" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span data-t="cmp_q">Any Spanish municipality</span></button><div class="pk"></div></div>
+<section id="simp" aria-label="Growth simulator"><div id="simro"><div><b id="simy">2026</b><span data-t="sim_year">year</span></div><div><b id="sima">6.80</b><span>km²</span></div><div><b id="simp2">952</b><span data-t="u_pitch">football pitches</span></div><div><b id="simm">388</b><span data-t="sim_muni">Spanish municipalities smaller</span></div></div>
+<label for="simr" class="vh" data-t="sim_slider">Projected year</label><label id="simdrag" for="simr" data-t="sim_drag">Drag to pick a year</label><input id="simr" type="range" min="0" max="1000" value="1000" step="1">
+<p id="simms"></p>
+<div id="simsearch"><label for="simq" class="vh" data-t="sim_q">Search any Spanish municipality</label><input id="simq" type="search" autocomplete="off" placeholder="Search any Spanish municipality" data-tp="sim_q"><ul id="simres" role="listbox"></ul><div id="simhit" hidden><canvas id="simc"></canvas><p id="simht"></p><button id="simgo" type="button" class="sbtn" data-t="sim_go">Show that year</button></div></div>
+<button id="simshare" type="button" class="sbtn pri" data-t="sim_share">Share this projection</button></section>
+<div id="evid" aria-hidden="true"><div id="evhd"><div id="evn"><b>+272</b><span data-t="big272">football pitches</span></div></div><div id="pitches"></div><div id="leg"><span class="l1" data-t="leg1901">1901: 4.86 km²</span><span class="l2" data-t="leg2026">2026: 6.8 km²</span></div></div>
+<div id="dim" aria-hidden="true" style="position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;background:#061433"></div>
+<div id="bigstamp" aria-live="polite"><b id="bsb">Hypothetical</b><span id="bss"></span></div>
+
+
+<section id="hook" class="sh" aria-label="Introduction">
+  <h1 data-t="q_html">What if Gibraltar never stopped <em>growing?</em></h1>
+  <p data-t="hook_p">It has already grown by <b>40%</b> since 1901.</p>
+  <button class="cue" id="cue" type="button"><span id="cuet">Scroll to begin</span><i aria-hidden="true"></i></button>
+</section>
+
+
+<p id="imcred" data-t="imcred">Imagery: Sentinel-2 cloudless – <a href="https://s2maps.eu" target="_blank" rel="noopener">s2maps.eu</a> by EOX</p>
+<div id="consent" role="dialog" aria-modal="false" aria-labelledby="ck-t" hidden><p id="ck-t" data-t="ck_text">Can we count your visit with Google Analytics? It uses cookies. Nothing you type is recorded.</p><div class="ckb"><button id="ck-no" type="button" data-t="ck_no">Reject</button><button id="ck-yes" type="button" data-t="ck_yes">Accept</button></div><a href="#privacy" id="ck-more" data-t="ck_more">Privacy</a></div>
+<nav id="dock" aria-label="Timeline and sharing">
+  <div id="dockin">
+    <div id="secs" role="group" aria-label="Sections"></div>
+    <div id="track" role="slider" tabindex="0" aria-label="Year" aria-valuemin="1901" aria-valuemax="7854" aria-valuenow="2026"><div id="tl"><span>1901</span><span>7854</span></div><div id="fill"></div><div id="thumb"></div></div>
+    <div id="row">
+      <div id="meter">
+        <div id="area"><span id="arp"></span><span id="ar">6.80</span><span id="aru">km²</span></div>
+        <div id="ark">Reported area, 2026</div>
+      </div>
+      <div id="acts">
+        <div id="btns">
+          <button id="send" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/></svg><span id="sendl">Share</span><em id="cn">0</em></button>
+          <a id="wa" href="#" target="_blank" rel="noopener" aria-label="Send on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg></a><a hidden id="fb" class="ic" href="#" target="_blank" rel="noopener" aria-label="Share on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.3h2.5l.4-2.9h-2.9V9c0-.8.2-1.4 1.4-1.4h1.6V5.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8v2.9h2.4V21h3.1Z"/></svg></a><a hidden id="xx" class="ic" href="#" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.9 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a><button hidden id="cp" class="ic" type="button" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+        </div>
+        <div id="cnt"></div>
+      </div>
+    </div>
+    <div id="hl"><span id="hlt"></span></div>
+  </div>
+</nav>
+
+<div id="spacer"></div>
+
+
+<section id="end">
+  <div class="wrap">
+    <div hidden>
+    <h2 data-t="end_h">Planning permission pending.</h2>
+    <p data-t="end_p"></p>
+    <button class="btn pri" id="replay" type="button" data-t="replay">Start again from 1901</button>
+    <button class="btn" id="sendend" type="button" data-t="share_all">Share the whole thing</button>
+
+    <h3 data-t="town_h">Is Gibraltar bigger than your town?</h3>
+    <div id="town">
+      <label for="tsel" data-t="town_label">Pick a place</label>
+      <select id="tsel"></select>
+      <div class="bars" id="tbars"></div>
+      <div id="tres" aria-live="polite"></div>
+      <div><button class="btn pri" id="tshare" type="button" data-t="town_share">Share this</button><button class="btn" id="tgo" type="button" data-t="town_go">Show me that year</button></div>
+      <p class="note" data-t="town_note"></p>
+    </div>
+
+    <h3 data-t="moments_h">Pick a moment to send</h3>
+    <div class="moments" id="moments"></div>
+
+    </div>
+    <!--TEXT--><section id="text" aria-labelledby="text-h-es">
+<div lang="en" hidden>
+<h2 id="text-h-en">What if Gibraltar never stopped growing?</h2>
+<p class="tx-lead">The whole story as text, screen by screen, with its sources. Everything up to 2026 is reported fact. Everything after is a hypothetical projection at Gibraltar’s average growth rate since 1901, 0.27% a year.</p>
+<h3>History</h3>
+<ol class="tx" start="1">
+<li><p class="tx-d"><time>2026</time></p><h4>What if Gibraltar never stopped growing?</h4><p>It has already grown by 40% since 1901.</p></li>
+<li><p class="tx-d"><time>2026</time> · Reclaimed land</p><h4>Since 1901, Gibraltar has added the equivalent of 272 football pitches.</h4><p>Reported area: 4.86 km² to 6.8 km².</p><details><summary>Sources and method</summary><p>1901: 4.856 km² (census). 2026: 6.8 km² (Statistics Office). The increase, 1.944 km², is about 272 pitches of 105 × 68 m. Measurements were defined differently over the years, so not every square metre is tied to a documented reclamation.</p><ul><li><a href="https://www.tradeshouselibrary.org/uploads/4/7/7/2/47723681/census_of_the_british_empire._1901.pdf#page=140" rel="noopener">1901 Census of the British Empire</a></li><li><a href="https://www.gibraltar.gov.gi/statistics/key-indicators" rel="noopener">Statistics Office key indicators</a></li></ul></details></li>
+<li><p class="tx-d"><time>2026</time> · Reclaimed land</p><h4>That’s one every 5½ months.</h4><p>On average, for 125 years.</p><details><summary>Sources and method</summary><p>272 pitches in 125 years is one every 5.5 months on average. Not every year added land.</p><ul><li><a href="https://www.tradeshouselibrary.org/uploads/4/7/7/2/47723681/census_of_the_british_empire._1901.pdf#page=140" rel="noopener">1901 Census of the British Empire</a></li><li><a href="https://www.gibraltar.gov.gi/statistics/key-indicators" rel="noopener">Statistics Office key indicators</a></li></ul></details></li>
+<li><p class="tx-d"><time>1894–1906</time> · Reclaimed land</p><h4>The Navy ran out of room first.</h4><p>The dockyard took about 50 acres from the sea, 1894 to 1906.</p><p class="tx-f">28 football pitches</p><details><summary>Sources and method</summary><p>About 50 acres (202,343 m², 28.3 pitches) over the whole project, 1894–1906, which began before the 1901 figure.</p><ul><li><a href="https://en.wikisource.org/wiki/Page:Statesman%27s_Year-Book_1913.djvu/221" rel="noopener">Statesman's Year-Book 1913</a></li></ul></details></li>
+<li><p class="tx-d"><time>1941–43</time> · Reclaimed land</p><h4>Then the runway went into the bay.</h4><p>The RAF’s first extension plan, 1941 to 1943.</p><p class="tx-f">7 football pitches, as planned</p><details><summary>Sources and method</summary><p>About 50,168 m², from the initial 600 × 100 yard extension plan. Not a verified completed total.</p><ul><li><a href="https://www.instre.org/wp-content/uploads/1946-September-1.pdf#page=67" rel="noopener">Royal Engineers Journal, 1946</a></li></ul></details></li>
+<li><p class="tx-d"><time>1972</time> · Reclaimed land</p><h4>652 homes on what used to be sea.</h4><p>Varyl Begg Estate, 1972.</p><details><summary>Sources and method</summary><p>652 homes, Gibraltar National Museum. No documented figure for the area reclaimed has been found, so no pitch count is shown.</p><ul><li><a href="https://www.gibmuseum.gi/news/viaduct-reclamation-160" rel="noopener">Gibraltar National Museum: Viaduct reclamation</a></li></ul></details></li>
+<li><p class="tx-d"><time>1981–89</time> · Reclaimed land</p><h4>In 1989 alone: 38 football pitches.</h4><p>Homes, offices, Marina Bay, the port and a desalination plant.</p><p class="tx-f">+46 football pitches, 1981 to 1989</p><details><summary>Sources and method</summary><p>Eleven Annual Report 2006 entries total 325,711 m² (45.6 pitches); the four 1989 entries 273,071 m² (38.25). The same desalination site appears in three phases. A wider Westside figure of about 350,000 m² is a different measure and is not added.</p><ul><li><a href="https://www.gibraltar.gov.gi/new/sites/default/files/1/15/ANNUAL_REPORT_2006.pdf#page=35" rel="noopener">Government of Gibraltar Annual Report 2006, p.35</a></li><li><a href="https://www.ministryforheritage.gi/explore-our-heritage/gibraltar-heritage-stories" rel="noopener">Ministry for Heritage: heritage stories</a></li></ul></details></li>
+<li><p class="tx-d"><time>2005–17</time> · Reclaimed land</p><h4>Five football pitches became more than 500 homes.</h4><p>Eastern Beach, Mid Harbour and Eastside.</p><p class="tx-f">+16 football pitches, 2005 to 2017</p><details><summary>Sources and method</summary><p>Eastern Beach 63,280 m² (2005); Mid Harbour 34,500 m² and over 500 homes (2009–10); Eastside plot +16,500 m² (2012–17). Total 114,280 m², 16 pitches. The North Mole power station (under 10,000 m², as planned) is ringed on the map but not counted.</p><ul><li><a href="https://www.gibraltar.gov.gi/new/sites/default/files/1/15/ANNUAL_REPORT_2006.pdf#page=35" rel="noopener">Government of Gibraltar Annual Report 2006, p.35</a></li><li><a href="https://www.gibraltar.gov.gi/uploads/documents/environment/marine-monitoring/MSFD_Updated_Assessment_Good_Environmental_Status_BGTW_FINAL.pdf#page=14" rel="noopener">Marine Strategy assessment, p.14</a></li><li><a href="https://www.gibraltar.gov.gi/new/sites/default/files/HMGoG_Documents/Parts_I_%26_II.pdf#page=104" rel="noopener">Gibraltar Development Plan, p.104</a></li><li><a href="https://www.parliament.gi/uploads/contents/hansard/hansard_2017/thursday_30_march_2017_afternoon_session.pdf#page=4" rel="noopener">Hansard, 30 March 2017</a></li><li><a href="https://www.gibraltar.gov.gi/new/sites/default/files/HMGoG_Documents/North%20Mole%20Power%20Station%20-%20Engain%20Environmental%20Statement%20Volume%201%20Main%20Report%20%28Part%201%20of%204%29.pdf#page=128" rel="noopener">North Mole power station environmental statement</a></li></ul></details></li>
+<li><p class="tx-d"><time>2012</time> · Census</p><h4>Four in ten residents lived on what used to be seabed.</h4><p>13,356 people, 2012 census.</p><p class="tx-f">42%</p><details><summary>Sources and method</summary><p>2012 census: 13,356 of 31,604 residents (42.26%) lived on reclaimed land.</p><ul><li><a href="https://www.gibraltar.gov.gi/uploads/documents/environment/marine-monitoring/MSFD_Updated_Assessment_Good_Environmental_Status_BGTW_FINAL.pdf#page=14" rel="noopener">Marine Strategy assessment, p.14</a></li></ul></details></li>
+</ol>
+<h3>Today</h3>
+<ol class="tx" start="10">
+<li><p class="tx-d"><time>2026</time> · Planned</p><h4>And it still isn’t finished.</h4><p>Westview is approved. Victoria Keys has revised plans.</p><p class="tx-f">14 more football pitches planned</p><details><summary>Sources and method</summary><p>Westview: 47,000 m², approved 2026. Victoria Keys, revised December 2026: 52,250 m² newly proposed, plus 16,750 m² already reclaimed, not counted here. Together 99,250 m², about 13.9 pitches. The original 2019 Victoria Keys plan (up to 60,000 m²) was replaced.</p><ul><li><a href="https://www.gibraltar.gov.gi/press-releases/government-confirms-westside-reclamation-will-be-exclusively-affordable-housing-6272026-12276" rel="noopener">Government press release, August 2026</a></li><li><a href="https://www.gibraltar.gov.gi/press-releases/government-signs-new-agreement-to-deliver-around-300-co-ownership-homes-on-victoria-keys-at-coaling-island-9862026-12685" rel="noopener">Government press release, December 2026</a></li><li><a href="https://www.gibraltar.gov.gi/press-releases/major-in-harbour-reclamation-at-coaling-island-victoria-keys-commercial-terms-agreed-2612019-4829" rel="noopener">Government press release, April 2019</a></li></ul></details></li>
+<li><p class="tx-d"><time>2026</time> · Size comparison, by area</p><h4>Gibraltar is already bigger than 388 Spanish municipalities.</h4><p>Mislata, Portugalete, Mundaka and Tomares among them.</p><details><summary>Sources and method</summary><p>By area only, using IGN’s official municipal areas (revised 20 October 2025): 388 of Spain’s 8,132 municipalities are under 6.8 km².</p><ul><li><a href="https://www.ign.es/resources/ane/Informacion_Geografica_Destacada/IGN_INFOGEO_MUNICIPIOS.html" rel="noopener">IGN, municipalities (revised 20 October 2025)</a></li></ul></details></li>
+<li class="h"><p class="tx-d"><time>2026</time> · Hypothetical projection · Size comparison, by area</p><h4>Compare Gibraltar with any municipality in Spain.</h4><p>All 8,132 of them.</p></li>
+</ol>
+<h3>The hypothetical future</h3>
+<ol class="tx" start="13">
+<li class="h"><p class="tx-d"><time>2026</time> · Hypothetical projection</p><h4>What if it never stopped?</h4><p class="tx-f">0.27% a year, the average since 1901</p><details><summary>Sources and method</summary><p>0.27% is the rounded compound annual rate between 4.856 km² in 1901 and 6.8 km² in 2026. From here on everything is a hypothetical projection at that rate, keeping Gibraltar’s shape and position.</p><ul><li><a href="https://www.gibraltar.gov.gi/statistics/key-indicators" rel="noopener">Statistics Office key indicators</a></li></ul></details></li>
+<li class="h"><p class="tx-d"><time>2050</time> · Hypothetical projection · By area</p><h4>By 2050, it has added a Vatican City, with room to spare.</h4><p class="tx-f">+64 more football pitches than today</p><details><summary>Sources and method</summary><p>At 0.27% a year, Gibraltar would gain 0.45 km² by 2050. Vatican City is about 0.44 km².</p><ul><li><a href="https://www.vaticanstate.va/en/state-and-government/general-informations/geography.html" rel="noopener">Vatican City State: geography</a></li></ul></details></li>
+<li class="h"><p class="tx-d"><time>2126</time> · Hypothetical projection · By area</p><h4>By 2126, it has added a whole Monaco.</h4><p class="tx-f">+294 more football pitches than today</p><details><summary>Sources and method</summary><p>At 0.27% a year, Gibraltar would gain 2.10 km² by 2126. Monaco reports 2.08 km².</p><ul><li><a href="https://unfccc.int/sites/default/files/2025-07/NDC_2025_Monaco.pdf#page=9" rel="noopener">Monaco NDC 2025, p.9</a></li></ul></details></li>
+<li class="h"><p class="tx-d"><time>2247</time> · Hypothetical projection · By area</p><h4>Bigger than Cádiz.</h4><p>Fuengirola went past in 2181.</p><p class="tx-f">Projected area: 12.33 km²</p></li>
+<li class="h"><p class="tx-d"><time>2333</time> · Hypothetical projection · On the map</p><h4>Gibraltar reaches the centre of La Línea.</h4><p>Bigger than La Línea? Not until 2534.</p><p class="tx-f">Projected area: 15.55 km²</p><details><summary>Sources and method</summary><p>The projected outline covers La Línea’s centre in 2333. By area, IGN gives La Línea 26.67 km² (2534); Andalusia’s statistics institute (IECA) gives 19.24 km², which would make it 2413. Every comparison here uses IGN, for consistency.</p><ul><li><a href="https://www.ign.es/resources/ane/Informacion_Geografica_Destacada/IGN_INFOGEO_MUNICIPIOS.html" rel="noopener">IGN, municipalities (revised 20 October 2025)</a></li><li><a href="https://www.juntadeandalucia.es/institutodeestadisticaycartografia/institutodeestadisticaycartografia/sima/ficha.htm?mun=11022" rel="noopener">IECA, La Línea de la Concepción</a></li></ul></details></li>
+<li class="h"><p class="tx-d"><time>3693</time> · Hypothetical projection · By area</p><h4>Bigger than Madrid.</h4><p>Only 35 Spanish municipalities are bigger now.</p><p class="tx-f">Projected area: 606 km²</p></li>
+<li class="h"><p class="tx-d"><time>3757</time> · Hypothetical projection · On the map</p><h4>Gibraltar reaches Africa.</h4><p>First stop: Ceuta.</p><p class="tx-f">Projected area: 720 km²</p></li>
+<li class="h"><p class="tx-d"><time>3903</time> · Hypothetical projection · On the map</p><h4>What if Gibraltar closed the Mediterranean’s front door?</h4><p>Ships from the Atlantic would have to go round Africa and through Suez.</p><p class="tx-f">Projected area: 1,067 km²</p></li>
+<li class="h"><p class="tx-d"><time>4087</time> · Hypothetical projection · By area</p><h4>Bigger than every municipality in Spain.</h4><p>Even Cáceres, the largest, at 1,750 km².</p><p class="tx-f">Projected area: 1,751 km²</p></li>
+<li class="h"><p class="tx-d"><time>6191</time> · Hypothetical projection · By area</p><h4>Spain is now the smaller neighbour.</h4><p>By area.</p><p class="tx-f">Projected area: 506,083 km²</p></li>
+<li class="h"><p class="tx-d"><time>7854</time> · Hypothetical projection · By area</p><h4>Bigger than Asia.</h4><p class="tx-f">Projected area: 44.6 million km²</p></li>
+</ol>
+<h3>Simulator</h3>
+<ol class="tx" start="24">
+<li class="h"><p class="tx-d"><time>2026–7854</time> · Hypothetical projection</p><h4>Your turn.</h4><p>Pick any year from 2026 to 7854, or search any of Spain’s 8,132 municipalities, to see how big Gibraltar would be.</p></li>
+</ol>
+<h3>Milestones in the projection</h3>
+<table class="tx-t"><thead><tr><th scope="col">Milestone</th><th scope="col">Comparison area</th><th scope="col">Year</th></tr></thead><tbody>
+<tr><th scope="row">Vatican City</th><td>0.44 km²</td><td>2050</td></tr>
+<tr><th scope="row">Monaco</th><td>2.08 km²</td><td>2126</td></tr>
+<tr><th scope="row">Fuengirola</th><td>10.31 km²</td><td>2181</td></tr>
+<tr><th scope="row">Cádiz</th><td>12.30 km²</td><td>2247</td></tr>
+<tr><th scope="row">Outline reaches the centre of La Línea</th><td></td><td>2333</td></tr>
+<tr><th scope="row">La Línea de la Concepción</th><td>26.67 km²</td><td>2534</td></tr>
+<tr><th scope="row">Barcelona</th><td>100.68 km²</td><td>3027</td></tr>
+<tr><th scope="row">Seville</th><td>142.00 km²</td><td>3155</td></tr>
+<tr><th scope="row">Madrid</th><td>605.77 km²</td><td>3693</td></tr>
+<tr><th scope="row">Outline reaches Ceuta, Africa</th><td></td><td>3757</td></tr>
+<tr><th scope="row">Outline reaches Morocco</th><td></td><td>3903</td></tr>
+<tr><th scope="row">Cáceres, the largest municipality</th><td>1,750 km²</td><td>4087</td></tr>
+<tr><th scope="row">Spain</th><td>505,990 km²</td><td>6191</td></tr>
+<tr><th scope="row">Europe</th><td>9,948,000 km²</td><td>7297</td></tr>
+<tr><th scope="row">Asia</th><td>44,568,500 km²</td><td>7854</td></tr>
+</tbody></table>
+</div>
+<div lang="es">
+<h2 id="text-h-es">¿Y si Gibraltar no dejara de crecer?</h2>
+<p class="tx-lead">Toda la historia en texto, pantalla a pantalla, con sus fuentes. Todo hasta 2026 son datos oficiales. Todo lo posterior es una proyección hipotética al ritmo medio de crecimiento de Gibraltar desde 1901, un 0,27 % al año.</p>
+<h3>Historia</h3>
+<ol class="tx" start="1">
+<li><p class="tx-d"><time>2026</time></p><h4>¿Y si Gibraltar no dejara de crecer?</h4><p>Ya es un 40 % más grande que en 1901.</p></li>
+<li><p class="tx-d"><time>2026</time> · Terreno ganado al mar</p><h4>Desde 1901, Gibraltar ha sumado el equivalente a 272 campos de fútbol.</h4><p>Superficie oficial: de 4,86 a 6,8 km².</p><details><summary>Fuentes y metodología</summary><p>1901: 4,856 km² (censo). 2026: 6,8 km² (Oficina de Estadística). El aumento, 1,944 km², son unos 272 campos de 105 × 68 m. Las mediciones se definieron de forma distinta con los años, así que no todo el aumento está ligado a un relleno documentado.</p><ul><li><a href="https://www.tradeshouselibrary.org/uploads/4/7/7/2/47723681/census_of_the_british_empire._1901.pdf#page=140" rel="noopener">1901 Census of the British Empire</a></li><li><a href="https://www.gibraltar.gov.gi/statistics/key-indicators" rel="noopener">Statistics Office key indicators</a></li></ul></details></li>
+<li><p class="tx-d"><time>2026</time> · Terreno ganado al mar</p><h4>Uno cada 5½ meses.</h4><p>De media, durante 125 años.</p><details><summary>Fuentes y metodología</summary><p>272 campos en 125 años son uno cada 5,5 meses de media. No todos los años se ganó terreno.</p><ul><li><a href="https://www.tradeshouselibrary.org/uploads/4/7/7/2/47723681/census_of_the_british_empire._1901.pdf#page=140" rel="noopener">1901 Census of the British Empire</a></li><li><a href="https://www.gibraltar.gov.gi/statistics/key-indicators" rel="noopener">Statistics Office key indicators</a></li></ul></details></li>
+<li><p class="tx-d"><time>1894–1906</time> · Terreno ganado al mar</p><h4>La Armada fue la primera en quedarse sin sitio.</h4><p>El astillero le ganó al mar unas 20 hectáreas, entre 1894 y 1906.</p><p class="tx-f">28 campos de fútbol</p><details><summary>Fuentes y metodología</summary><p>Unos 50 acres (202.343 m², 28,3 campos) en todo el proyecto, 1894–1906, que empezó antes del dato de 1901.</p><ul><li><a href="https://en.wikisource.org/wiki/Page:Statesman%27s_Year-Book_1913.djvu/221" rel="noopener">Statesman's Year-Book 1913</a></li></ul></details></li>
+<li><p class="tx-d"><time>1941–43</time> · Terreno ganado al mar</p><h4>Después, la pista se metió en la bahía.</h4><p>El primer plan de ampliación de la RAF, 1941 a 1943.</p><p class="tx-f">7 campos de fútbol, según el plan</p><details><summary>Fuentes y metodología</summary><p>Unos 50.168 m², según el plan inicial de 600 × 100 yardas. No es una cifra final comprobada.</p><ul><li><a href="https://www.instre.org/wp-content/uploads/1946-September-1.pdf#page=67" rel="noopener">Royal Engineers Journal, 1946</a></li></ul></details></li>
+<li><p class="tx-d"><time>1972</time> · Terreno ganado al mar</p><h4>652 viviendas donde antes había mar.</h4><p>Urbanización Varyl Begg, 1972.</p><details><summary>Fuentes y metodología</summary><p>652 viviendas, Museo Nacional de Gibraltar. No se ha encontrado una cifra documentada de la superficie ganada, así que no se muestran campos.</p><ul><li><a href="https://www.gibmuseum.gi/news/viaduct-reclamation-160" rel="noopener">Gibraltar National Museum: Viaduct reclamation</a></li></ul></details></li>
+<li><p class="tx-d"><time>1981–89</time> · Terreno ganado al mar</p><h4>Solo en 1989: 38 campos de fútbol.</h4><p>Viviendas, oficinas, Marina Bay, el puerto y una desaladora.</p><p class="tx-f">+46 campos de fútbol, de 1981 a 1989</p><details><summary>Fuentes y metodología</summary><p>Once entradas del informe anual de 2006 suman 325.711 m² (45,6 campos); las cuatro de 1989, 273.071 m² (38,25). La misma desaladora aparece en tres fases. Una cifra más amplia del Westside, unos 350.000 m², es otra medida y no se suma.</p><ul><li><a href="https://www.gibraltar.gov.gi/new/sites/default/files/1/15/ANNUAL_REPORT_2006.pdf#page=35" rel="noopener">Government of Gibraltar Annual Report 2006, p.35</a></li><li><a href="https://www.ministryforheritage.gi/explore-our-heritage/gibraltar-heritage-stories" rel="noopener">Ministry for Heritage: heritage stories</a></li></ul></details></li>
+<li><p class="tx-d"><time>2005–17</time> · Terreno ganado al mar</p><h4>Cinco campos de fútbol, más de 500 viviendas.</h4><p>Eastern Beach, Mid Harbour y Eastside.</p><p class="tx-f">+16 campos de fútbol, de 2005 a 2017</p><details><summary>Fuentes y metodología</summary><p>Eastern Beach 63.280 m² (2005); Mid Harbour 34.500 m² y más de 500 viviendas (2009–10); parcela de Eastside +16.500 m² (2012–17). Total 114.280 m², 16 campos. La central del North Mole (menos de 10.000 m², según el plan) aparece marcada en el mapa pero no se cuenta.</p><ul><li><a href="https://www.gibraltar.gov.gi/new/sites/default/files/1/15/ANNUAL_REPORT_2006.pdf#page=35" rel="noopener">Government of Gibraltar Annual Report 2006, p.35</a></li><li><a href="https://www.gibraltar.gov.gi/uploads/documents/environment/marine-monitoring/MSFD_Updated_Assessment_Good_Environmental_Status_BGTW_FINAL.pdf#page=14" rel="noopener">Marine Strategy assessment, p.14</a></li><li><a href="https://www.gibraltar.gov.gi/new/sites/default/files/HMGoG_Documents/Parts_I_%26_II.pdf#page=104" rel="noopener">Gibraltar Development Plan, p.104</a></li><li><a href="https://www.parliament.gi/uploads/contents/hansard/hansard_2017/thursday_30_march_2017_afternoon_session.pdf#page=4" rel="noopener">Hansard, 30 March 2017</a></li><li><a href="https://www.gibraltar.gov.gi/new/sites/default/files/HMGoG_Documents/North%20Mole%20Power%20Station%20-%20Engain%20Environmental%20Statement%20Volume%201%20Main%20Report%20%28Part%201%20of%204%29.pdf#page=128" rel="noopener">North Mole power station environmental statement</a></li></ul></details></li>
+<li><p class="tx-d"><time>2012</time> · Censo</p><h4>Cuatro de cada diez vecinos vivían donde antes había fondo marino.</h4><p>13.356 personas, censo de 2012.</p><p class="tx-f">42 %</p><details><summary>Fuentes y metodología</summary><p>Censo de 2012: 13.356 de 31.604 vecinos (42,26 %) vivían en terreno ganado al mar.</p><ul><li><a href="https://www.gibraltar.gov.gi/uploads/documents/environment/marine-monitoring/MSFD_Updated_Assessment_Good_Environmental_Status_BGTW_FINAL.pdf#page=14" rel="noopener">Marine Strategy assessment, p.14</a></li></ul></details></li>
+</ol>
+<h3>Hoy</h3>
+<ol class="tx" start="10">
+<li><p class="tx-d"><time>2026</time> · Previsto</p><h4>Y aún no ha terminado.</h4><p>Westview ya está aprobado. Victoria Keys tiene un plan revisado.</p><p class="tx-f">Otros 14 campos de fútbol previstos</p><details><summary>Fuentes y metodología</summary><p>Westview: 47.000 m², aprobado en 2026. Victoria Keys, revisado en diciembre de 2026: 52.250 m² nuevos, más 16.750 m² ya ganados, no contados aquí. Juntos 99.250 m², unos 13,9 campos. El plan original de Victoria Keys de 2019 (hasta 60.000 m²) se sustituyó.</p><ul><li><a href="https://www.gibraltar.gov.gi/press-releases/government-confirms-westside-reclamation-will-be-exclusively-affordable-housing-6272026-12276" rel="noopener">Government press release, August 2026</a></li><li><a href="https://www.gibraltar.gov.gi/press-releases/government-signs-new-agreement-to-deliver-around-300-co-ownership-homes-on-victoria-keys-at-coaling-island-9862026-12685" rel="noopener">Government press release, December 2026</a></li><li><a href="https://www.gibraltar.gov.gi/press-releases/major-in-harbour-reclamation-at-coaling-island-victoria-keys-commercial-terms-agreed-2612019-4829" rel="noopener">Government press release, April 2019</a></li></ul></details></li>
+<li><p class="tx-d"><time>2026</time> · Comparación de tamaño, en superficie</p><h4>Gibraltar ya es más grande que 388 municipios españoles.</h4><p>Mislata, Portugalete, Mundaka y Tomares, entre ellos.</p><details><summary>Fuentes y metodología</summary><p>Solo superficie, con las superficies oficiales del IGN (revisión del 20 de octubre de 2025): 388 de los 8.132 municipios de España miden menos de 6,8 km².</p><ul><li><a href="https://www.ign.es/resources/ane/Informacion_Geografica_Destacada/IGN_INFOGEO_MUNICIPIOS.html" rel="noopener">IGN, municipalities (revised 20 October 2025)</a></li></ul></details></li>
+<li class="h"><p class="tx-d"><time>2026</time> · Proyección hipotética · Comparación de tamaño, en superficie</p><h4>Compara Gibraltar con cualquier municipio de España.</h4><p>Los 8.132.</p></li>
+</ol>
+<h3>El futuro hipotético</h3>
+<ol class="tx" start="13">
+<li class="h"><p class="tx-d"><time>2026</time> · Proyección hipotética</p><h4>¿Y si no parara nunca?</h4><p class="tx-f">0,27 % al año, la media desde 1901</p><details><summary>Fuentes y metodología</summary><p>El 0,27 % es la tasa anual compuesta, redondeada, entre 4,856 km² en 1901 y 6,8 km² en 2026. A partir de aquí todo es una proyección hipotética a ese ritmo, con la forma y la posición de Gibraltar.</p><ul><li><a href="https://www.gibraltar.gov.gi/statistics/key-indicators" rel="noopener">Statistics Office key indicators</a></li></ul></details></li>
+<li class="h"><p class="tx-d"><time>2050</time> · Proyección hipotética · En superficie</p><h4>En 2050 ya ha sumado un Vaticano, y le sobra sitio.</h4><p class="tx-f">+64 campos de fútbol más que hoy</p><details><summary>Fuentes y metodología</summary><p>Al 0,27 % anual, Gibraltar ganaría 0,45 km² en 2050. El Vaticano mide unos 0,44 km².</p><ul><li><a href="https://www.vaticanstate.va/en/state-and-government/general-informations/geography.html" rel="noopener">Vatican City State: geography</a></li></ul></details></li>
+<li class="h"><p class="tx-d"><time>2126</time> · Proyección hipotética · En superficie</p><h4>En 2126 ya ha sumado un Mónaco entero.</h4><p class="tx-f">+294 campos de fútbol más que hoy</p><details><summary>Fuentes y metodología</summary><p>Al 0,27 % anual, Gibraltar ganaría 2,10 km² en 2126. Mónaco declara 2,08 km².</p><ul><li><a href="https://unfccc.int/sites/default/files/2025-07/NDC_2025_Monaco.pdf#page=9" rel="noopener">Monaco NDC 2025, p.9</a></li></ul></details></li>
+<li class="h"><p class="tx-d"><time>2247</time> · Proyección hipotética · En superficie</p><h4>Más grande que Cádiz.</h4><p>A Fuengirola la adelantó en 2181.</p><p class="tx-f">Superficie proyectada: 12,33 km²</p></li>
+<li class="h"><p class="tx-d"><time>2333</time> · Proyección hipotética · En el mapa</p><h4>Gibraltar llega al centro de La Línea.</h4><p>¿Más grande que La Línea? No hasta 2534.</p><p class="tx-f">Superficie proyectada: 15,55 km²</p><details><summary>Fuentes y metodología</summary><p>El contorno proyectado cubre el centro de La Línea en 2333. En superficie, el IGN da a La Línea 26,67 km² (2534); el instituto de estadística de Andalucía (IECA) da 19,24 km², que lo dejaría en 2413. Todas las comparaciones usan el IGN, por coherencia.</p><ul><li><a href="https://www.ign.es/resources/ane/Informacion_Geografica_Destacada/IGN_INFOGEO_MUNICIPIOS.html" rel="noopener">IGN, municipalities (revised 20 October 2025)</a></li><li><a href="https://www.juntadeandalucia.es/institutodeestadisticaycartografia/institutodeestadisticaycartografia/sima/ficha.htm?mun=11022" rel="noopener">IECA, La Línea de la Concepción</a></li></ul></details></li>
+<li class="h"><p class="tx-d"><time>3693</time> · Proyección hipotética · En superficie</p><h4>Más grande que Madrid.</h4><p>Ya solo hay 35 municipios españoles más grandes.</p><p class="tx-f">Superficie proyectada: 606 km²</p></li>
+<li class="h"><p class="tx-d"><time>3757</time> · Proyección hipotética · En el mapa</p><h4>Gibraltar llega a África.</h4><p>Primera parada: Ceuta.</p><p class="tx-f">Superficie proyectada: 720 km²</p></li>
+<li class="h"><p class="tx-d"><time>3903</time> · Proyección hipotética · En el mapa</p><h4>¿Y si Gibraltar cerrara la puerta del Mediterráneo?</h4><p>Los barcos del Atlántico tendrían que rodear África y pasar por Suez.</p><p class="tx-f">Superficie proyectada: 1067 km²</p></li>
+<li class="h"><p class="tx-d"><time>4087</time> · Proyección hipotética · En superficie</p><h4>Más grande que cualquier municipio de España.</h4><p>Incluso Cáceres, el mayor, con 1.750 km².</p><p class="tx-f">Superficie proyectada: 1751 km²</p></li>
+<li class="h"><p class="tx-d"><time>6191</time> · Proyección hipotética · En superficie</p><h4>España es ahora el vecino pequeño.</h4><p>En superficie.</p><p class="tx-f">Superficie proyectada: 506.083 km²</p></li>
+<li class="h"><p class="tx-d"><time>7854</time> · Proyección hipotética · En superficie</p><h4>Más grande que Asia.</h4><p class="tx-f">Superficie proyectada: 44,6 millones de km²</p></li>
+</ol>
+<h3>Simulador</h3>
+<ol class="tx" start="24">
+<li class="h"><p class="tx-d"><time>2026–7854</time> · Proyección hipotética</p><h4>Te toca.</h4><p>Elige cualquier año entre 2026 y 7854, o busca cualquiera de los 8.132 municipios de España, para ver lo grande que sería Gibraltar.</p></li>
+</ol>
+<h3>Hitos de la proyección</h3>
+<table class="tx-t"><thead><tr><th scope="col">Hito</th><th scope="col">Superficie de referencia</th><th scope="col">Año</th></tr></thead><tbody>
+<tr><th scope="row">Ciudad del Vaticano</th><td>0,44 km²</td><td>2050</td></tr>
+<tr><th scope="row">Mónaco</th><td>2,08 km²</td><td>2126</td></tr>
+<tr><th scope="row">Fuengirola</th><td>10,31 km²</td><td>2181</td></tr>
+<tr><th scope="row">Cádiz</th><td>12,30 km²</td><td>2247</td></tr>
+<tr><th scope="row">El contorno llega al centro de La Línea</th><td></td><td>2333</td></tr>
+<tr><th scope="row">La Línea de la Concepción</th><td>26,67 km²</td><td>2534</td></tr>
+<tr><th scope="row">Barcelona</th><td>100,68 km²</td><td>3027</td></tr>
+<tr><th scope="row">Sevilla</th><td>142,00 km²</td><td>3155</td></tr>
+<tr><th scope="row">Madrid</th><td>605,77 km²</td><td>3693</td></tr>
+<tr><th scope="row">El contorno llega a Ceuta, África</th><td></td><td>3757</td></tr>
+<tr><th scope="row">El contorno llega a Marruecos</th><td></td><td>3903</td></tr>
+<tr><th scope="row">Cáceres, el municipio más grande</th><td>1750 km²</td><td>4087</td></tr>
+<tr><th scope="row">España</th><td>505.990 km²</td><td>6191</td></tr>
+<tr><th scope="row">Europa</th><td>9.948.000 km²</td><td>7297</td></tr>
+<tr><th scope="row">Asia</th><td>44.568.500 km²</td><td>7854</td></tr>
+</tbody></table>
+</div>
+</section><!--/TEXT-->
+    <h3 data-t="sources_h">Sources and method</h3>
+    <details><summary data-t="sum2">How the projection works</summary><p data-t="method_p"></p></details>
+    <details>
+      <summary data-t="sum3">Data and image credits</summary>
+      <ul>
+        <li data-t="cr_land">Land area: 1901 Census of the British Empire; UN ST/TRI/SER.A/19 (1960); Statistics Office key indicators (2026).</li>
+        <li data-t="cr_recl">Reclamation: Annual Report 2006 p.35; Statesman’s Year-Book 1913; Royal Engineers Journal 1946; Ministry for Heritage; Marine Strategy assessment; Gibraltar Development Plan; North Mole environmental statement; Hansard 30 March 2017; Government press releases April 2019, August 2026 and December 2026. Each history screen links its own sources.</li>
+        <li data-t="cr_vb">Varyl Begg Estate: 652 homes, Gibraltar National Museum. No documented reclaimed area, so no pitch count.</li>
+        <li data-t="cr_muni">Municipal areas: Instituto Geográfico Nacional (IGN), municipalities file revised 20 October 2025 (CC BY 4.0 ign.es), used for every Spanish comparison. La Línea: IGN gives 26.67 km², Andalusia’s statistics institute (IECA) gives 19.24 km². On the IECA figure, Gibraltar would pass it in 2413 instead of 2534. Municipal outlines: Eurostat GISCO LAU 2024, simplified. Administrative boundaries: © EuroGeographics.</li>
+        <li data-t="cr_areas">Other areas: Vatican City, Vatican City State, about 0.44 km². Monaco, Government of Monaco, 2.08 km² (NDC 2025). UK 242,742.54 km² and Wales 20,736.74 km², ONS Standard Area Measurements 2024 (Open Government Licence v3.0; contains OS data © Crown copyright and database right 2024). Andalucía, IECA, 87,597 km². Spain, INE, 505,990 km². Continents, CIA World Factbook (2023), area rankings: Asia 44,568,500 km², Africa 30,065,000, North America 24,473,000, South America 17,819,000, Antarctica 14,200,000, Europe 9,948,000, Australia 7,741,220. Continent sizes depend on where the borders are drawn: Europe is given anywhere from 9.9 to 10.5 million km², which would put “Bigger than Europe” anywhere from 7296 to 7317.</li>
+        <li data-t="cr_sat">Satellite: Sentinel-2 cloudless – <a href="https://s2maps.eu" target="_blank" rel="noopener">https://s2maps.eu</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Colour graded and reprojected.</li>
+        <li data-t="cr_outline">Gibraltar outline: geoBoundaries 2021 (Runfola et al.), CC BY 4.0, simplified.</li>
+        <li data-t="cr_photos">Photos: Royal Aircraft Establishment / IWM RAE-O 651; Walter Mittelholzer / ETH-Bibliothek Zürich, LBS_MH02-05-0035, public domain; Lt G. W. Dallison / IWM GM 121; Australian War Memorial P03985.007; M McBey, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. Toned blue.</li>
+      </ul>
+    </details>
+    <details id="privacy"><summary data-t="pv_h">Privacy and cookies</summary><p data-t="pv_p"></p><p id="pv-contact" hidden><span data-t="pv_contact">Questions about privacy: </span><a href="#"></a></p><p><button id="ck-settings" type="button" data-t="ck_settings" hidden>Change cookie settings</button></p></details>
+    <p class="note" style="margin-top:28px" data-t="proto_note"></p>
+  </div>
+</section>
+
+
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title">
+  <div id="sh-in">
+    <div id="sh-top"><h2 id="sh-title" data-t="send_moment">Send this</h2><button id="close" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <img id="prev" alt="Share card preview">
+    <div id="fmt" role="group" aria-label="Card format"><button data-f="p" aria-pressed="true" data-t="fmt_p">Post 4:5</button><button data-f="s" aria-pressed="false" data-t="fmt_s">Story 9:16</button><button data-f="q" aria-pressed="false" data-t="fmt_q">Square</button></div>
+    <p id="sh-text"></p>
+    <div id="targets">
+      <a class="w" id="t-wa" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg></i>WhatsApp</a>
+      <a id="t-fb" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.3h2.5l.4-2.9h-2.9V9c0-.8.2-1.4 1.4-1.4h1.6V5.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8v2.9h2.4V21h3.1Z"/></svg></i><span>Facebook</span></a><a id="t-x" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.9 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></i>X</a>
+      <a id="t-li" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4V9Z"/></svg></i>LinkedIn</a>
+      <button id="t-more" type="button" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/></svg></i><span data-t="more">More</span></button><button id="t-dl" type="button"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></i><span data-t="dl">Save image</span></button><button id="t-copy" type="button"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></i><span data-t="copy_link">Copy link</span></button>
+    </div>
+    <div id="sh-count"><span data-t="save_hint">Press and hold the card to save it.</span><span id="sh-n"></span></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<button id="restart" type="button" hidden><span aria-hidden="true">↑ </span><span data-t="start_over">Start from 1901</span></button>
+<script src="/app.js?v=55794b97fb"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
