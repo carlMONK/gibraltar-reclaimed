@@ -640,6 +640,10 @@ html.booting #cue{visibility:hidden}
 #consent #ck-more:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 body.ckopen #cue,body.ckopen #restart{visibility:hidden}
 body.ckopen #dock{bottom:var(--ckh,0px);padding-bottom:8px}
+/* panels opened while the banner is up stop above it */
+body.ckopen #cmp{height:calc(var(--vvh,100%) - var(--ckh,0px))}
+body.ckopen #sheet{bottom:var(--ckh,0px)}
+@media(min-width:700px){body.ckopen #cmp{height:auto;max-height:calc(min(86vh,760px) - 2 * var(--ckh,0px))}}
 #ck-settings{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 15px/1 var(--ui);cursor:pointer}
 #ck-settings:focus-visible,#ckb:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #ckb{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 10px;border:1px solid var(--line);background:rgba(6,20,51,.6);color:var(--ink);font:600 12px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
