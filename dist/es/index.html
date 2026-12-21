@@ -18,7 +18,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{if(localStorage.getItem('gr_consent')==='granted')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}</script>
 <meta name="gr-consent" content="1">
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WJW98F7D');</script>
-<link rel="preload" as="script" href="/app.js?v=55794b97fb"><link rel="preload" as="image" href="/img/lo/rock.webp" type="image/webp" fetchpriority="high"><link rel="preload" as="image" href="/img/lo/bay.webp" type="image/webp"><link rel="preload" as="image" href="/img/lo/strait.webp" type="image/webp">
+<link rel="preload" as="script" href="/app.js?v=00c591226e"><link rel="preload" as="image" href="/img/lo/rock.webp" type="image/webp" fetchpriority="high"><link rel="preload" as="image" href="/img/lo/bay.webp" type="image/webp"><link rel="preload" as="image" href="/img/lo/strait.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -335,6 +335,9 @@ input[type=search],input[type=text]{font-size:max(16px,1em)}
 #dirs{border:0}
 #dirs button{display:grid;place-items:center;min-width:44px;height:40px;box-sizing:border-box;border:1px solid var(--line);color:var(--ink);font:700 13px/1 var(--ui);padding:0}
 #dirs button[aria-pressed=true]{display:none}
+/* phones: the brand wraps to two lines before the buttons are squeezed */
+#cmpb,#dirs,#ckb{flex:none}
+@media(max-width:599px){#brand,body.cmpbtn #brand{white-space:normal;flex:1 1 0;min-width:0;line-height:1.25;margin-right:6px}#tr{gap:6px;flex:none}#cmpb{padding:0 10px;letter-spacing:.04em}}
 /* narrative: eyebrow, date, headline, supporting line; scaled by height as well as width */
 #head{top:calc(58px + env(safe-area-inset-top));left:var(--sx);right:var(--sxr)}
 #eb{margin:0 0 8px;font:600 11px/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
@@ -417,7 +420,13 @@ body.fut #yr{font-size:clamp(34px,min(10vw,6.2vh),72px)}
 #cmpv.h{color:var(--red)}
 #cmpt{margin:0;font:700 clamp(24px,min(6.6vw,4vh),34px)/1.08 var(--ui);outline:none;text-wrap:balance}
 #cmps{margin:8px 0 12px;font:400 15px/1.4 var(--ui);color:var(--dim)}
-#cmpfig{margin:0}
+#cmpfig{margin:0;position:relative}
+#cmpload{position:absolute;inset:0;display:none;align-items:center;justify-content:center;gap:10px;margin:0;font:600 13px/1 var(--ui);color:var(--dim)}
+#cmpload::before{content:"";width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:cmpspin .8s linear infinite}
+@keyframes cmpspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#cmpload::before{animation:none;border-top-color:var(--line)}}
+#cmpfig.loading #cmpload{display:flex}
+#cmpfig.loading canvas,#cmpfig.loading figcaption{visibility:hidden}
 #cmpc{display:block;width:100%;height:clamp(130px,26vh,230px)}
 #cmpfig figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font:600 13px/1.3 var(--ui);color:var(--dim)}
 #cmpfig figcaption span:last-child{text-align:right}
@@ -614,15 +623,30 @@ html.booting #cue{visibility:hidden}
 #imcred{position:fixed;z-index:4;right:var(--sxr);bottom:calc(var(--dockh) + 1px);margin:0;font:500 10px/1.3 var(--ui);color:rgba(242,246,252,.6);text-shadow:0 1px 2px rgba(0,0,0,.6)}
 @media(max-width:599px){#illus:not([hidden]) ~ #imcred{visibility:hidden}}
 #imcred a{color:inherit}
-#consent{position:fixed;z-index:45;left:var(--sx);right:var(--sxr);bottom:calc(var(--dockh) + 12px);margin:0;padding:16px;background:#061433;border:1px solid var(--line);border-top:3px solid var(--red);color:var(--ink);font:500 15px/1.4 var(--ui);box-shadow:0 10px 30px rgba(0,0,0,.45)}
-#consent p{margin:0 0 12px}
-#consent .ckb{display:flex;gap:10px}
-#consent button{flex:1;min-height:46px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:700 16px/1 var(--ui);cursor:pointer}
-#consent button:focus-visible,#ck-settings:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-#ck-more{display:inline-block;margin-top:10px;color:var(--dim);font-size:14px}
+/* consent: a white card, set apart from the dark story. On phones and tablets it takes its own strip at the bottom
+   and the dock moves up above it, so nothing in the story is covered */
+#consent{position:fixed;z-index:45;left:0;right:0;bottom:0;margin:0;padding:12px var(--sxr) calc(12px + env(safe-area-inset-bottom)) var(--sx);background:#fff;color:#0b1733;border-top:4px solid var(--red);font:500 14px/1.4 var(--ui);box-shadow:0 -6px 24px rgba(0,0,0,.35)}
+#consent p{margin:0 0 10px}
+
+#consent .ckb{display:flex;gap:8px}
+#consent button{flex:1 1 0;min-height:46px;padding:0 8px;border:2px solid #0b1733;background:#0b1733;color:#fff;font:700 15px/1.15 var(--ui);cursor:pointer}
+#consent button:hover{background:#1c2d55;border-color:#1c2d55}
+#consent button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#consent #ck-more{all:unset;display:inline;padding:2px 0;color:#0b1733;font:600 13px/1.2 var(--ui);text-decoration:underline;cursor:pointer}
+#ck-cur{font-weight:700}
+#ck-info{max-height:min(38vh,320px);overflow:auto;margin-top:6px;padding-top:8px;border-top:1px solid #d6dbe6;font-size:13px;line-height:1.45;color:#26324d}
+#ck-info p{margin:0 0 8px}
+#ck-info a{color:#0b1733}
+#consent #ck-more:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 body.ckopen #cue,body.ckopen #restart{visibility:hidden}
+body.ckopen #dock{bottom:var(--ckh,0px);padding-bottom:8px}
 #ck-settings{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 15px/1 var(--ui);cursor:pointer}
-@media(min-width:900px){#consent{left:auto;right:48px;width:400px;bottom:calc(var(--dockh) + 16px)}}
+#ck-settings:focus-visible,#ckb:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#ckb{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 10px;border:1px solid var(--line);background:rgba(6,20,51,.6);color:var(--ink);font:600 12px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+#ckb svg{width:18px;height:18px;flex:none}
+#ckb[hidden]{display:none}
+@media(max-width:599px){#ckb{padding:0;width:40px}#ckb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media(min-width:900px){#consent{left:auto;right:48px;bottom:calc(var(--dockh) + 16px);width:420px;padding:18px 18px 16px;border:1px solid #d6dbe6;border-top:4px solid var(--red);box-shadow:0 12px 32px rgba(0,0,0,.45)}body.ckopen #dock{bottom:0;padding-bottom:18px}}
 </style>
 </head>
 <body class="tc"><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WJW98F7D" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -638,7 +662,7 @@ body.ckopen #cue,body.ckopen #restart{visibility:hidden}
 <div id="arch" aria-hidden="true"></div>
 
 
-<header id="top"><div id="brand">Gibraltar Reclaimed</div><div id="tr"><button id="cmpb" type="button" data-t="cmp_btn">Compare Gibraltar</button><span id="htag">Hypothetical</span><div id="dirs" role="group" aria-label="Language"><button data-l="en" aria-pressed="true" lang="en" aria-label="Read in English">EN</button><button data-l="es" aria-pressed="false" lang="es" aria-label="Leer en español">ES</button></div></div></header>
+<header id="top"><div id="brand">Gibraltar Reclaimed</div><div id="tr"><button id="cmpb" type="button" data-t="cmp_btn">Compare Gibraltar</button><span id="htag" data-t="htag">Hypothetical</span><div id="dirs" role="group" aria-label="Language" data-ta="a_lang"><button data-l="en" aria-pressed="true" lang="en" aria-label="Read in English">EN</button><button data-l="es" aria-pressed="false" lang="es" aria-label="Leer en español">ES</button></div><button id="ckb" type="button" hidden aria-label="Change cookie settings" data-ta="ck_settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 3 3 0 0 1-3-3 3 3 0 0 1-3-3 3 3 0 0 1-3-3z"/><circle cx="8.5" cy="11.5" r="1"/><circle cx="12.5" cy="16" r="1"/><circle cx="16" cy="12.5" r="1"/></svg><span data-t="ck_short">Cookies</span></button></div></header>
 <div id="head">
   <div id="yrrow" class="sh"><div id="yr" aria-live="polite">2026</div></div>
   <div id="story" class="sh" aria-live="polite"><p id="eb"></p><h2 id="sh"></h2><p id="sb"></p><details id="srcd" hidden><summary data-t="src_h">Sources &amp; methodology</summary><p id="srcp"></p></details></div>
@@ -658,14 +682,14 @@ body.ckopen #cue,body.ckopen #restart{visibility:hidden}
  <div id="cmppk"><span data-t="cmp_try">Try</span><div class="pk"></div></div>
  <div id="cmphit" hidden>
   <p id="cmpv"></p><h3 id="cmpt" tabindex="-1"></h3>
-  <div id="cmpbt"><button id="cmpshare" type="button" data-t="cmp_share">Share this result</button><a id="cmpwa" href="#" target="_blank" rel="noopener" aria-label="Send on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg></a></div>
-  <figure id="cmpfig"><canvas id="cmpc"></canvas><figcaption><span id="cmpl1"></span><span id="cmpl2"></span></figcaption></figure><p id="cmps"></p>
+  <div id="cmpbt"><button id="cmpshare" type="button" data-t="cmp_share">Share this result</button><a id="cmpwa" href="#" target="_blank" rel="noopener" aria-label="Send on WhatsApp" data-ta="a_wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg></a></div>
+  <figure id="cmpfig"><canvas id="cmpc"></canvas><p id="cmpload" role="status" data-t="cmp_fig_load">Loading outline…</p><figcaption><span id="cmpl1"></span><span id="cmpl2"></span></figcaption></figure><p id="cmps"></p>
   <div id="cmpbt2"><button id="cmpgo" type="button" data-t="cmp_go">Show me that year</button><button id="cmpnew" type="button" data-t="cmp_new">Compare another</button></div>
 </div>
  <p id="cmpn" data-t="cmp_note">By area, using IGN figures.</p>
 </section>
 <div id="cmpcta" hidden><button id="cmpfake" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span data-t="cmp_q">Any Spanish municipality</span></button><div class="pk"></div></div>
-<section id="simp" aria-label="Growth simulator"><div id="simro"><div><b id="simy">2026</b><span data-t="sim_year">year</span></div><div><b id="sima">6.80</b><span>km²</span></div><div><b id="simp2">952</b><span data-t="u_pitch">football pitches</span></div><div><b id="simm">388</b><span data-t="sim_muni">Spanish municipalities smaller</span></div></div>
+<section id="simp" aria-label="Growth simulator" data-ta="a_sim"><div id="simro"><div><b id="simy">2026</b><span data-t="sim_year">year</span></div><div><b id="sima">6.80</b><span>km²</span></div><div><b id="simp2">952</b><span data-t="u_pitch">football pitches</span></div><div><b id="simm">388</b><span data-t="sim_muni">Spanish municipalities smaller</span></div></div>
 <label for="simr" class="vh" data-t="sim_slider">Projected year</label><label id="simdrag" for="simr" data-t="sim_drag">Drag to pick a year</label><input id="simr" type="range" min="0" max="1000" value="1000" step="1">
 <p id="simms"></p>
 <div id="simsearch"><label for="simq" class="vh" data-t="sim_q">Search any Spanish municipality</label><input id="simq" type="search" autocomplete="off" placeholder="Search any Spanish municipality" data-tp="sim_q"><ul id="simres" role="listbox"></ul><div id="simhit" hidden><canvas id="simc"></canvas><p id="simht"></p><button id="simgo" type="button" class="sbtn" data-t="sim_go">Show that year</button></div></div>
@@ -675,7 +699,7 @@ body.ckopen #cue,body.ckopen #restart{visibility:hidden}
 <div id="bigstamp" aria-live="polite"><b id="bsb">Hypothetical</b><span id="bss"></span></div>
 
 
-<section id="hook" class="sh" aria-label="Introduction">
+<section id="hook" class="sh" aria-label="Introduction" data-ta="a_intro">
   <h1 data-t="q_html">What if Gibraltar never stopped <em>growing?</em></h1>
   <p data-t="hook_p">It has already grown by <b>40%</b> since 1901.</p>
   <button class="cue" id="cue" type="button"><span id="cuet">Scroll to begin</span><i aria-hidden="true"></i></button>
@@ -683,11 +707,11 @@ body.ckopen #cue,body.ckopen #restart{visibility:hidden}
 
 
 <p id="imcred" data-t="imcred">Imagery: Sentinel-2 cloudless – <a href="https://s2maps.eu" target="_blank" rel="noopener">s2maps.eu</a> by EOX</p>
-<div id="consent" role="dialog" aria-modal="false" aria-labelledby="ck-t" hidden><p id="ck-t" data-t="ck_text">Can we count your visit with Google Analytics? It uses cookies. Nothing you type is recorded.</p><div class="ckb"><button id="ck-no" type="button" data-t="ck_no">Reject</button><button id="ck-yes" type="button" data-t="ck_yes">Accept</button></div><a href="#privacy" id="ck-more" data-t="ck_more">Privacy</a></div>
-<nav id="dock" aria-label="Timeline and sharing">
+<div id="consent" role="dialog" aria-modal="false" aria-labelledby="ck-t" hidden><p id="ck-cur" hidden></p><p><span id="ck-t" data-t="ck_text">Can we count your visit with Google Analytics? It sets cookies only if you accept.</span> <button type="button" id="ck-more" aria-expanded="false" aria-controls="ck-info" data-t="ck_more">How we use analytics</button></p><div class="ckb"><button id="ck-no" type="button" data-t="ck_no">Reject analytics</button><button id="ck-yes" type="button" data-t="ck_yes">Accept analytics</button></div><div id="ck-info" hidden><p data-t="pv_p"></p><p id="ck-contact" hidden><span data-t="pv_contact">Questions about privacy: </span><a href="#"></a></p></div></div>
+<nav id="dock" aria-label="Timeline and sharing" data-ta="a_dock">
   <div id="dockin">
-    <div id="secs" role="group" aria-label="Sections"></div>
-    <div id="track" role="slider" tabindex="0" aria-label="Year" aria-valuemin="1901" aria-valuemax="7854" aria-valuenow="2026"><div id="tl"><span>1901</span><span>7854</span></div><div id="fill"></div><div id="thumb"></div></div>
+    <div id="secs" role="group" aria-label="Sections" data-ta="a_secs"></div>
+    <div id="track" role="slider" tabindex="0" aria-label="Year" data-ta="a_year" aria-valuemin="1901" aria-valuemax="7854" aria-valuenow="2026"><div id="tl"><span>1901</span><span>7854</span></div><div id="fill"></div><div id="thumb"></div></div>
     <div id="row">
       <div id="meter">
         <div id="area"><span id="arp"></span><span id="ar">6.80</span><span id="aru">km²</span></div>
@@ -696,7 +720,7 @@ body.ckopen #cue,body.ckopen #restart{visibility:hidden}
       <div id="acts">
         <div id="btns">
           <button id="send" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/></svg><span id="sendl">Share</span><em id="cn">0</em></button>
-          <a id="wa" href="#" target="_blank" rel="noopener" aria-label="Send on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg></a><a hidden id="fb" class="ic" href="#" target="_blank" rel="noopener" aria-label="Share on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.3h2.5l.4-2.9h-2.9V9c0-.8.2-1.4 1.4-1.4h1.6V5.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8v2.9h2.4V21h3.1Z"/></svg></a><a hidden id="xx" class="ic" href="#" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.9 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a><button hidden id="cp" class="ic" type="button" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+          <a id="wa" href="https://wa.me/?text=Gibraltar%20es%20un%2040%20%25%20m%C3%A1s%20grande%20que%20en%201901.%20%C2%BFY%20si%20no%20dejara%20de%20crecer%3F%20https%3A%2F%2Fgibraltarreclaimed.com%2Fes%2F" target="_blank" rel="noopener" aria-label="Send on WhatsApp" data-ta="a_wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg></a><a hidden id="fb" class="ic" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgibraltarreclaimed.com%2Fes%2F" target="_blank" rel="noopener" aria-label="Share on Facebook" data-ta="a_fb"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.3h2.5l.4-2.9h-2.9V9c0-.8.2-1.4 1.4-1.4h1.6V5.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8v2.9h2.4V21h3.1Z"/></svg></a><a hidden id="xx" class="ic" href="https://x.com/intent/post?text=Gibraltar%20es%20un%2040%20%25%20m%C3%A1s%20grande%20que%20en%201901.%20%C2%BFY%20si%20no%20dejara%20de%20crecer%3F&amp;url=https%3A%2F%2Fgibraltarreclaimed.com%2Fes%2F" target="_blank" rel="noopener" aria-label="Share on X" data-ta="a_x"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.9 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a><button hidden id="cp" class="ic" type="button" aria-label="Copy link" data-ta="a_cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
         </div>
         <div id="cnt"></div>
       </div>
@@ -871,9 +895,9 @@ body.ckopen #cue,body.ckopen #restart{visibility:hidden}
 
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title">
   <div id="sh-in">
-    <div id="sh-top"><h2 id="sh-title" data-t="send_moment">Send this</h2><button id="close" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div id="sh-top"><h2 id="sh-title" data-t="send_moment">Send this</h2><button id="close" type="button" aria-label="Close" data-ta="a_close"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <img id="prev" alt="Share card preview">
-    <div id="fmt" role="group" aria-label="Card format"><button data-f="p" aria-pressed="true" data-t="fmt_p">Post 4:5</button><button data-f="s" aria-pressed="false" data-t="fmt_s">Story 9:16</button><button data-f="q" aria-pressed="false" data-t="fmt_q">Square</button></div>
+    <div id="fmt" role="group" aria-label="Card format" data-ta="a_fmt"><button data-f="p" aria-pressed="true" data-t="fmt_p">Post 4:5</button><button data-f="s" aria-pressed="false" data-t="fmt_s">Story 9:16</button><button data-f="q" aria-pressed="false" data-t="fmt_q">Square</button></div>
     <p id="sh-text"></p>
     <div id="targets">
       <a class="w" id="t-wa" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg></i>WhatsApp</a>
@@ -886,7 +910,7 @@ body.ckopen #cue,body.ckopen #restart{visibility:hidden}
 </div>
 <div id="toast" role="status"></div>
 <button id="restart" type="button" hidden><span aria-hidden="true">↑ </span><span data-t="start_over">Start from 1901</span></button>
-<script src="/app.js?v=55794b97fb"></script>
+<script src="/app.js?v=00c591226e"></script>
 
 
 

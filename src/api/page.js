@@ -22,10 +22,10 @@ module.exports = (req, res) => {
     res.statusCode = 404;
     res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600');
     const m = { title: lang === 'es' ? 'Municipio no encontrado' : 'Town not found', desc: S.HOME[lang].desc, url: S.SITE + (lang === 'es' ? 'es/' : ''), image: `${S.SITE}og/hook${lang === 'es' ? '-es' : ''}.jpg`, robots: 'noindex, follow' };
-    return res.end(S.withHead(tpl(lang), S.headBlock(m, lang)));
+    return res.end(S.withShare(S.withHead(tpl(lang), S.headBlock(m, lang)), m));
   }
   const m = S.townMeta(r, lang);
-  let html = S.withHead(tpl(lang), S.headBlock(m, lang));
+  let html = S.withShare(S.withHead(tpl(lang), S.headBlock(m, lang)), m);
   html = S.withLead(html, m.body, lang);
   res.statusCode = 200;
   // the CDN keeps each town page until the next deploy; browsers always revalidate

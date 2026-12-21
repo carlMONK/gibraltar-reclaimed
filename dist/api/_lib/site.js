@@ -52,7 +52,7 @@ function townMeta(r, lang) {
     : (yes ? `Real data: Gibraltar is 6.8 km² and ${name} (${r[1]}) is ${a} km², according to Spain’s national mapping agency (IGN).` : `Hypothetical projection: ${name} (${r[1]}) is ${a} km² according to Spain’s national mapping agency (IGN). If Gibraltar kept growing at 0.27% a year, its average since 1901, it would reach that area in ${y}.`);
   const p = es ? 'es/tu-pueblo/' + r.slug : 'your-town/' + r.slug;
   return { title, desc, body, url: SITE + p, alt: { en: SITE + 'your-town/' + r.slug, es: SITE + 'es/tu-pueblo/' + r.slug },
-    image: `${SITE}og/town/${CARD_V}/${lang}/${r[3]}.jpg`, imageAlt: es ? `Contorno de Gibraltar junto al de ${name}, a la misma escala` : `Outline of Gibraltar next to ${name}, at the same scale`, robots: 'noindex, follow' };
+    image: `${SITE}og/town/${CARD_V}/${lang}/${r[3]}.jpg`, imageAlt: es ? `Contorno de Gibraltar junto al de ${name}, a la misma escala` : `Outline of Gibraltar next to ${name}, at the same scale`, robots: 'noindex, follow', town: true };
 }
 
 // ---- the <head> block every page variant shares ----
@@ -71,4 +71,14 @@ const withHead = (html, block) => html.replace(/<!--META-->[\s\S]*?<!--\/META-->
 // the town result as plain text at the top of the text version (no-JavaScript visitors, screen readers, link checkers)
 const withLead = (html, text, lang) => html.replace(new RegExp(`(<h2 id="text-h-${lang}">[^<]*</h2>)`), `$1\n<p><strong>${esc(text)}</strong></p>`);
 
-module.exports = { SITE, CARD_V, RATE, yearFor, esc, slugify, num, towns, geoFor, Q, HOME, townMeta, headBlock, withHead, withLead };
+// share links in the page itself point at this page in this language before the script runs (the script then keeps them current)
+const withShare = (html, m) => {
+  const text = m.share || m.desc, u = encodeURIComponent(m.url);
+  const wa = esc('https://wa.me/?text=' + encodeURIComponent(text + ' ' + m.url));
+  return html.replace(/<a id="wa" href="[^"]*"/, `<a id="wa" href="${wa}"`)
+    .replace(/<a hidden id="fb" class="ic" href="[^"]*"/, `<a hidden id="fb" class="ic" href="${esc('https://www.facebook.com/sharer/sharer.php?u=' + u)}"`)
+    .replace(/<a hidden id="xx" class="ic" href="[^"]*"/, `<a hidden id="xx" class="ic" href="${esc('https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + u)}"`)
+    .replace('<a id="cmpwa" href="#"', m.town ? `<a id="cmpwa" href="${wa}"` : '<a id="cmpwa" href="#"');
+};
+
+module.exports = { SITE, CARD_V, RATE, yearFor, esc, slugify, num, towns, geoFor, Q, HOME, townMeta, headBlock, withHead, withLead, withShare };

@@ -67,11 +67,11 @@ const appSrc = fs.readFileSync(path.join(PROTO, 'app.js'), 'utf8');
     .replace('<div lang="en">', '<div lang="en" hidden>').replace('<div lang="es" hidden>', '<div lang="es">')
     .replace('aria-labelledby="text-h-en"', 'aria-labelledby="text-h-es"');
   const TPL = { en: EN, es: ES };
-  const page = (lang, m) => S.withHead(TPL[lang], S.headBlock(m, lang));
+  const page = (lang, m) => S.withShare(S.withHead(TPL[lang], S.headBlock(m, lang)), m);
 
   // 4. the two indexable pages
   for (const lang of ['en', 'es']) {
-    const m = { ...S.HOME[lang], url: ALT[lang], alt: ALT, xdefault: S.SITE, image: `${S.SITE}og/hook${lang === 'es' ? '-es' : ''}.jpg`, imageAlt: S.Q[lang] };
+    const m = { ...S.HOME[lang], share: lang === 'es' ? 'Gibraltar es un 40 % más grande que en 1901. ¿Y si no dejara de crecer?' : 'Gibraltar is 40% bigger than it was in 1901. What if it never stopped growing?', url: ALT[lang], alt: ALT, xdefault: S.SITE, image: `${S.SITE}og/hook${lang === 'es' ? '-es' : ''}.jpg`, imageAlt: S.Q[lang] };
     write(path.join(DIST, lang === 'es' ? 'es/index.html' : 'index.html'), page(lang, m));
   }
 

@@ -6,7 +6,7 @@ No search text, IP data or personal data is pushed. Town searches report only th
 
 ## Consent
 
-GA4 sets cookies, so the site asks first. The build sets Google Consent Mode to denied before Tag Manager loads. The site's own banner (EN and ES, equal Accept and Reject buttons) updates `analytics_storage` to granted only when someone accepts. The choice is remembered on the device, and "Change cookie settings" in the privacy section reopens the banner. People who reject send cookieless pings only. Details in `PRIVACY.md`.
+GA4 sets cookies, so the site asks first. The build sets Google Consent Mode to denied before Tag Manager loads. The site's own banner (EN and ES, equal "Accept analytics" and "Reject analytics" buttons) updates `analytics_storage` to granted only when someone accepts. The choice is remembered on the device, and the Cookies button in the top bar reopens the banner from any screen. People who reject send cookieless pings only. Details in `PRIVACY.md`.
 
 ## Setting up Tag Manager and GA4
 
