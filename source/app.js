@@ -525,13 +525,14 @@ function add2dLayer(k, img, replace) {
       setTimeout(step, 0); return;
     }
     const b = LAYERS[k][1]; L2[k] = { b, lv, deg: (b[2] - b[0]) / lv[0].w };
-    r2Key = ''; if (window.__ready) req();
+    r2Key = ''; r2Bg = true; if (window.__ready) req();
   };
   step();
 }
-let r2Job = 0, r2Base = '', r2Hi = false;
+let r2Job = 0, r2Base = '', r2Hi = false, r2Bg = false;
 function render2d(cam, kmpp, ox, oy, s, hull) {
-  const sharp = r2Sharp, scale = sharp ? Math.min(dpr, 1.5) : r2Scale;
+  // a new image arriving (not a scroll) redraws straight at full sharpness, in slices, with the old picture left up meanwhile
+  const sharp = r2Sharp || (r2Bg && r2Base !== ''), scale = sharp ? Math.min(dpr, 1.5) : r2Scale; r2Bg = false;
   const base = [cam.lat.toFixed(5), cam.lon.toFixed(5), kmpp.toPrecision(6), ox | 0, oy | 0, s.toPrecision(7), hull.toFixed(3), W, H, L2.filter(Boolean).length].join(), key = base + ',' + scale;
   if (key === r2Key) return;
   // same view, and its sharp version is being drawn or already on screen: nothing to redo
