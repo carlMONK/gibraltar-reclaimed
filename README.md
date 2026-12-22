@@ -108,6 +108,9 @@ A deploy clears the CDN. Platform caches (WhatsApp, Facebook, LinkedIn) don't cl
 
 ## Known limits
 
+- **Scroll length in the page:** `<div id="spacer" style="height:3215vh">` in `index.html` holds the story's scroll length before the script runs, so nothing jumps on load. It is (number of screens + 1) × 100vh. If screens are added or removed, update it (the script sets the exact value either way).
+- **2D map on devices without a graphics chip:** where WebGL would run in software (SwiftShader, llvmpipe), the site uses the 2D map. Add `?render=gl` to force the 3D map, `?render=2d` to force 2D.
+
 - **Untested on real devices.** iPhone Safari, Android Chrome and the Instagram, Facebook and WhatsApp in-app browsers have not been tested on real phones. The checklist is in `QA.md`.
 - **Social previews not yet verified live.** They can only be checked once the domain is live.
 - **Licensing** (`LICENSES.md`): clear for non-commercial use, apart from one decision on two toned IWM photos and one check on an AWM photo.

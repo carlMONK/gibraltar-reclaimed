@@ -10,15 +10,18 @@ GA4 sets cookies, so the site asks first. The build sets Google Consent Mode to 
 
 ## Setting up Tag Manager and GA4
 
-1. In GA4: create a property for gibraltarreclaimed.com and a Web data stream. Copy the **Measurement ID** (`G-…`).
-2. In Tag Manager, go to Admin › Import Container and choose `analytics/gtm-container-import.json`:
-   - Workspace: new
+Your GA4 property is `G-MXC7KGKWYC`. Its Google tag is already in container GTM-WJW98F7D: page views were seen arriving on 22 December 2026, in cookieless mode before consent. So only the site's own events need adding:
+
+1. In Tag Manager, go to Admin › Import Container and choose `analytics/gtm-events-only-import.json`:
+   - Workspace: existing (Default Workspace)
    - Option: **Merge**, then **Rename conflicting**
-3. Open the variable **GA4 Measurement ID** and replace `G-XXXXXXXXXX` with yours.
+2. Press **Submit**, then **Publish**.
+
+The measurement ID is already filled in. Don't import `gtm-container-import.json` into this container: it carries a second Google tag and every page view would count twice. That file is only for a fresh, empty container.
 
 The import adds:
 
-- **Google tag - GA4**, firing on Initialization - All Pages.
+- (full file only) **Google tag - GA4**, firing on Initialization - All Pages.
 - **GA4 event - site events**, firing on every `gr_*` event. It sends the event name without the prefix (`share`, `story_screen` …) and the parameters below.
 - **One data layer variable per parameter**, plus the trigger.
 

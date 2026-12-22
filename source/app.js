@@ -86,7 +86,7 @@ const T = {
     town_h: 'Is Gibraltar bigger than your town?', town_label: 'Pick a place', town_share: 'Share this', town_go: 'Show me that year',
     town_note: 'Area only. Matching a town in size is not the same as reaching it.',
     moments_h: 'Pick a moment to send', sources_h: 'Sources and method',
-    sum1: 'Read the whole timeline', sum2: 'How the projection works', sum3: 'Data and image credits', ck_text: 'Can we count your visit with Google Analytics? It sets cookies only if you accept.', ck_yes: 'Accept analytics', ck_no: 'Reject analytics', ck_more: 'How we use analytics', pv_h: 'Privacy and cookies', pv_p: 'This site sets no cookies of its own. It keeps one thing on your device: your cookie choice, saved in your browser’s local storage so we don’t ask again. It is never sent anywhere. Google Tag Manager loads on every visit. If you accept analytics, Google Analytics sets cookies (_ga and _ga_…, kept for up to two years) to count visits and to see which parts of the story are read, which towns are compared and what is shared. If you reject, or until you choose, no analytics cookies are set and no identifier is stored. Google Analytics still receives cookieless signals: that a page was viewed or a button used, the page address, your browser and device type, and your IP address, which Google uses to estimate your country and says it does not store. These signals can’t be linked from one visit to the next; Google may use them to estimate total visits. What you type in a search never leaves your device; only its length, and the town you pick, are counted. Fonts load from Google Fonts, which also sees your IP address. Change your choice at any time with the Cookies button at the top of the page.', pv_contact: 'Questions about privacy: ', ck_settings: 'Change cookie settings', ck_short: 'Cookies', ck_cur_g: 'You accepted analytics. You can change that here.', ck_cur_d: 'You rejected analytics. You can change that here.', a_lang: 'Language', a_wa: 'Send on WhatsApp', a_fb: 'Share on Facebook', a_x: 'Share on X', a_cp: 'Copy link', a_close: 'Close', a_fmt: 'Card format', a_sim: 'Growth simulator', a_intro: 'Introduction', a_dock: 'Timeline and sharing', a_secs: 'Sections', a_year: 'Year', htag: 'Hypothetical', cmp_fig_load: 'Loading outline…', imcred: 'Imagery: Sentinel-2 cloudless – <a href="https://s2maps.eu" target="_blank" rel="noopener">s2maps.eu</a> by EOX', card_bnd: 'Boundaries: © EuroGeographics', cr_privacy: 'Privacy: visits are counted with Plausible Analytics, which sets no cookies and collects no personal data. Searches are counted by length only, never by what was typed.', cr_land: 'Land area: 1901 Census of the British Empire; UN ST/TRI/SER.A/19 (1960); Statistics Office key indicators (2026).', cr_recl: 'Reclamation: Annual Report 2006 p.35; Statesman’s Year-Book 1913; Royal Engineers Journal 1946; Ministry for Heritage; Marine Strategy assessment; Gibraltar Development Plan; North Mole environmental statement; Hansard 30 March 2017; Government press releases April 2019, August 2026 and December 2026. Each history screen links its own sources.', cr_vb: 'Varyl Begg Estate: 652 homes, Gibraltar National Museum. No documented reclaimed area, so no pitch count.', cr_muni: 'Municipal areas: Instituto Geográfico Nacional (IGN), municipalities file revised 20 October 2025 (CC BY 4.0 ign.es), used for every Spanish comparison. La Línea: IGN gives 26.67 km², Andalusia’s statistics institute (IECA) gives 19.24 km². On the IECA figure, Gibraltar would pass it in 2413 instead of 2534. Municipal outlines: Eurostat GISCO LAU 2024, simplified. Administrative boundaries: © EuroGeographics.', cr_areas: 'Other areas: Vatican City, Vatican City State, about 0.44 km². Monaco, Government of Monaco, 2.08 km² (NDC 2025). UK 242,742.54 km² and Wales 20,736.74 km², ONS Standard Area Measurements 2024 (Open Government Licence v3.0; contains OS data © Crown copyright and database right 2024). Andalucía, IECA, 87,597 km². Spain, INE, 505,990 km². Continents, CIA World Factbook (2023), area rankings: Asia 44,568,500 km², Africa 30,065,000, North America 24,473,000, South America 17,819,000, Antarctica 14,200,000, Europe 9,948,000, Australia 7,741,220. Continent sizes depend on where the borders are drawn: Europe is given anywhere from 9.9 to 10.5 million km², which would put “Bigger than Europe” anywhere from 7296 to 7317.', cr_sat: 'Satellite: Sentinel-2 cloudless – <a href="https://s2maps.eu" target="_blank" rel="noopener">https://s2maps.eu</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Colour graded and reprojected.', cr_outline: 'Gibraltar outline: geoBoundaries 2021 (Runfola et al.), CC BY 4.0, simplified.', cr_photos: 'Photos: Royal Aircraft Establishment / IWM RAE-O 651; Walter Mittelholzer / ETH-Bibliothek Zürich, LBS_MH02-05-0035, public domain; Lt G. W. Dallison / IWM GM 121; Australian War Memorial P03985.007; M McBey, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. Toned blue.',
+    sum1: 'Read the whole timeline', sum2: 'How the projection works', sum3: 'Data and image credits', ck_text: 'Can we count your visit with Google Analytics? It sets cookies only if you accept.', ck_yes: 'Accept analytics', ck_no: 'Reject analytics', ck_more: 'How we use analytics', pv_h: 'Privacy and cookies', pv_p: 'This site sets no cookies of its own. It keeps one thing on your device: your cookie choice, saved in your browser’s local storage so we don’t ask again. It is never sent anywhere. Google Tag Manager loads on every visit. If you accept analytics, Google Analytics sets cookies (_ga and _ga_…, kept for up to two years) to count visits and to see which parts of the story are read, which towns are compared and what is shared. If you reject, or until you choose, no analytics cookies are set and no identifier is stored. Google Analytics still receives cookieless signals: that a page was viewed or a button used, the page address, your browser and device type, and your IP address, which Google uses to estimate your country and says it does not store. These signals can’t be linked from one visit to the next; Google may use them to estimate total visits. What you type in a search never leaves your device; only its length, and the town you pick, are counted. Change your choice at any time with the Cookies button at the top of the page.', pv_contact: 'Questions about privacy: ', ck_settings: 'Change cookie settings', ck_short: 'Cookies', ck_cur_g: 'You accepted analytics. You can change that here.', ck_cur_d: 'You rejected analytics. You can change that here.', a_lang: 'Language', a_wa: 'Send on WhatsApp', a_fb: 'Share on Facebook', a_x: 'Share on X', a_cp: 'Copy link', a_close: 'Close', a_fmt: 'Card format', a_sim: 'Growth simulator', a_intro: 'Introduction', a_dock: 'Timeline and sharing', a_secs: 'Sections', a_year: 'Year', htag: 'Hypothetical', cmp_fig_load: 'Loading outline…', imcred: 'Imagery: Sentinel-2 cloudless – <a href="https://s2maps.eu" target="_blank" rel="noopener">s2maps.eu</a> by EOX', card_bnd: 'Boundaries: © EuroGeographics', cr_privacy: 'Privacy: visits are counted with Plausible Analytics, which sets no cookies and collects no personal data. Searches are counted by length only, never by what was typed.', cr_land: 'Land area: 1901 Census of the British Empire; UN ST/TRI/SER.A/19 (1960); Statistics Office key indicators (2026).', cr_recl: 'Reclamation: Annual Report 2006 p.35; Statesman’s Year-Book 1913; Royal Engineers Journal 1946; Ministry for Heritage; Marine Strategy assessment; Gibraltar Development Plan; North Mole environmental statement; Hansard 30 March 2017; Government press releases April 2019, August 2026 and December 2026. Each history screen links its own sources.', cr_vb: 'Varyl Begg Estate: 652 homes, Gibraltar National Museum. No documented reclaimed area, so no pitch count.', cr_muni: 'Municipal areas: Instituto Geográfico Nacional (IGN), municipalities file revised 20 October 2025 (CC BY 4.0 ign.es), used for every Spanish comparison. La Línea: IGN gives 26.67 km², Andalusia’s statistics institute (IECA) gives 19.24 km². On the IECA figure, Gibraltar would pass it in 2413 instead of 2534. Municipal outlines: Eurostat GISCO LAU 2024, simplified. Administrative boundaries: © EuroGeographics.', cr_areas: 'Other areas: Vatican City, Vatican City State, about 0.44 km². Monaco, Government of Monaco, 2.08 km² (NDC 2025). UK 242,742.54 km² and Wales 20,736.74 km², ONS Standard Area Measurements 2024 (Open Government Licence v3.0; contains OS data © Crown copyright and database right 2024). Andalucía, IECA, 87,597 km². Spain, INE, 505,990 km². Continents, CIA World Factbook (2023), area rankings: Asia 44,568,500 km², Africa 30,065,000, North America 24,473,000, South America 17,819,000, Antarctica 14,200,000, Europe 9,948,000, Australia 7,741,220. Continent sizes depend on where the borders are drawn: Europe is given anywhere from 9.9 to 10.5 million km², which would put “Bigger than Europe” anywhere from 7296 to 7317.', cr_sat: 'Satellite: Sentinel-2 cloudless – <a href="https://s2maps.eu" target="_blank" rel="noopener">https://s2maps.eu</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Colour graded and reprojected.', cr_outline: 'Gibraltar outline: geoBoundaries 2021 (Runfola et al.), CC BY 4.0, simplified.', cr_photos: 'Photos: Royal Aircraft Establishment / IWM RAE-O 651; Walter Mittelholzer / ETH-Bibliothek Zürich, LBS_MH02-05-0035, public domain; Lt G. W. Dallison / IWM GM 121; Australian War Memorial P03985.007; M McBey, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. Toned blue.',
     method_p: 'Area follows A(y) = 6.8 × exp[ln(6.8 / 4.856) × (y − 2026) / 125] km², about 0.27% a year, doubling every 257 years. The shape is a simplified outline of the 2021 geoBoundaries border, fixed at 36.135°N 5.35°W on an equal-area grid and scaled evenly. A town counts as reached when the outline first covers its centre point. Size comparisons use IGN municipal areas. An outline touching another coast does not mean the sea between would actually close. Dates are indicative.',
     proto_note: 'Everything after 2026 is a hypothetical projection, not a forecast.',
     town_already: n => `Gibraltar is <b>already bigger</b> than ${n}.`, town_year: (n, y) => `Gibraltar would match ${n} by area in <b>${y}</b>.`,
@@ -136,7 +136,7 @@ const T = {
     town_h: '¿Es Gibraltar más grande que tu pueblo?', town_label: 'Elige un municipio', town_share: 'Compartir', town_go: 'Ver ese año',
     town_note: 'Solo superficie. Igualar el tamaño de un municipio no es llegar a él.',
     moments_h: 'Elige un momento para compartir', sources_h: 'Fuentes y método',
-    sum1: 'Leer toda la cronología', sum2: 'Cómo funciona la proyección', sum3: 'Créditos de datos e imágenes', ck_text: '¿Podemos contar tu visita con Google Analytics? Solo usa cookies si aceptas.', ck_yes: 'Aceptar analítica', ck_no: 'Rechazar analítica', ck_more: 'Cómo usamos la analítica', pv_h: 'Privacidad y cookies', pv_p: 'Esta web no usa cookies propias. Guarda una sola cosa en tu dispositivo: tu elección sobre las cookies, en el almacenamiento local del navegador, para no volver a preguntarte. Nunca se envía a ninguna parte. Google Tag Manager se carga en todas las visitas. Si aceptas la analítica, Google Analytics usa cookies (_ga y _ga_…, que duran hasta dos años) para contar las visitas y saber qué partes de la historia se leen, qué municipios se comparan y qué se comparte. Si la rechazas, o mientras no elijas, no se usan cookies de analítica ni se guarda ningún identificador. Google Analytics sigue recibiendo señales sin cookies: que se ha visto una página o pulsado un botón, la dirección de la página, el tipo de navegador y dispositivo, y tu dirección IP, que Google usa para estimar tu país y dice que no guarda. Estas señales no se pueden relacionar de una visita a otra; Google puede usarlas para estimar el total de visitas. Lo que escribes en una búsqueda nunca sale de tu dispositivo; solo se cuenta su longitud y el municipio que eliges. Las fuentes tipográficas se cargan desde Google Fonts, que también ve tu dirección IP. Puedes cambiar tu elección cuando quieras con el botón Cookies, arriba de la página.', pv_contact: 'Consultas sobre privacidad: ', ck_settings: 'Cambiar la configuración de cookies', ck_short: 'Cookies', ck_cur_g: 'Aceptaste la analítica. Puedes cambiarlo aquí.', ck_cur_d: 'Rechazaste la analítica. Puedes cambiarlo aquí.', a_lang: 'Idioma', a_wa: 'Enviar por WhatsApp', a_fb: 'Compartir en Facebook', a_x: 'Compartir en X', a_cp: 'Copiar enlace', a_close: 'Cerrar', a_fmt: 'Formato de la tarjeta', a_sim: 'Simulador de crecimiento', a_intro: 'Introducción', a_dock: 'Cronología y compartir', a_secs: 'Secciones', a_year: 'Año', htag: 'Hipotético', cmp_fig_load: 'Cargando el contorno…', imcred: 'Imágenes: Sentinel-2 cloudless – <a href="https://s2maps.eu" target="_blank" rel="noopener">s2maps.eu</a> de EOX', card_bnd: 'Límites: © EuroGeographics', cr_privacy: 'Privacidad: las visitas se cuentan con Plausible Analytics, que no usa cookies ni recoge datos personales. De las búsquedas solo se cuenta la longitud, nunca lo que se escribe.', cr_land: 'Superficie: Censo del Imperio británico de 1901; ONU ST/TRI/SER.A/19 (1960); indicadores clave de la Oficina de Estadística de Gibraltar (2026).', cr_recl: 'Terrenos ganados al mar: Informe Anual 2006, p. 35; Statesman’s Year-Book 1913; Royal Engineers Journal 1946; Ministerio de Patrimonio; evaluación de la Estrategia Marina; Plan de Desarrollo de Gibraltar; declaración ambiental de North Mole; Hansard, 30 de marzo de 2017; notas de prensa del Gobierno de abril de 2019, agosto de 2026 y diciembre de 2026. Cada pantalla histórica enlaza sus propias fuentes.', cr_vb: 'Varyl Begg Estate: 652 viviendas, Museo Nacional de Gibraltar. No hay una superficie ganada documentada, así que no hay recuento en campos de fútbol.', cr_muni: 'Superficies municipales: Instituto Geográfico Nacional (IGN), fichero de municipios revisado el 20 de octubre de 2025 (CC BY 4.0 ign.es), usado en todas las comparaciones con España. La Línea: el IGN da 26,67 km² y el Instituto de Estadística y Cartografía de Andalucía (IECA), 19,24 km². Con la cifra del IECA, Gibraltar la superaría en 2413 en lugar de 2534. Contornos municipales: Eurostat GISCO LAU 2024, simplificados. Límites administrativos: © EuroGeographics.', cr_areas: 'Otras superficies: Ciudad del Vaticano, Estado de la Ciudad del Vaticano, unos 0,44 km². Mónaco, Gobierno de Mónaco, 2,08 km² (NDC 2025). Reino Unido 242.742,54 km² y Gales 20.736,74 km², ONS Standard Area Measurements 2024 (Open Government Licence v3.0; contiene datos de OS © Crown copyright and database right 2024). Andalucía, IECA, 87.597 km². España, INE, 505.990 km². Continentes, CIA World Factbook (2023), clasificación por superficie: Asia 44.568.500 km², África 30.065.000, Norteamérica 24.473.000, Sudamérica 17.819.000, Antártida 14.200.000, Europa 9.948.000, Australia 7.741.220. El tamaño de un continente depende de dónde se trace la frontera: según la fuente, Europa mide entre 9,9 y 10,5 millones de km², lo que situaría el momento «más grande que Europa» entre 7296 y 7317.', cr_sat: 'Satélite: Sentinel-2 cloudless – <a href="https://s2maps.eu" target="_blank" rel="noopener">https://s2maps.eu</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017), <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>. Color corregido y reproyectado.', cr_outline: 'Contorno de Gibraltar: geoBoundaries 2021 (Runfola et al.), CC BY 4.0, simplificado.', cr_photos: 'Fotos: Royal Aircraft Establishment / IWM RAE-O 651; Walter Mittelholzer / ETH-Bibliothek Zürich, LBS_MH02-05-0035, dominio público; Lt G. W. Dallison / IWM GM 121; Australian War Memorial P03985.007; M McBey, <a href="https://creativecommons.org/licenses/by/2.0/deed.es" target="_blank" rel="noopener">CC BY 2.0</a>. Virados a azul.',
+    sum1: 'Leer toda la cronología', sum2: 'Cómo funciona la proyección', sum3: 'Créditos de datos e imágenes', ck_text: '¿Podemos contar tu visita con Google Analytics? Solo usa cookies si aceptas.', ck_yes: 'Aceptar analítica', ck_no: 'Rechazar analítica', ck_more: 'Cómo usamos la analítica', pv_h: 'Privacidad y cookies', pv_p: 'Esta web no usa cookies propias. Guarda una sola cosa en tu dispositivo: tu elección sobre las cookies, en el almacenamiento local del navegador, para no volver a preguntarte. Nunca se envía a ninguna parte. Google Tag Manager se carga en todas las visitas. Si aceptas la analítica, Google Analytics usa cookies (_ga y _ga_…, que duran hasta dos años) para contar las visitas y saber qué partes de la historia se leen, qué municipios se comparan y qué se comparte. Si la rechazas, o mientras no elijas, no se usan cookies de analítica ni se guarda ningún identificador. Google Analytics sigue recibiendo señales sin cookies: que se ha visto una página o pulsado un botón, la dirección de la página, el tipo de navegador y dispositivo, y tu dirección IP, que Google usa para estimar tu país y dice que no guarda. Estas señales no se pueden relacionar de una visita a otra; Google puede usarlas para estimar el total de visitas. Lo que escribes en una búsqueda nunca sale de tu dispositivo; solo se cuenta su longitud y el municipio que eliges. Puedes cambiar tu elección cuando quieras con el botón Cookies, arriba de la página.', pv_contact: 'Consultas sobre privacidad: ', ck_settings: 'Cambiar la configuración de cookies', ck_short: 'Cookies', ck_cur_g: 'Aceptaste la analítica. Puedes cambiarlo aquí.', ck_cur_d: 'Rechazaste la analítica. Puedes cambiarlo aquí.', a_lang: 'Idioma', a_wa: 'Enviar por WhatsApp', a_fb: 'Compartir en Facebook', a_x: 'Compartir en X', a_cp: 'Copiar enlace', a_close: 'Cerrar', a_fmt: 'Formato de la tarjeta', a_sim: 'Simulador de crecimiento', a_intro: 'Introducción', a_dock: 'Cronología y compartir', a_secs: 'Secciones', a_year: 'Año', htag: 'Hipotético', cmp_fig_load: 'Cargando el contorno…', imcred: 'Imágenes: Sentinel-2 cloudless – <a href="https://s2maps.eu" target="_blank" rel="noopener">s2maps.eu</a> de EOX', card_bnd: 'Límites: © EuroGeographics', cr_privacy: 'Privacidad: las visitas se cuentan con Plausible Analytics, que no usa cookies ni recoge datos personales. De las búsquedas solo se cuenta la longitud, nunca lo que se escribe.', cr_land: 'Superficie: Censo del Imperio británico de 1901; ONU ST/TRI/SER.A/19 (1960); indicadores clave de la Oficina de Estadística de Gibraltar (2026).', cr_recl: 'Terrenos ganados al mar: Informe Anual 2006, p. 35; Statesman’s Year-Book 1913; Royal Engineers Journal 1946; Ministerio de Patrimonio; evaluación de la Estrategia Marina; Plan de Desarrollo de Gibraltar; declaración ambiental de North Mole; Hansard, 30 de marzo de 2017; notas de prensa del Gobierno de abril de 2019, agosto de 2026 y diciembre de 2026. Cada pantalla histórica enlaza sus propias fuentes.', cr_vb: 'Varyl Begg Estate: 652 viviendas, Museo Nacional de Gibraltar. No hay una superficie ganada documentada, así que no hay recuento en campos de fútbol.', cr_muni: 'Superficies municipales: Instituto Geográfico Nacional (IGN), fichero de municipios revisado el 20 de octubre de 2025 (CC BY 4.0 ign.es), usado en todas las comparaciones con España. La Línea: el IGN da 26,67 km² y el Instituto de Estadística y Cartografía de Andalucía (IECA), 19,24 km². Con la cifra del IECA, Gibraltar la superaría en 2413 en lugar de 2534. Contornos municipales: Eurostat GISCO LAU 2024, simplificados. Límites administrativos: © EuroGeographics.', cr_areas: 'Otras superficies: Ciudad del Vaticano, Estado de la Ciudad del Vaticano, unos 0,44 km². Mónaco, Gobierno de Mónaco, 2,08 km² (NDC 2025). Reino Unido 242.742,54 km² y Gales 20.736,74 km², ONS Standard Area Measurements 2024 (Open Government Licence v3.0; contiene datos de OS © Crown copyright and database right 2024). Andalucía, IECA, 87.597 km². España, INE, 505.990 km². Continentes, CIA World Factbook (2023), clasificación por superficie: Asia 44.568.500 km², África 30.065.000, Norteamérica 24.473.000, Sudamérica 17.819.000, Antártida 14.200.000, Europa 9.948.000, Australia 7.741.220. El tamaño de un continente depende de dónde se trace la frontera: según la fuente, Europa mide entre 9,9 y 10,5 millones de km², lo que situaría el momento «más grande que Europa» entre 7296 y 7317.', cr_sat: 'Satélite: Sentinel-2 cloudless – <a href="https://s2maps.eu" target="_blank" rel="noopener">https://s2maps.eu</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017), <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>. Color corregido y reproyectado.', cr_outline: 'Contorno de Gibraltar: geoBoundaries 2021 (Runfola et al.), CC BY 4.0, simplificado.', cr_photos: 'Fotos: Royal Aircraft Establishment / IWM RAE-O 651; Walter Mittelholzer / ETH-Bibliothek Zürich, LBS_MH02-05-0035, dominio público; Lt G. W. Dallison / IWM GM 121; Australian War Memorial P03985.007; M McBey, <a href="https://creativecommons.org/licenses/by/2.0/deed.es" target="_blank" rel="noopener">CC BY 2.0</a>. Virados a azul.',
     method_p: 'La superficie sigue A(y) = 6,8 × exp[ln(6,8 / 4,856) × (y − 2026) / 125] km², un 0,27 % al año, y se duplica cada 257 años. La forma es un contorno simplificado de la frontera de geoBoundaries 2021, fijado en 36,135°N 5,35°O sobre una cuadrícula de áreas iguales y escalado de forma uniforme. Un municipio cuenta como alcanzado cuando el contorno cubre su punto central. Las comparaciones de tamaño usan las superficies municipales del IGN. Que el contorno toque otra costa no significa que el mar entre ambas llegara a cerrarse. Las fechas son orientativas.',
     proto_note: 'Todo lo posterior a 2026 es una proyección hipotética, no una previsión.',
     town_already: n => `Gibraltar <b>ya es más grande</b> que ${n}.`, town_year: (n, y) => `Gibraltar igualaría a ${n} en superficie en <b>${y}</b>.`,
@@ -292,6 +292,8 @@ const LANE = [[-8.5, 36.0], [-7.0, 35.95], [-6.2, 35.93], [-5.75, 35.94], [-5.45
 
 // ---------- helpers ----------
 const $ = id => document.getElementById(id);
+// number formatting: one Intl formatter per locale and option set, not a new one for every number (same output)
+{ const C = new Map(), nl = Number.prototype.toLocaleString; if (typeof Intl === 'object') Number.prototype.toLocaleString = function (l, o) { const k = (l || '') + '|' + (o ? JSON.stringify(o) : ''); let f = C.get(k); if (!f) { try { f = new Intl.NumberFormat(l, o); } catch (e) { return nl.call(this, l, o); } C.set(k, f); } return f.format(this); }; }
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ss = t => t * t * (3 - 2 * t);
 const band = (v, a, b, c, d) => clamp((v - a) / (b - a), 0, 1) * clamp((d - v) / (d - c), 0, 1);
@@ -361,7 +363,12 @@ function camAt(y) {
 
 // ---------- WebGL ----------
 let cv = $('map');
-let gl = QS.get('render') === '2d' ? null : cv.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true });
+let gl = QS.get('render') === '2d' ? null : cv.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true, failIfMajorPerformanceCaveat: QS.get('render') !== 'gl' });
+// no graphics chip (the map would be drawn in software, a fraction of a second per frame): the 2D map is smoother there
+if (gl && QS.get('render') !== 'gl') {
+  const dri = gl.getExtension('WEBGL_debug_renderer_info'), rn = dri ? String(gl.getParameter(dri.UNMASKED_RENDERER_WEBGL) || '') : '';
+  if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(rn)) { const lc = gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); gl = null; }
+}
 const VS = `#version 300 es
 in vec2 p; void main(){gl_Position=vec4(p,0.,1.);}`;
 const FS = `#version 300 es
@@ -496,22 +503,42 @@ function start2d() {
   document.documentElement.classList.add('r2d');
   LIMG.forEach((im, k) => { if (im.complete && im.naturalWidth) add2dLayer(k, im); });
 }
-function add2dLayer(k, img) {
-  if (L2[k]) return;
-  const lv = []; let w = img.naturalWidth, h = img.naturalHeight, src = img;
-  for (let n = 0; n < 5 && w >= 16; n++) {
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
-    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, w, h);
-    lv.push({ w, h, d: x.getImageData(0, 0, w, h).data }); src = c; w >>= 1; h >>= 1;
-  }
-  const b = LAYERS[k][1]; L2[k] = { b, lv, deg: (b[2] - b[0]) / lv[0].w };
-  r2Key = '';
+// layers are built a level at a time between frames; a sharper copy replaces the old one only when complete
+const L2tok = [];
+function add2dLayer(k, img, replace) {
+  if (L2[k] && !replace) return;
+  const tok = L2tok[k] = (L2tok[k] || 0) + 1;
+  const lv = []; let w = img.naturalWidth, h = img.naturalHeight, src = img, n = 0, c = null, x = null, d = null, y = 0;
+  const step = () => {
+    if (L2tok[k] !== tok) return;
+    if (c) {   // read the level back a strip at a time
+      const t1 = performance.now();
+      while (y < h && performance.now() - t1 < 8) { const sh = Math.min(h - y, Math.max(8, (65536 / w) | 0)); d.set(x.getImageData(0, y, w, sh).data, y * w * 4); y += sh; }
+      if (y < h) { setTimeout(step, 0); return; }
+      lv.push({ w, h, d }); src = c; w >>= 1; h >>= 1; n++; c = null;
+      setTimeout(step, 0); return;
+    }
+    if (n < 5 && w >= 16) {
+      c = document.createElement('canvas'); c.width = w; c.height = h;
+      x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, w, h);
+      d = new Uint8ClampedArray(w * h * 4); y = 0;
+      setTimeout(step, 0); return;
+    }
+    const b = LAYERS[k][1]; L2[k] = { b, lv, deg: (b[2] - b[0]) / lv[0].w };
+    r2Key = ''; if (window.__ready) req();
+  };
+  step();
 }
+let r2Job = 0, r2Base = '', r2Hi = false;
 function render2d(cam, kmpp, ox, oy, s, hull) {
-  const scale = r2Sharp ? Math.min(dpr, 1.5) : r2Scale;
-  const key = [cam.lat.toFixed(5), cam.lon.toFixed(5), kmpp.toPrecision(6), ox | 0, oy | 0, s.toPrecision(7), hull.toFixed(3), W, H, scale, L2.filter(Boolean).length].join();
+  const sharp = r2Sharp, scale = sharp ? Math.min(dpr, 1.5) : r2Scale;
+  const base = [cam.lat.toFixed(5), cam.lon.toFixed(5), kmpp.toPrecision(6), ox | 0, oy | 0, s.toPrecision(7), hull.toFixed(3), W, H, L2.filter(Boolean).length].join(), key = base + ',' + scale;
   if (key === r2Key) return;
+  // same view, and its sharp version is being drawn or already on screen: nothing to redo
+  if (!sharp && r2Key !== '' && base === r2Base && r2Hi) return;
+  r2Base = base; r2Hi = sharp;
   r2Key = key;
+  const job = ++r2Job; r2Sharp = false; clearTimeout(r2Idle);
   const t0 = performance.now();
   const lw = Math.max(64, Math.round(W * scale)), lh = Math.max(64, Math.round(H * scale));
   if (!low || low.width !== lw || low.height !== lh) { low = document.createElement('canvas'); low.width = lw; low.height = lh; lowX = low.getContext('2d'); lowD = lowX.createImageData(lw, lh); }
@@ -520,8 +547,9 @@ function render2d(cam, kmpp, ox, oy, s, hull) {
   const limbK = clamp((kmpp * H - 800) / 3200, 0, 1), limbS = limbK * limbK * (3 - 2 * limbK);
   const lay = []; for (let n = L2.length - 1; n >= 0; n--) { const l = L2[n]; if (!l) continue; let m = 0; while (m < l.lv.length - 1 && l.deg * (2 << m) <= pixDeg) m++; lay.push([l.b, l.lv[m]]); }
   const E = EDGES, nE = E.length;
-  let i = 0;
-  for (let gy = 0; gy < lh; gy++) {
+  const rows = (g0, g1) => {
+  let i = g0 * lw * 4;
+  for (let gy = g0; gy < g1; gy++) {
     const yk = (H / 2 - oy - (gy + 0.5) / k) * kmpp;
     for (let gx = 0; gx < lw; gx++, i += 4) {
       const xk = ((gx + 0.5) / k - W / 2 - ox) * kmpp, rho = Math.hypot(xk, yk);
@@ -554,14 +582,27 @@ function render2d(cam, kmpp, ox, oy, s, hull) {
       d[i] = fr; d[i + 1] = fg; d[i + 2] = fb; d[i + 3] = 255;
     }
   }
+  };
+  const finish = () => {
   lowX.putImageData(lowD, 0, 0);
   c2.setTransform(1, 0, 0, 1, 0, 0); c2.imageSmoothingEnabled = true; c2.imageSmoothingQuality = 'high';
   c2.drawImage(low, 0, 0, cv.width, cv.height);
+  if (sharp) return;
   const dt = performance.now() - t0;
-  if (!r2Sharp) r2Scale = clamp(dt > 28 ? r2Scale * 0.8 : dt < 10 ? r2Scale * 1.15 : r2Scale, 0.2, 0.6);
+  r2Scale = clamp(dt > 28 ? r2Scale * 0.8 : dt < 10 ? r2Scale * 1.15 : r2Scale, 0.2, 0.6);
   // once scrolling stops, draw it again sharper
-  r2Sharp = false; clearTimeout(r2Idle);
   if (scale < Math.min(dpr, 1.5)) r2Idle = setTimeout(() => { r2Sharp = true; r2Key = ''; frame(); }, 220);
+  };
+  if (!sharp) { rows(0, lh); finish(); return; }
+  // the sharp version is drawn in short slices so the page never stalls; the quick one stays on screen meanwhile
+  let gy = 0;
+  const step = () => {
+    if (job !== r2Job) return;
+    const t1 = performance.now();
+    while (gy < lh && performance.now() - t1 < 8) { const g1 = Math.min(lh, gy + 4); rows(gy, g1); gy = g1; }
+    if (gy < lh) setTimeout(step, 0); else finish();
+  };
+  step();
 }
 function invLaea(x, y) {
   const sA = Math.sin(ANCHOR[0] * D2R), cA = Math.cos(ANCHOR[0] * D2R), rho = Math.hypot(x, y);
@@ -950,6 +991,7 @@ function cmpRoute(code, slug) {
 const esc = x => x.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function setStory(o) {
   const h = L(o, 'head') || '';
+  $('sh').toggleAttribute('aria-hidden', !h);
   $('sh').innerHTML = esc(h).replace(/\[\[(.+?)\]\]/, (_, k) => `<span class="kn" data-v="${k}">${k}</span>`);
   $('sb').textContent = L(o, 'body') || ''; $('sb').style.display = L(o, 'body') ? '' : 'none';
   { const ebx = $('eb'), hyp = o.k === 'model' && STOPS.indexOf(o) >= STOPS.findIndex(x => x.id === 'turn'), tg = L(o, 'tag') || ''; ebx.textContent = hyp ? t('eb_hyp') + (tg ? ' · ' + tg : '') : tg; ebx.className = hyp ? 'h' : ''; ebx.hidden = !ebx.textContent; }
@@ -1488,18 +1530,22 @@ function boot() {
   let done = 0, started = false; const NEED = 3;
   LIMG = LAYERS.map(() => null);
   const go = () => { done++; $('lp').textContent = Math.min(100, Math.round(done / NEED * 100)) + '%'; if (!started && done >= NEED) { started = true; ready(); } };
-  const put = (k, im) => { LIMG[k] = im; if (gl) loadTex(k, im, LAYERS[k][1]); else { L2[k] = null; add2dLayer(k, im); } if (started) { r2Key = ''; req(); } };
+  const put = (k, im) => { LIMG[k] = im; if (gl) loadTex(k, im, LAYERS[k][1]); else add2dLayer(k, im, true); if (started) { r2Key = ''; req(); } };
   const get = src => new Promise(res => { const i = new Image(); i.src = ROOT + src + '.' + EXT; i.decode().then(() => res(i), () => res(null)); });
   const lite = !!(navigator.connection && (navigator.connection.saveData || /(^|-)2g$/.test(navigator.connection.effectiveType || '')));
   webpOK.then(async () => {
     await Promise.all([0, 1, 2].map(async k => { const im = await get('img/lo/' + LAYERS[k][0]); if (im) put(k, im); go(); }));
     loadAreas();
     const far = LAYERS.map((_, k) => k).slice(3);
-    const queue = [[0, 1], ...far.map(k => [k, 0]), [1, 1], [2, 1], ...(lite ? [] : far.map(k => [k, 1]))];
+    const queue = gl ? [[0, 1], ...far.map(k => [k, 0]), [1, 1], [2, 1], ...(lite ? [] : far.map(k => [k, 1]))]
+      : [[0, 1], [1, 1], [2, 1], ...far.map(k => [k, 0]), ...(lite ? [] : far.map(k => [k, 1]))];
+    // the 2D map does its own pixel work for every layer: the far layers wait for the first scroll, tap or key
+    const gate = gl ? null : new Promise(res => { const ev = ['scroll', 'wheel', 'pointerdown', 'touchstart', 'keydown'], open = () => { ev.forEach(e => removeEventListener(e, open)); res(); }; ev.forEach(e => addEventListener(e, open, { passive: true })); });
     for (const [k, hi] of queue) {
+      if (gate && k >= 3) await gate;
       const im = await get('img/' + (hi ? '' : 'lo/') + LAYERS[k][0]);
       if (im && (hi || !LIMG[k])) put(k, im);
-      if (k === 2 && hi) loadMuni();   // the town list waits until the opening map is sharp
+      if (k === 2 && hi) { if (gate) gate.then(loadMuni); else loadMuni(); }   // the town list waits until the opening map is sharp (and, on the 2D map, for the first scroll)
     }
   });
 }

@@ -33,6 +33,7 @@ const appSrc = fs.readFileSync(path.join(PROTO, 'app.js'), 'utf8');
 
   // 2. assets
   cp(path.join(PROTO, 'img'), path.join(DIST, 'img'));
+  cp(path.join(PROTO, 'fonts'), path.join(DIST, 'fonts'));
   for (const f of ['muni.json', 'areas.json']) cp(path.join(PROTO, 'data', f), path.join(DIST, 'data', f));
   cp(path.join(PROTO, 'data/geo'), path.join(DIST, 'data/geo'));
   cp(path.join(PROTO, 'share/og'), path.join(DIST, 'og'));
@@ -43,7 +44,7 @@ const appSrc = fs.readFileSync(path.join(PROTO, 'app.js'), 'utf8');
   let html = fs.readFileSync(path.join(PROTO, 'index.html'), 'utf8');
   html = html.replace(/<title>[\s\S]*?<\/title>\s*/, '').replace(/<meta (name="description"|property="og:[^"]+"|name="twitter:[^"]+")[^>]*>\s*/g, '').replace(/<link rel="canonical"[^>]*>\s*/g, '');
   html = html.replace(/<meta name="claude:search"[^>]*>\s*/g, '');
-  html = html.replace(/(href|src)="app\.js"/g, `$1="/app.js?v=${V}"`).replace(/href="img\//g, 'href="/img/');
+  html = html.replace(/(href|src)="app\.js"/g, `$1="/app.js?v=${V}"`).replace(/href="img\//g, 'href="/img/').replace(/href="fonts\//g, 'href="/fonts/').replace(/url\(fonts\//g, 'url(/fonts/');
   let extra = '<meta name="gr-root" content="/"><meta name="gr-dist" content="1">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#061433">\n';
   const an = CFG.analytics || {};
   // Plausible: paste the snippet from Site settings > General > Site installation as "plausibleSnippet".

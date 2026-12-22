@@ -52,7 +52,7 @@ Facts and figures aren't copyright works in themselves. Sources are credited in 
 
 | Asset | Licence | Status |
 |---|---|---|
-| IBM Plex Sans Condensed (site, via Google Fonts) | SIL Open Font License 1.1 | Clear |
+| IBM Plex Sans Condensed and IBM Plex Mono (site, self-hosted in `fonts/`) | SIL Open Font License 1.1. IBM's own unmodified Latin1 and Pi subset files from `@ibm/plex-sans-condensed` 3.0.0 and `@ibm/plex-mono` 2.5.0, licence text in `fonts/OFL.txt`. Unmodified, so the Reserved Font Name "Plex" can stay | Clear |
 | IBM Plex Sans Condensed (bundled in the preview-image function) | SIL OFL 1.1. Official unmodified files from `@ibm/plex-sans-condensed` 3.0.0; licence text shipped alongside in `api/_lib/fonts/OFL.txt`. | Clear |
 | `@napi-rs/canvas`, `terser` | MIT, BSD-2-Clause | Clear |
 

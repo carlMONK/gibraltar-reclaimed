@@ -14,7 +14,6 @@ For the privacy review. Analytics runs through Google Tag Manager (GTM-WJW98F7D)
   - for town searches, **only the length of what was typed and the number of results**, never the text
 - **Nothing typed by a visitor leaves the browser.** No names, emails, accounts or free text.
 - **Third parties loaded:**
-  - Google Fonts (fonts.googleapis.com, fonts.gstatic.com): sees the visitor's IP address when the font loads.
   - Google Tag Manager, and through it GA4.
 
 ## GA4
@@ -45,14 +44,13 @@ Tag Manager loads on every visit, with Consent Mode defaulted to denied. That is
 - **Before a choice, or after rejecting:** no analytics cookies and no stored identifier. The GA4 tag still sends cookieless pings (page viewed, event, page address, browser and device type, IP address). Google says it uses the IP to estimate location and doesn't store it. The pings can't be joined across visits. Google can use them for modelled visitor totals.
 - **After accepting:** `_ga` and `_ga_<ID>` cookies, kept for up to two years.
 - **Searches:** the text typed is never sent. Only its length and the chosen town are recorded.
-- **Fonts** come from Google Fonts, which sees the IP address.
+- **Fonts** are served from the site itself. No font request goes to Google.
 
 If you'd rather send nothing at all before consent ("basic" consent mode), set the GA4 tag in Tag Manager to require `analytics_storage` (Tag settings, then Consent settings), then change the notice's wording on cookieless signals. As built, the notice matches advanced mode.
 
 ## Still needed
 
 1. Make sure privacy@gibraltarreclaimed.com receives mail (Namecheap email forwarding).
-2. Optional: self-host the fonts to drop the Google Fonts request. Technical only, no visual change.
 
 ## If Plausible is used as well or instead
 
