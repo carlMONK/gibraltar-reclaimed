@@ -28,6 +28,7 @@ SEO.md                 URLs, canonical, hreflang, what is and isn't indexed, and
 ANALYTICS.md           Events, parameters, provider setup
 FACTS.md               Every published number with its source, EN and ES, for press materials
 LICENSES.md            Rights and attribution for every image, map, dataset and font, with what still needs fixing
+MAINTENANCE.md         How the site is kept up to date
 PRIVACY.md             Privacy review pack (GA4 via GTM, consent, optional Plausible)
 analytics/             gtm-container-import.json: GA4 tags, trigger and variables for GTM-WJW98F7D
 config.json            Search Console token and GTM container ID used by the build

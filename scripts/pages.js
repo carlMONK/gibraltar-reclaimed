@@ -6,6 +6,7 @@ const S = require('../src/api/_lib/site.js');
 const ROOT = path.join(__dirname, '..'), C = path.join(ROOT, 'content'), DIST = path.join(ROOT, 'dist');
 const J = f => JSON.parse(fs.readFileSync(path.join(C, f), 'utf8'));
 const X = J('site.json'), SRC = J('sources.json'), MOD = '2026-12-24';
+const day = (d, l) => new Intl.DateTimeFormat(l === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d));
 const esc = S.esc, LI = { en: 0, es: 1 };
 const url = (k, l) => k === 'home' ? (l === 'es' ? '/es/' : '/') : '/' + X.slugs[k][LI[l]];
 const abs = (k, l) => S.SITE.replace(/\/$/, '') + url(k, l);
@@ -16,9 +17,9 @@ const parse = l => Object.fromEntries(fs.readFileSync(path.join(C, l + '.md'), '
 }));
 const P = { en: parse('en'), es: parse('es') };
 const W = {
-  en: { home: 'Gibraltar Reclaimed', homeT: 'What if Gibraltar never stopped growing?', homeS: 'The interactive story', other: 'Español', rel: 'Read next', checked: 'Last checked 24 December 2026', foot: 'An independent, non-commercial project.', all: 'All pages', skip: 'Skip to the content', menu: 'Pages',
+  en: { home: 'Gibraltar Reclaimed', homeT: 'What if Gibraltar never stopped growing?', homeS: 'The interactive story', other: 'Español', rel: 'Read next', checked: 'Last checked', foot: 'An independent, non-commercial project.', all: 'All pages', skip: 'Skip to the content', menu: 'Pages',
     q: 'Type a municipality in Spain', ph: 'For example, Marbella', load: 'Loading the list…', none: 'No match. Try fewer letters.', yes: (n, a) => `Gibraltar is already bigger than ${n} (${a} km²).`, no: (n, a, y) => `${n} is bigger: ${a} km² against Gibraltar’s 6.8. On the homepage’s hypothetical growth rate, Gibraltar would pass it in ${y}.`, map: 'Satellite map of Gibraltar with the main reclamation projects marked', mapc: 'Where the main projects are. Positions are approximate. * Planned, not built.', mapcr: 'Imagery: Sentinel-2 cloudless by EOX, 2016, CC BY 4.0' },
-  es: { home: 'Gibraltar Reclaimed', homeT: '¿Y si Gibraltar no dejara de crecer?', homeS: 'La historia interactiva', other: 'English', rel: 'Sigue leyendo', checked: 'Última revisión: 24 de diciembre de 2026', foot: 'Un proyecto independiente y no comercial.', all: 'Todas las páginas', skip: 'Ir al contenido', menu: 'Páginas',
+  es: { home: 'Gibraltar Reclaimed', homeT: '¿Y si Gibraltar no dejara de crecer?', homeS: 'La historia interactiva', other: 'English', rel: 'Sigue leyendo', checked: 'Última revisión:', foot: 'Un proyecto independiente y no comercial.', all: 'Todas las páginas', skip: 'Ir al contenido', menu: 'Páginas',
     q: 'Escribe un municipio de España', ph: 'Por ejemplo, Marbella', load: 'Cargando la lista…', none: 'Sin resultados. Prueba con menos letras.', yes: (n, a) => `Gibraltar ya es más grande que ${n} (${a} km²).`, no: (n, a, y) => `${n} es más grande: ${a} km² frente a los 6,8 de Gibraltar. Al ritmo hipotético de la portada, Gibraltar lo adelantaría en ${y}.`, map: 'Mapa por satélite de Gibraltar con los principales rellenos señalados', mapc: 'Dónde están las obras principales. Las posiciones son aproximadas. * Previsto, sin construir.', mapcr: 'Imagen: Sentinel-2 cloudless de EOX, 2016, CC BY 4.0' }
 };
 const fig = (k, l) => { const i = X.img[k], [alt, cap, cr] = i[l];
@@ -60,9 +61,9 @@ function render(k, l, fonts, extra, noscript) {
       return `<div class="tw${st ? ' st' : ''}">${(st ? b : t).replace(/<th>/g, '<th scope="col">')}</div>`; });
   const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
   const org = { '@type': 'Organization', '@id': S.SITE + '#org', name: 'Gibraltar Reclaimed', url: S.SITE, email: 'hello@gibraltarreclaimed.com' };
-  const g = [org, { '@type': k === 'F' ? 'AboutPage' : k === 'E' || k === 'G' ? 'WebPage' : 'Article', '@id': abs(k, l) + '#page', url: abs(k, l), mainEntityOfPage: abs(k, l), headline: p.title, name: p.title, description: p.desc, inLanguage: l, datePublished: MOD, dateModified: MOD, author: { '@id': S.SITE + '#org' }, publisher: { '@id': S.SITE + '#org' }, image: `${S.SITE}og/p/${k}-${l}.jpg`, isAccessibleForFree: true },
+  const g = [org, { '@type': k === 'F' ? 'AboutPage' : k === 'E' || k === 'G' ? 'WebPage' : 'Article', '@id': abs(k, l) + '#page', url: abs(k, l), mainEntityOfPage: abs(k, l), headline: p.title, name: p.title, description: p.desc, inLanguage: l, datePublished: MOD, dateModified: p.updated || MOD, author: { '@id': S.SITE + '#org' }, publisher: { '@id': S.SITE + '#org' }, image: `${S.SITE}og/p/${k}-${l}.jpg`, isAccessibleForFree: true },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: w.home, item: abs('home', l) }, { '@type': 'ListItem', position: 2, name: p.title, item: abs(k, l) }] }];
-  if (k === 'E') g.push({ '@type': 'Dataset', name: l === 'es' ? 'Rellenos de Gibraltar, de la década de 1890 a 2017' : 'Gibraltar land reclamation, 1890s to 2017', description: p.desc, url: abs(k, l), creator: { '@id': S.SITE + '#org' }, isAccessibleForFree: true, dateModified: MOD, spatialCoverage: 'Gibraltar', distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: S.SITE + 'data/gibraltar-reclamation.csv' }] });
+  if (k === 'E') g.push({ '@type': 'Dataset', name: l === 'es' ? 'Rellenos de Gibraltar, de la década de 1890 a 2017' : 'Gibraltar land reclamation, 1890s to 2017', description: p.desc, url: abs(k, l), creator: { '@id': S.SITE + '#org' }, isAccessibleForFree: true, dateModified: p.updated || MOD, spatialCoverage: 'Gibraltar', distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: S.SITE + 'data/gibraltar-reclamation.csv' }] });
   const t = p.title.length > 44 ? p.title : p.title + ' | Gibraltar Reclaimed';
   const head = S.headBlock({ title: t, desc: p.desc, url: abs(k, l), alt: { en: abs(k, 'en'), es: abs(k, 'es') }, xdefault: abs(k, 'en'), image: `${S.SITE}og/p/${k}-${l}.jpg`, imageAlt: p.title }, l).replace(/<!--\/?META-->/g, '').replace('content="website"', 'content="article"');
   const page = `<!DOCTYPE html>
@@ -76,7 +77,7 @@ ${extra}</head><body>${noscript}
 <a class="skip" href="#c">${w.skip}</a>
 <header class="t"><div><a class="b" href="${url('home', l)}">Gibraltar Reclaimed</a><nav aria-label="${w.menu}"><a href="#all">${w.all}</a><a href="${url(k, o)}" hreflang="${o}" lang="${o}">${w.other}</a></nav></div></header>
 <main id="c"><p class="bc"><a href="${url('home', l)}">${w.home}</a> / ${esc(p.title)}</p><article><h1>${esc(p.title)}</h1>
-${html}<p class="ck">${w.checked}. <a href="${url('F', l)}">${l === 'es' ? 'Quiénes somos y correcciones' : 'About us and corrections'}</a>.</p></article>
+${html}<p class="ck">${w.checked} ${day(p.updated || MOD, l)}. <a href="${url('F', l)}">${l === 'es' ? 'Quiénes somos y correcciones' : 'About us and corrections'}</a>.</p></article>
 <nav class="rel" aria-label="${w.rel}"><h2>${w.rel}</h2><ul>${p.rel.map(x => `<li><a href="${url(x, l)}">${esc(short(x, l))}<span>${esc(x === 'home' ? w.homeS : P[l][x].short)}</span></a></li>`).join('')}</ul></nav></main>
 <footer id="all"><div><div class="g">${groups(l)}</div><p style="margin:28px 0 0">${w.foot} <a href="mailto:hello@gibraltarreclaimed.com">hello@gibraltarreclaimed.com</a></p></div></footer>
 </body></html>`;
@@ -90,7 +91,7 @@ function buildPages({ fonts, extra, noscript }) {
   for (const k of X.order) for (const l of ['en', 'es']) {
     const { page } = render(k, l, fonts, extra, noscript), f = path.join(DIST, X.slugs[k][LI[l]] + '.html');
     fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, page);
-    sm += `  <url><loc>${abs(k, l)}</loc><lastmod>${MOD}</lastmod>${['en', 'es'].map(h => `<xhtml:link rel="alternate" hreflang="${h}" href="${abs(k, h)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${abs(k, 'en')}"/></url>\n`;
+    sm += `  <url><loc>${abs(k, l)}</loc><lastmod>${P[l][k].updated || MOD}</lastmod>${['en', 'es'].map(h => `<xhtml:link rel="alternate" hreflang="${h}" href="${abs(k, h)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${abs(k, 'en')}"/></url>\n`;
   }
   return sm;
 }
