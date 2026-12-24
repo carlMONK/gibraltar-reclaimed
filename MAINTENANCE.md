@@ -4,7 +4,7 @@ A weekly check looks for changes, drafts any edits on a branch and builds a test
 
 ## 1. What to check
 
-The check runs on Mondays from February to December. Look back 14 days, so a missed run loses nothing. On the first run of each February, look back to 24 December, because January has no runs. Skip anything the site, or an unmerged `update-*` branch, already covers.
+The check runs every Monday from 1 February 2027. Look back 14 days, so a missed run loses nothing. The first run looks back to 24 December 2026. Skip anything the site, or an unmerged `update-*` branch, already covers.
 
 | Source | Looking for |
 |---|---|
