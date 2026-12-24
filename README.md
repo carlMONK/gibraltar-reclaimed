@@ -2,7 +2,7 @@
 
 GibraltarReclaimed.com, English and Spanish. A scrollytelling piece about Gibraltar's land reclamation (real data to 2026, then a hypothetical projection), with a comparison tool for every Spanish municipality and share cards.
 
-Design, copy and data are approved and frozen. This package is everything needed to deploy, test and maintain it.
+The homepage design is approved. Homepage wording was corrected on 24 December 2026 (see the corrections log in `content/en.md`, page F). This package is everything needed to deploy, test and maintain it.
 
 Start with `DEPLOYMENT_CHECKLIST.md`.
 
@@ -17,7 +17,8 @@ src/                   Server functions, shared server code and hosting config, 
   api/_lib/            site.js (shared), card.gen.js (generated), milestones.json, fonts/
   static/              favicon, touch icon, 404 page
   vercel.json          Routes, function settings, cache and security headers
-scripts/               build.js, extract-card.js
+content/               The 15 content pages: en.md, es.md, sources.json, site.json, dataset, images
+scripts/               pages.js (content pages), build.js, extract-card.js
 tools/                 textver.js (static text version), og.py (milestone preview images), ign-outlines.py (swap outlines to IGN)
 qa/                    Automated checks and their latest reports
 test/                  server.js (local stand-in for the host), e2e.py (browser checks)
@@ -114,3 +115,10 @@ A deploy clears the CDN. Platform caches (WhatsApp, Facebook, LinkedIn) don't cl
 - **Untested on real devices.** iPhone Safari, Android Chrome and the Instagram, Facebook and WhatsApp in-app browsers have not been tested on real phones. The checklist is in `QA.md`.
 - **Social previews not yet verified live.** They can only be checked once the domain is live.
 - **Licensing** (`LICENSES.md`): clear for non-commercial use, apart from one decision on two toned IWM photos and one check on an AWM photo.
+
+## Editing the content pages
+
+1. Edit `content/en.md` and `content/es.md` together. The facts must match. `[text](@A)` links to a page, `[text](~key)` links to a source in `content/sources.json`.
+2. If a title or short line changes, run `python3 tools/og-pages.py`.
+3. Run `npm run build`, then `node qa/pages.js dist` and `npm run qa:data`.
+4. Add factual changes to the corrections log on the About page.

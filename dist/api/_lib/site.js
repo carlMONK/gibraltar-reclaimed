@@ -37,8 +37,8 @@ function geoFor(r) {
 // ---- words for every page type ----
 const Q = { en: 'What if Gibraltar never stopped growing?', es: '¿Y si Gibraltar no dejara de crecer?' };
 const HOME = {
-  en: { title: Q.en, desc: 'Gibraltar is 40% bigger than it was in 1901. See how it made more room for itself, and what might happen if its growth never stopped.' },
-  es: { title: Q.es, desc: 'Gibraltar ya es un 40 % más grande que en 1901. Descubre cómo le ganó espacio al mar y qué podría pasar si nunca dejara de crecer.' },
+  en: { title: Q.en, desc: 'On paper, Gibraltar is 40% bigger than it was in 1901. See how it made more room for itself, and what might happen if its growth never stopped.' },
+  es: { title: Q.es, desc: 'Sobre el papel, Gibraltar ya es un 40 % más grande que en 1901. Descubre cómo le ganó espacio al mar y qué podría pasar si nunca dejara de crecer.' },
 };
 function townMeta(r, lang) {
   const name = r[0], a = num(r[2], lang), yes = r[2] <= 6.8, y = yes ? 2026 : yearFor(r[2]);

@@ -1,0 +1,331 @@
+{
+ "order": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "H",
+  "I",
+  "J",
+  "K",
+  "L",
+  "M",
+  "N",
+  "O",
+  "G",
+  "E",
+  "F"
+ ],
+ "groups": {
+  "en": [
+   [
+    "The big picture",
+    [
+     "A",
+     "B",
+     "D"
+    ]
+   ],
+   [
+    "Happening now",
+    [
+     "C",
+     "J",
+     "K",
+     "I"
+    ]
+   ],
+   [
+    "How it was built",
+    [
+     "M",
+     "N",
+     "O",
+     "H"
+    ]
+   ],
+   [
+    "Explore",
+    [
+     "L",
+     "G",
+     "E",
+     "F"
+    ]
+   ]
+  ],
+  "es": [
+   [
+    "Visión general",
+    [
+     "A",
+     "B",
+     "D"
+    ]
+   ],
+   [
+    "En marcha",
+    [
+     "C",
+     "J",
+     "K",
+     "I"
+    ]
+   ],
+   [
+    "Cómo se construyó",
+    [
+     "M",
+     "N",
+     "O",
+     "H"
+    ]
+   ],
+   [
+    "Para explorar",
+    [
+     "L",
+     "G",
+     "E",
+     "F"
+    ]
+   ]
+  ]
+ },
+ "slugs": {
+  "A": [
+   "how-much-of-gibraltar-is-reclaimed",
+   "es/terreno-ganado-al-mar-gibraltar"
+  ],
+  "B": [
+   "gibraltar-land-reclamation-timeline",
+   "es/cronologia-rellenos-gibraltar"
+  ],
+  "C": [
+   "gibraltar-land-reclamation-now",
+   "es/rellenos-gibraltar-en-marcha"
+  ],
+  "D": [
+   "how-big-is-gibraltar",
+   "es/cuanto-mide-gibraltar"
+  ],
+  "E": [
+   "method-and-data",
+   "es/metodo-y-datos"
+  ],
+  "F": [
+   "about",
+   "es/acerca-de"
+  ],
+  "G": [
+   "gibraltar-size-comparison",
+   "es/comparar-tamano-gibraltar"
+  ],
+  "H": [
+   "westside-gibraltar-reclamation",
+   "es/relleno-westside-gibraltar"
+  ],
+  "I": [
+   "eastside-gibraltar",
+   "es/eastside-gibraltar"
+  ],
+  "J": [
+   "westview-reclamation-gibraltar",
+   "es/relleno-westview-gibraltar"
+  ],
+  "K": [
+   "victoria-keys-gibraltar",
+   "es/victoria-keys-gibraltar"
+  ],
+  "L": [
+   "living-on-reclaimed-land-gibraltar",
+   "es/vivir-en-terreno-ganado-al-mar"
+  ],
+  "M": [
+   "gibraltar-dockyard-reclamation",
+   "es/astillero-gibraltar-relleno"
+  ],
+  "N": [
+   "gibraltar-runway-reclamation",
+   "es/pista-aeropuerto-gibraltar"
+  ],
+  "O": [
+   "varyl-begg-estate-gibraltar",
+   "es/varyl-begg-gibraltar"
+  ]
+ },
+ "hero": {
+  "H": "after",
+  "J": "after",
+  "K": "keys",
+  "M": "dock",
+  "N": "chart",
+  "O": "viaduct",
+  "D": "chart"
+ },
+ "img": {
+  "dock": {
+   "w": 1425,
+   "h": 600,
+   "en": [
+    "Gibraltar and its new naval harbour seen from the water in early 1909",
+    "The harbour in early 1909, about three years after the dockyard was finished.",
+    "Photo: US Navy, public domain. Cropped."
+   ],
+   "es": [
+    "Gibraltar y su nuevo puerto naval vistos desde el agua a principios de 1909",
+    "El puerto a principios de 1909, unos tres años después de terminarse el astillero.",
+    "Foto: Marina de Estados Unidos, dominio público. Recortada."
+   ],
+   "src": "https://commons.wikimedia.org/wiki/File:View_of_Gibraltar_harbour_in_early_1909.jpg"
+  },
+  "before": {
+   "w": 844,
+   "h": 485,
+   "en": [
+    "Rooftops of Gibraltar with open harbour water beyond them, about 1951",
+    "Looking north-west over the town around 1951. Westside was still open water.",
+    "Photo: US Navy, public domain."
+   ],
+   "es": [
+    "Tejados de Gibraltar y, detrás, el agua abierta del puerto hacia 1951",
+    "La ciudad hacia 1951. Donde hoy está Westside todavía había agua.",
+    "Foto: Marina de Estados Unidos, dominio público."
+   ],
+   "src": "https://commons.wikimedia.org/wiki/File:View_of_Gibraltar_harbour_c1951.jpg"
+  },
+  "after": {
+   "w": 1260,
+   "h": 706,
+   "en": [
+    "Westside's apartment blocks and offices beside the harbour, September 2024",
+    "Westside and the northern harbour in September 2024.",
+    "Photo: Thomas Dahlstrøm Nielsen, CC BY 4.0. Cropped."
+   ],
+   "es": [
+    "Bloques de pisos y oficinas de Westside junto al puerto, septiembre de 2024",
+    "Westside y el norte del puerto en septiembre de 2024.",
+    "Foto: Thomas Dahlstrøm Nielsen, CC BY 4.0. Recortada."
+   ],
+   "src": "https://commons.wikimedia.org/wiki/File:Gibraltar_Harbour,_north,_September_2024.jpg",
+   "lic": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "keys": {
+   "w": 1125,
+   "h": 640,
+   "en": [
+    "Gibraltar harbour from the Rock in April 2008, with marinas and quays along the town edge",
+    "The harbour from the Rock in April 2008, before Victoria Keys was announced.",
+    "Photo: Olaf Tausch, CC BY 3.0. Cropped."
+   ],
+   "es": [
+    "El puerto de Gibraltar desde el Peñón en abril de 2008, con muelles y embarcaciones junto a la ciudad",
+    "El puerto desde el Peñón en abril de 2008, antes de anunciarse Victoria Keys.",
+    "Foto: Olaf Tausch, CC BY 3.0. Recortada."
+   ],
+   "src": "https://commons.wikimedia.org/wiki/File:Gibraltar_Harbour_01.jpg",
+   "lic": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "chart": {
+   "w": 1070,
+   "h": 630,
+   "en": [
+    "1953 Admiralty chart showing Gibraltar's runway running west into the bay",
+    "The runway on Admiralty Chart 144, published in 1953. Everything left of the old shoreline is made ground.",
+    "Chart: UK Hydrographic Office, public domain. Detail."
+   ],
+   "es": [
+    "Carta náutica del Almirantazgo de 1953 con la pista de Gibraltar adentrándose en la bahía hacia el oeste",
+    "La pista en la carta náutica 144 del Almirantazgo, publicada en 1953. Todo lo que sobresale de la antigua orilla es terreno añadido.",
+    "Carta: UK Hydrographic Office, dominio público. Detalle."
+   ],
+   "src": "https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_144_Gibraltar,_Published_1953.jpg"
+  },
+  "viaduct": {
+   "w": 1140,
+   "h": 915,
+   "en": [
+    "Detail of the 1953 Admiralty chart: a block of land beside the Viaduct, marked Being reclaimed 1953 along one edge",
+    "The block beside the Viaduct on the 1953 chart. The note along its edge reads \"Being reclaimed (1953)\".",
+    "Chart: UK Hydrographic Office, public domain. Detail, enlarged."
+   ],
+   "es": [
+    "Detalle de la carta náutica de 1953: un bloque de terreno junto al Viaducto con la nota Being reclaimed 1953 en un borde",
+    "El bloque junto al Viaducto en la carta de 1953. En el borde se lee «Being reclaimed (1953)».",
+    "Carta: UK Hydrographic Office, dominio público. Detalle ampliado."
+   ],
+   "src": "https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_144_Gibraltar,_Published_1953.jpg"
+  }
+ },
+ "map": [
+  [
+   "N",
+   36.1512,
+   -5.358,
+   "l",
+   -14
+  ],
+  [
+   "J",
+   36.1466,
+   -5.3632,
+   "l",
+   -34
+  ],
+  [
+   "H",
+   36.145,
+   -5.3585,
+   "l",
+   32
+  ],
+  [
+   "K",
+   36.1385,
+   -5.3595,
+   "l",
+   10
+  ],
+  [
+   "M",
+   36.1318,
+   -5.3572,
+   "l",
+   10
+  ],
+  [
+   "O",
+   36.1481,
+   -5.3568,
+   "r",
+   -20
+  ],
+  [
+   "I",
+   36.144,
+   -5.3385,
+   "r",
+   20
+  ]
+ ],
+ "mapn": {
+  "en": {
+   "M": "Dockyard",
+   "N": "Runway",
+   "O": "Varyl Begg",
+   "H": "Westside",
+   "I": "Eastside",
+   "J": "Westview*",
+   "K": "Victoria Keys*"
+  },
+  "es": {
+   "M": "Astillero",
+   "N": "Pista",
+   "O": "Varyl Begg",
+   "H": "Westside",
+   "I": "Eastside",
+   "J": "Westview*",
+   "K": "Victoria Keys*"
+  }
+ }
+}

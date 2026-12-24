@@ -22,7 +22,8 @@ Before anything goes out, run `npm run qa:data`. It recomputes every figure from
 | Varyl Begg Estate, 1972 | 652 homes; no documented reclaimed area, so no pitch count | [Gibraltar National Museum](https://www.gibmuseum.gi/news/viaduct-reclamation-160) |
 | 1989 alone | 273,071 m², 38 pitches; 1981–89 total 325,711 m², 46 pitches | [Government of Gibraltar Annual Report 2006, p.35](https://www.gibraltar.gov.gi/new/sites/default/files/1/15/ANNUAL_REPORT_2006.pdf#page=35) |
 | Eastern Beach, Mid Harbour, Eastside, 2005–17 | 114,280 m², 16 pitches; Mid Harbour 34,500 m² and over 500 homes | Annual Report 2006; [Marine Strategy assessment, p.14](https://www.gibraltar.gov.gi/uploads/documents/environment/marine-monitoring/MSFD_Updated_Assessment_Good_Environmental_Status_BGTW_FINAL.pdf#page=14); [Development Plan, p.104](https://www.gibraltar.gov.gi/new/sites/default/files/HMGoG_Documents/Parts_I_%26_II.pdf#page=104); [Hansard, 30 March 2017](https://www.parliament.gi/uploads/contents/hansard/hansard_2017/thursday_30_march_2017_afternoon_session.pdf#page=4) |
-| 2012 census | 13,356 of 31,604 residents (42%) lived on reclaimed land | Marine Strategy assessment, p.14 |
+| 2022 census (homepage since 24 Dec 2026) | 14,895 of 37,314 residents (40%) live in the Reclamation Areas. The report's Table 5 also prints 14,965 | [Census of Gibraltar 2022](https://www.gibraltar.gov.gi/uploads/statistics/2025/Census/Census%20of%20Gibraltar%202022%20-%20Report.pdf) |
+| 2012 census | 13,356 of 31,604 residents (42%) | Marine Strategy assessment, p.14 |
 | Planned | Westview 47,000 m² (approved 2026) + Victoria Keys 52,250 m² newly proposed (revised Dec 2026) = 99,250 m², about 14 pitches | Government press releases, [Aug 2026](https://www.gibraltar.gov.gi/press-releases/government-confirms-westside-reclamation-will-be-exclusively-affordable-housing-6272026-12276), [Dec 2026](https://www.gibraltar.gov.gi/press-releases/government-signs-new-agreement-to-deliver-around-300-co-ownership-homes-on-victoria-keys-at-coaling-island-9862026-12685) |
 
 ## Today, by area
@@ -86,3 +87,7 @@ On every projection screen and card, the site labels the moment "Hypothetical pr
 - Los continentes aparecen en la web pero no en la nota de prensa. Según la fuente, Europa mide entre 9,9 y 10,5 millones de km², lo que situaría ese momento entre 7296 y 7317.
 - Cada pantalla y tarjeta de la proyección dice «Proyección hipotética», indica si la comparación es «En superficie» o «En el mapa», y añade «Proyección ilustrativa, no una predicción geográfica».
 - Las cifras de la historia y sus fuentes son las de la tabla en inglés.
+
+## Content pages
+
+The 15 content pages link each figure to its source in the text. `content/gibraltar-reclamation.csv` is the dataset behind the 692,502 m² ledger. Two areas are our own measurements from the 1953 Admiralty chart (runway over water about 120,000 m², land beside the Viaduct about 47,000 m²). They are labelled as estimates and are not in the ledger.

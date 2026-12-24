@@ -32,10 +32,16 @@ These are permanent. Changing a slug breaks every link already shared.
 
 The old hash links (`/#town-28079`, `/#es-s-linea`, `/#sim-2500`) still work.
 
+## Content pages
+
+15 pages in each language, built by `scripts/pages.js` from `content/en.md` and `content/es.md`. They are static, indexable, self-canonical and paired by hreflang. Each has its own title, description, share image, breadcrumb and structured data (Article, AboutPage or WebPage, plus Dataset on the method page). Slugs are in `content/site.json`. Treat them as permanent.
+
+Every page links to related pages in its text, in the "Read next" cards and in the footer. `node qa/pages.js dist` checks all of this and prints how many pages link to each one.
+
 ## Files
 
 - `robots.txt`: allows everything except `/api/`, and points to the sitemap. Preview images are served under `/og/`, not `/api/`, so crawlers that obey robots.txt (X does) can still fetch them.
-- `sitemap.xml`: the two home pages with their hreflang alternates.
+- `sitemap.xml`: the two home pages and the 30 content pages, with their hreflang alternates.
 - The static HTML of both home pages contains the whole story as text, in that page's language, with sources. Without JavaScript it reads as a complete article.
 
 ## If you later want town pages indexed

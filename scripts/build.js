@@ -67,13 +67,22 @@ const appSrc = fs.readFileSync(path.join(PROTO, 'app.js'), 'utf8');
   const ES = html.replace('<html lang="en">', '<html lang="es">')
     .replace('<div lang="en">', '<div lang="en" hidden>').replace('<div lang="es" hidden>', '<div lang="es">')
     .replace('aria-labelledby="text-h-en"', 'aria-labelledby="text-h-es"');
-  const TPL = { en: EN, es: ES };
+  // Spanish pages carry Spanish in the HTML itself, not only after the script runs
+  const T = new Function(appSrc.slice(appSrc.indexOf('const T = {'), appSrc.indexOf('\n};', appSrc.indexOf('const T = {')) + 3) + ';return T')();
+  const inEs = h => h.replace(/(<([a-z0-9]+)\b[^>]*\bdata-t="([a-z0-9_]+)"[^>]*>)([\s\S]*?)(<\/\2>)/g, (m, open, tag, k, body, close) => typeof T.es[k] === 'string' ? open + T.es[k] + close : m)
+    .replace(/(<[^>]*\bdata-ta="([a-z0-9_]+)"[^>]*>)/g, (m, tag, k) => typeof T.es[k] === 'string' ? (/\baria-label="/.test(tag) ? tag.replace(/\baria-label="[^"]*"/, `aria-label="${S.esc(T.es[k])}"`) : tag) : m)
+    .replace(/(<[^>]*\bdata-tp="([a-z0-9_]+)"[^>]*>)/g, (m, tag, k) => typeof T.es[k] === 'string' ? tag.replace(/\bplaceholder="[^"]*"/, `placeholder="${S.esc(T.es[k])}"`) : m);
+  const PG = require('./pages.js');
+  const TPL = { en: EN, es: inEs(ES) };
   const page = (lang, m) => S.withShare(S.withHead(TPL[lang], S.headBlock(m, lang)), m);
 
   // 4. the two indexable pages
   for (const lang of ['en', 'es']) {
-    const m = { ...S.HOME[lang], share: lang === 'es' ? 'Gibraltar es un 40 % más grande que en 1901. ¿Y si no dejara de crecer?' : 'Gibraltar is 40% bigger than it was in 1901. What if it never stopped growing?', url: ALT[lang], alt: ALT, xdefault: S.SITE, image: `${S.SITE}og/hook${lang === 'es' ? '-es' : ''}.jpg`, imageAlt: S.Q[lang] };
-    write(path.join(DIST, lang === 'es' ? 'es/index.html' : 'index.html'), page(lang, m));
+    const m = { ...S.HOME[lang], share: lang === 'es' ? 'Sobre el papel, Gibraltar es un 40 % más grande que en 1901. ¿Y si no dejara de crecer?' : 'On paper, Gibraltar is 40% bigger than it was in 1901. What if it never stopped growing?', url: ALT[lang], alt: ALT, xdefault: S.SITE, image: `${S.SITE}og/hook${lang === 'es' ? '-es' : ''}.jpg`, imageAlt: S.Q[lang] };
+    // links to the content pages, in both languages, at the end of the text version
+    const cue = h => lang === 'es' ? h.replace('<span id="cuet">Scroll to begin</span>', '<span id="cuet">Desliza para empezar</span>') : h;
+    const withLinks = h => ['en', 'es'].reduce((x, l) => x.replace(new RegExp(`(<div lang="${l}"(?: hidden)?>[\\s\\S]*?</table>\\n)`), (_, a) => a + PG.homeLinks(l)), h);
+    write(path.join(DIST, lang === 'es' ? 'es/index.html' : 'index.html'), cue(withLinks(page(lang, m))));
   }
 
   // 5. one static page per shared milestone (full experience, opens on that moment; not indexed)
@@ -89,11 +98,11 @@ const appSrc = fs.readFileSync(path.join(PROTO, 'app.js'), 'utf8');
     }
   }
 
-  // 6. robots and sitemap: only the two home pages are offered to search engines
+  // 6. robots and sitemap: the home pages and the content pages. Town and milestone pages stay out
   write(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${S.SITE}sitemap.xml\n`);
   const today = new Date().toISOString().slice(0, 10);
   const url = l => `  <url><loc>${ALT[l]}</loc><lastmod>${today}</lastmod>${['en', 'es'].map(h => `<xhtml:link rel="alternate" hreflang="${h}" href="${ALT[h]}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${S.SITE}"/></url>`;
-  write(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${url('en')}\n${url('es')}\n</urlset>\n`);
+  write(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${url('en')}\n${url('es')}\n${PG.buildPages({ fonts: (html.match(/@font-face\{[^}]*\}/g) || []).join(''), extra: extra.replace(/<link rel="icon"[^\n]*\n/, '').replace(/<meta name="gr-[^>]*>/g, ''), noscript: (html.match(/<noscript><iframe[\s\S]*?<\/noscript>/) || [''])[0] })}</urlset>\n`);
 
   // 7. hosting config and the server functions' dependency
   write(path.join(DIST, 'vercel.json'), JSON.stringify(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/vercel.json'), 'utf8')), null, 2));

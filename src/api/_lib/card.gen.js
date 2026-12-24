@@ -9,13 +9,13 @@ const HULL = [[-1315.28,1350.03],[-1295.25,1171.17],[-15.36,-2440.07],[43.29,-25
 const BASE = 'https://gibraltarreclaimed.com/';
 const T = {
   en: {
-    q: 'What if Gibraltar never stopped growing?', meta_d: 'Gibraltar is 40% bigger than it was in 1901. See how it made more room for itself, and what might happen if its growth never stopped.',
+    q: 'What if Gibraltar never stopped growing?', meta_d: 'On paper, Gibraltar is 40% bigger than it was in 1901. See how it made more room for itself, and what might happen if its growth never stopped.',
     q_html: 'What if Gibraltar never stopped <em>growing?</em>',
-    hook_p: 'It has already grown by <b>40%</b> since 1901.', cue: 'Scroll to begin', cue_t: 'Swipe up to begin', illus: 'Illustrative projection, not a geographical prediction', illus_short: 'Illustrative, not a geographical prediction', sim_drag: 'Drag to pick a year',
+    hook_p: 'On paper, it has grown by <b>40%</b> since 1901.', cue: 'Scroll to begin', cue_t: 'Swipe up to begin', illus: 'Illustrative projection, not a geographical prediction', illus_short: 'Illustrative, not a geographical prediction', sim_drag: 'Drag to pick a year',
     card_t_yes: n => `Gibraltar is already bigger than ${n}, by area.`, card_t_not: n => `Gibraltar, bigger than ${n} by area. Eventually.`, card_a_yes: 'Areas from Spain’s national mapping agency (IGN). Real data, 2026.', card_a_not: 'Areas from Spain’s national mapping agency (IGN). Projected at Gibraltar’s average growth since 1901: 0.27% a year.', year: 'Year', existing: 'Existing', proposed: 'Hypothetical', lg_lab: 'Spanish municipalities smaller than Gibraltar, by area', u_more: 'more football pitches than today', more: 'More', sim_year: 'year', sim_muni: 'Spanish municipalities smaller', sim_slider: 'Projected year', sim_q: 'Search any Spanish municipality', sim_go: 'Show that year', sim_share: 'Share this projection', sim_next: 'Next', sim_none: 'No match', months: '5½ months',
     card_ao_yes: 'Areas: Spain’s IGN. Real data, 2026.', card_ao_not: 'Areas: Spain’s IGN. Projected at 0.27% a year.',
     sim_already: (n, a) => `Gibraltar is <b>already bigger</b> than ${n} (${a} km²).`, sim_will: (n, a, y) => `Gibraltar would be bigger than ${n} (${a} km²) in <b>${y}</b>. By area, not by reaching it.`,
-    sim_st: (y, a, n) => `If Gibraltar never stopped growing, by ${y} it would be ${a} km², bigger than ${n} Spanish municipalities.`, sim_card: (a, n) => `${a} km². Bigger than ${n} Spanish municipalities.`,
+    sim_st: (y, a, n) => n === '0' ? `If Gibraltar never stopped growing, by ${y} it would be ${a} km².` : `If Gibraltar never stopped growing, by ${y} it would be ${a} km², bigger than ${n} Spanish municipalities.`, sim_card: (a, n) => n === '0' ? `${a} km².` : `${a} km². Bigger than ${n} Spanish municipalities.`,
     cmp_btn: 'Compare Gibraltar', cmp_h: 'Compare Gibraltar', cmp_q: 'Any Spanish municipality', cmp_share: 'Share this result', cmp_go: 'Show me that year', cmp_close: 'Close',
     cmp_note: 'By area, using IGN figures. Matching a town in size is not the same as reaching it.',
     cmp_yes: (n, a) => `Gibraltar is <b>already bigger</b> than ${n}.<span>${n}: ${a} km². Gibraltar: 6.8 km².</span>`,
@@ -43,7 +43,7 @@ const T = {
     on_moment: n => `${n} on this moment (preview, this device)`,
     fmt_p: 'Post 4:5', fmt_s: 'Story 9:16', fmt_q: 'Square',
     end_h: 'Planning permission pending.',
-    end_p: 'Gibraltar really did grow about 40% between 1901 and 2026, mostly by reclaiming land from the sea. Everything after 2026 is a joke with a calculator. Nobody is building anything.',
+    end_p: 'Gibraltar’s published area really did grow by about 40% between 1901 and 2026, partly by reclaiming land from the sea. Everything after 2026 is a joke with a calculator. Nobody is planning that part.',
     replay: 'Start again from 1901', share_all: 'Share the whole thing',
     town_h: 'Is Gibraltar bigger than your town?', town_label: 'Pick a place', town_share: 'Share this', town_go: 'Show me that year',
     town_note: 'Area only. Matching a town in size is not the same as reaching it.',
@@ -55,17 +55,17 @@ const T = {
     town_share_already: n => `Gibraltar is already bigger than ${n}.`, town_share_year: (n, y) => `Gibraltar could be bigger than ${n} by ${y}.`,
     town_head_already: n => `Already bigger than ${n}`, town_head_year: (n, y) => `${y}: bigger than ${n}`,
     strip_model: 'HYPOTHETICAL PROJECTION', strip_real: 'REAL DATA',
-    card_area: a => `Projected area: ${a} km²`, card_l0: 'Spanish municipalities smaller than Gibraltar. Including Mislata.', card_l0a: 'By area, IGN. Gibraltar 6.8 km², Mislata 2.03 km².', card_real_area: '4.86 km² in 1901. 6.8 km² in 2026.', card_real_line: 'Gibraltar has grown 40% since 1901.',
+    card_area: a => `Projected area: ${a} km²`, card_l0: 'Spanish municipalities smaller than Gibraltar. Including Mislata.', card_l0a: 'By area, IGN. Gibraltar 6.8 km², Mislata 2.03 km².', card_real_area: '4.86 km² in 1901. 6.8 km² in 2026.', card_real_line: 'On paper, Gibraltar has grown 40% since 1901.',
     stamp1: 'PLANNING', stamp2: 'PERMISSION PENDING', imagery: 'Imagery: EOX Sentinel-2 cloudless, CC BY 4.0', projection: ' (projection)', loading: 'Loading satellite imagery'
   },
   es: {
-    q: '¿Y si Gibraltar no dejara de crecer?', meta_d: 'Gibraltar ya es un 40 % más grande que en 1901. Descubre cómo le ganó espacio al mar y qué podría pasar si nunca dejara de crecer.',
+    q: '¿Y si Gibraltar no dejara de crecer?', meta_d: 'Sobre el papel, Gibraltar ya es un 40 % más grande que en 1901. Descubre cómo le ganó espacio al mar y qué podría pasar si nunca dejara de crecer.',
     q_html: '¿Y si Gibraltar no dejara de <em>crecer?</em>',
-    hook_p: 'Ya es un <b>40 %</b> más grande que en 1901.', cue: 'Desliza para empezar', cue_t: 'Desliza hacia arriba para empezar', illus: 'Proyección ilustrativa, no una predicción geográfica', illus_short: 'Ilustrativa, no una predicción geográfica', sim_drag: 'Arrastra para elegir un año',
+    hook_p: 'Sobre el papel, ha crecido un <b>40 %</b> desde 1901.', cue: 'Desliza para empezar', cue_t: 'Desliza hacia arriba para empezar', illus: 'Proyección ilustrativa, no una predicción geográfica', illus_short: 'Ilustrativa, no una predicción geográfica', sim_drag: 'Arrastra para elegir un año',
     card_t_yes: n => `Gibraltar ya es más grande que ${n} en superficie.`, card_t_not: n => `Gibraltar, más grande que ${n} en superficie. Algún día.`, card_a_yes: 'Superficies del Instituto Geográfico Nacional (IGN). Dato real, 2026.', card_a_not: 'Superficies del Instituto Geográfico Nacional (IGN). Proyección al crecimiento medio de Gibraltar desde 1901: 0,27 % al año.', year: 'Año', existing: 'Estado actual', proposed: 'Hipotético', lg_lab: 'municipios españoles más pequeños que Gibraltar, en superficie', u_more: 'campos de fútbol más que hoy', more: 'Más', sim_year: 'año', sim_muni: 'municipios españoles más pequeños', sim_slider: 'Año proyectado', sim_q: 'Busca cualquier municipio español', sim_go: 'Ver ese año', sim_share: 'Compartir esta proyección', sim_next: 'Siguiente', sim_none: 'Sin resultados', months: '5½ meses',
     card_ao_yes: 'Superficies: IGN. Dato real, 2026.', card_ao_not: 'Superficies: IGN. Proyección al 0,27 % anual.',
     sim_already: (n, a) => `Gibraltar <b>ya es más grande</b> que ${n} (${a} km²).`, sim_will: (n, a, y) => `Gibraltar sería más grande que ${n} (${a} km²) en <b>${y}</b>. En superficie, no porque llegue hasta allí.`,
-    sim_st: (y, a, n) => `Si Gibraltar no dejara de crecer, en ${y} mediría ${a} km² y sería más grande que ${n} municipios españoles.`, sim_card: (a, n) => `${a} km². Más grande que ${n} municipios españoles.`,
+    sim_st: (y, a, n) => n === '0' ? `Si Gibraltar no dejara de crecer, en ${y} mediría ${a} km².` : `Si Gibraltar no dejara de crecer, en ${y} mediría ${a} km² y sería más grande que ${n} municipios españoles.`, sim_card: (a, n) => n === '0' ? `${a} km².` : `${a} km². Más grande que ${n} municipios españoles.`,
     cmp_btn: 'Compara Gibraltar', cmp_h: 'Compara Gibraltar', cmp_q: 'Cualquier municipio español', cmp_share: 'Compartir el resultado', cmp_go: 'Ver ese año', cmp_close: 'Cerrar',
     cmp_note: 'Solo superficie, con datos del IGN. Igualar el tamaño de un municipio no es llegar a él.',
     cmp_yes: (n, a) => `Gibraltar <b>ya es más grande</b> que ${n}.<span>${n}: ${a} km². Gibraltar: 6,8 km².</span>`,
@@ -93,7 +93,7 @@ const T = {
     on_moment: n => `${n} en este momento (prueba, este dispositivo)`,
     fmt_p: 'Post 4:5', fmt_s: 'Story 9:16', fmt_q: 'Cuadrada',
     end_h: 'Pendiente de licencia de obras.',
-    end_p: 'Gibraltar sí creció un 40 % entre 1901 y 2026, sobre todo ganando terreno al mar. Todo lo posterior a 2026 es un chiste con calculadora. Nadie está construyendo nada.',
+    end_p: 'La superficie publicada de Gibraltar sí creció un 40 % entre 1901 y 2026, en parte ganando terreno al mar. Todo lo posterior a 2026 es un chiste con calculadora. Nadie tiene previsto llegar tan lejos.',
     replay: 'Volver a 1901', share_all: 'Compartir todo',
     town_h: '¿Es Gibraltar más grande que tu pueblo?', town_label: 'Elige un municipio', town_share: 'Compartir', town_go: 'Ver ese año',
     town_note: 'Solo superficie. Igualar el tamaño de un municipio no es llegar a él.',
@@ -105,7 +105,7 @@ const T = {
     town_share_already: n => `Gibraltar ya es más grande que ${n}.`, town_share_year: (n, y) => `Gibraltar podría superar a ${n} en ${y}.`,
     town_head_already: n => `Ya es más grande que ${n}`, town_head_year: (n, y) => `${y}: más grande que ${n}`,
     strip_model: 'PROYECCIÓN HIPOTÉTICA', strip_real: 'DATO REAL',
-    card_area: a => `Área proyectada: ${a} km²`, card_l0: 'municipios españoles más pequeños que Gibraltar. Mislata incluido.', card_l0a: 'En superficie, IGN. Gibraltar 6,8 km², Mislata 2,03 km².', card_real_area: '4,86 km² en 1901. 6,8 km² en 2026.', card_real_line: 'Gibraltar ha crecido un 40 % desde 1901.',
+    card_area: a => `Área proyectada: ${a} km²`, card_l0: 'municipios españoles más pequeños que Gibraltar. Mislata incluido.', card_l0a: 'En superficie, IGN. Gibraltar 6,8 km², Mislata 2,03 km².', card_real_area: '4,86 km² en 1901. 6,8 km² en 2026.', card_real_line: 'Sobre el papel, Gibraltar ha crecido un 40 % desde 1901.',
     stamp1: 'PENDIENTE DE', stamp2: 'LICENCIA DE OBRAS', imagery: 'Imágenes: EOX Sentinel-2 cloudless, CC BY 4.0', projection: ' (proyección)', loading: 'Cargando imágenes de satélite'
   }
 };

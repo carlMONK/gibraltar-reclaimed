@@ -11,12 +11,12 @@ const SECT = { hook: 0, plans: 1, turn: 2, sim: 3 };
 const L = {
   en: { h: 'What if Gibraltar never stopped growing?', lead: 'The whole story as text, screen by screen, with its sources. Everything up to 2026 is reported fact. Everything after is a hypothetical projection at Gibraltar’s average growth rate since 1901, 0.27% a year.',
     secs: ['History', 'Today', 'The hypothetical future', 'Simulator'], src: 'Sources and method', hyp: 'Hypothetical projection',
-    hook: ['What if Gibraltar never stopped growing?', 'It has already grown by 40% since 1901.'],
+    hook: ['What if Gibraltar never stopped growing?', 'On paper, it has grown by 40% since 1901.'],
     data: 'Milestones in the projection', cols: ['Milestone', 'Comparison area', 'Year'], sim: 'Pick any year from 2026 to 7854, or search any of Spain’s 8,132 municipalities, to see how big Gibraltar would be.',
     life: p => `+${p} more football pitches than today`, area: x => `Projected area: ${x} km²`, loc: 'en-GB' },
   es: { h: '¿Y si Gibraltar no dejara de crecer?', lead: 'Toda la historia en texto, pantalla a pantalla, con sus fuentes. Todo hasta 2026 son datos oficiales. Todo lo posterior es una proyección hipotética al ritmo medio de crecimiento de Gibraltar desde 1901, un 0,27 % al año.',
     secs: ['Historia', 'Hoy', 'El futuro hipotético', 'Simulador'], src: 'Fuentes y metodología', hyp: 'Proyección hipotética',
-    hook: ['¿Y si Gibraltar no dejara de crecer?', 'Ya es un 40 % más grande que en 1901.'],
+    hook: ['¿Y si Gibraltar no dejara de crecer?', 'Sobre el papel, ha crecido un 40 % desde 1901.'],
     data: 'Hitos de la proyección', cols: ['Hito', 'Superficie de referencia', 'Año'], sim: 'Elige cualquier año entre 2026 y 7854, o busca cualquiera de los 8.132 municipios de España, para ver lo grande que sería Gibraltar.',
     life: p => `+${p} campos de fútbol más que hoy`, area: x => `Superficie proyectada: ${x} km²`, loc: 'es-ES' }
 };

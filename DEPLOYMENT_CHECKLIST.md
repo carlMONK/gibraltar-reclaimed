@@ -1,6 +1,6 @@
 # Deployment checklist
 
-Work through this in order. **(Carl)** marks steps that need a decision or an account only Carl holds.
+Work through this in order. **(Owner)** marks steps that need a decision or an account only the owner holds.
 
 ## A. Decisions and blockers
 
@@ -13,8 +13,9 @@ Work through this in order. **(Carl)** marks steps that need a decision or an ac
 - [x] Satellite credit on the map
 - [x] Privacy contact: privacy@gibraltarreclaimed.com
 - [x] IWM toning point: risk accepted
-- [ ] **(Carl)** Check the AWM photo's copyright marking (`LICENSES.md`)
-- [ ] **(Carl)** Make sure privacy@gibraltarreclaimed.com actually receives mail (Namecheap email forwarding)
+- [ ] **(Owner)** Check the AWM photo's copyright marking (`LICENSES.md`)
+- [ ] Create hello@gibraltarreclaimed.com the same way and send it a test message. It is on the content pages
+- [ ] Make sure privacy@gibraltarreclaimed.com actually receives mail (Namecheap email forwarding)
 
 ## B. Domain (Namecheap)
 
@@ -38,16 +39,17 @@ Work through this in order. **(Carl)** marks steps that need a decision or an ac
 
 - [ ] `npm ci && node scripts/build.js source config.json` (config has the Search Console token and GTM ID)
 - [ ] `npm run qa:data` → 0 failed. `npm run serve`, then `python3 qa/previews.py` and `python3 test/e2e.py` → 0 failed.
-- [ ] **(Carl)** Vercel project in the Hallam team:
+- [ ] **(Owner)** Vercel project in the right team:
   - Root directory `dist`, Framework preset Other, no build command
   - Node 20 or 22
   - Or build in Vercel with `npm ci && node scripts/build.js source config.json` and output `dist`
 - [ ] Deploy a **preview** (staging). Check the function logs for `/your-town/madrid` and `/og/town/v1/en/28079.jpg` (cold start, no errors).
+- [ ] `node qa/pages.js dist` → all 32 pages pass
 - [ ] `python3 qa/previews.py https://<preview-url>` → 0 failed (turn off Vercel deployment protection for this, or use a bypass token).
 
 ## D. Analytics (GTM and GA4)
 
-- [ ] **(Carl)** Create the GA4 property and web stream. Note the `G-` ID.
+- [ ] **(Owner)** Create the GA4 property and web stream. Note the `G-` ID.
 - [ ] Tag Manager › Import Container › `analytics/gtm-container-import.json` (Merge, Rename conflicting). Set **GA4 Measurement ID**.
 - [ ] Tag Assistant preview on the staging URL: `gr_*` events fire the GA4 event tag. Consent defaults read as denied.
 - [ ] Publish the container. Register the custom dimensions in GA4. Mark `comparison_complete` and `share` as key events.
@@ -71,8 +73,8 @@ Work through this in order. **(Carl)** marks steps that need a decision or an ac
 
 ## G. Launch day
 
-- [ ] **(Carl)** Press release and social copy checked figure by figure against `FACTS.md`. No continent comparisons in press copy.
-- [ ] **(Carl)** Journalists get `/` or `/es/`, not deep links.
+- [ ] **(Owner)** Press release and social copy checked figure by figure against `FACTS.md`. No continent comparisons in press copy.
+- [ ] **(Owner)** Journalists get `/` or `/es/`, not deep links.
 - [ ] Watch Vercel function invocations. `api/og` should settle as the CDN caches each town image. If it keeps climbing, check the `Cache-Control` header on `/og/town/...`.
 
 ## Rollback

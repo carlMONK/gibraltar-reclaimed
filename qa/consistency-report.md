@@ -1,6 +1,6 @@
 # Data consistency report
 
-Generated 2026-12-22T10:04 UTC by qa/consistency.js. 166 passed, 0 failed.
+Generated 2026-12-24T10:56 UTC by qa/consistency.js. 165 passed, 0 failed.
 
 | Result | Area | Check | Detail |
 |---|---|---|---|
@@ -97,9 +97,8 @@ Generated 2026-12-22T10:04 UTC by qa/consistency.js. 166 passed, 0 failed.
 | PASS | EN = ES | y2017.head | 500 |
 | PASS | EN = ES | y2017.note | 10 10000 114280 16 16500 17 2005 2009 2012 34500 500 63280 |
 | PASS | EN = ES | y2017.card | 500 |
-| PASS | EN = ES | y2012.body | 13356 2012 |
-| PASS | EN = ES | y2012.note | 13356 2012 31604 42.26 |
-| PASS | EN = ES | y2012.card | 2012 |
+| PASS | EN = ES | y2012.body | 14895 2022 |
+| PASS | EN = ES | y2012.note | 13356 14895 2012 2022 31604 37314 39.9 42.3 |
 | PASS | EN = ES | plans.note | 13.9 16750 2019 2026 2026 47000 52250 60000 99250 |
 | PASS | EN = ES | plans.card | 14 |
 | PASS | EN = ES | league0.head | 388 |
@@ -134,8 +133,8 @@ Generated 2026-12-22T10:04 UTC by qa/consistency.js. 166 passed, 0 failed.
 | PASS | Share previews | y1989 ES description | 1989 38 |
 | PASS | Share previews | y2017 EN description | 500 |
 | PASS | Share previews | y2017 ES description | 500 |
-| PASS | Share previews | y2012 EN description | 2012 42 |
-| PASS | Share previews | y2012 ES description | 2012 42 |
+| PASS | Share previews | y2012 EN description | (no numbers) |
+| PASS | Share previews | y2012 ES description | (no numbers) |
 | PASS | Share previews | plans EN description | 14 |
 | PASS | Share previews | plans ES description | 14 |
 | PASS | Share previews | league0 EN description | 388 |

@@ -11,7 +11,7 @@ Every third-party asset the site, the share cards and the preview images use, wi
 | Status | Assets |
 |---|---|
 | **Clear** | Satellite imagery (credit now also on the map), Gibraltar outline, IGN areas and names, municipal outlines (GISCO terms allow non-commercial use with the © EuroGeographics notice, now on the site and on every town card), all statistics, McBey and Mittelholzer photos, fonts |
-| **Risk accepted (Carl, 21 December 2026)** | The two IWM photos. IWM's free licence covers non-commercial, information-led websites, but it also says changing the image needs a commercial licence, and ours are toned blue. Both photos are old enough that Crown copyright has expired, so the risk is low. Options: accept it, show those two untoned, or license them. |
+| **Risk accepted (site owner, 21 December 2026)** | The two IWM photos. IWM's free licence covers non-commercial, information-led websites, but it also says changing the image needs a commercial licence, and ours are toned blue. Both photos are old enough that Crown copyright has expired, so the risk is low. Options: accept it, show those two untoned, or license them. |
 | **One check** | The Australian War Memorial photo P03985.007: confirm its item page says "Copyright expired, public domain". If it says CC BY-NC, the toning point applies to it too. |
 
 If the site ever becomes commercial (branded, sponsored, or used to sell anything), GISCO and IWM both need licences. `tools/ign-outlines.py` swaps the outlines to IGN's commercially usable boundaries.
@@ -48,13 +48,25 @@ Facts and figures aren't copyright works in themselves. Sources are credited in 
 | Continents | CIA World Factbook (2023 archive), area rankings | US Government work, public domain |
 | Vatican City, Monaco | Vatican City State; Government of Monaco (NDC 2025) | Facts, credited |
 
+## Content page images
+
+| Image | Licence and credit (shown on the page) | Source |
+|---|---|---|
+| dock | Photo: US Navy, public domain. Cropped. | https://commons.wikimedia.org/wiki/File:View_of_Gibraltar_harbour_in_early_1909.jpg |
+| before | Photo: US Navy, public domain. | https://commons.wikimedia.org/wiki/File:View_of_Gibraltar_harbour_c1951.jpg |
+| after | Photo: Thomas Dahlstrøm Nielsen, CC BY 4.0. Cropped. | https://commons.wikimedia.org/wiki/File:Gibraltar_Harbour,_north,_September_2024.jpg |
+| keys | Photo: Olaf Tausch, CC BY 3.0. Cropped. | https://commons.wikimedia.org/wiki/File:Gibraltar_Harbour_01.jpg |
+| chart | Chart: UK Hydrographic Office, public domain. Detail. | https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_144_Gibraltar,_Published_1953.jpg |
+| viaduct | Chart: UK Hydrographic Office, public domain. Detail, enlarged. | https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_144_Gibraltar,_Published_1953.jpg |
+| map | Sentinel-2 cloudless by EOX, 2016, CC BY 4.0 | https://s2maps.eu |
+
 ## Fonts and code
 
 | Asset | Licence | Status |
 |---|---|---|
 | IBM Plex Sans Condensed and IBM Plex Mono (site, self-hosted in `fonts/`) | SIL Open Font License 1.1. IBM's own unmodified Latin1 and Pi subset files from `@ibm/plex-sans-condensed` 3.0.0 and `@ibm/plex-mono` 2.5.0, licence text in `fonts/OFL.txt`. Unmodified, so the Reserved Font Name "Plex" can stay | Clear |
 | IBM Plex Sans Condensed (bundled in the preview-image function) | SIL OFL 1.1. Official unmodified files from `@ibm/plex-sans-condensed` 3.0.0; licence text shipped alongside in `api/_lib/fonts/OFL.txt`. | Clear |
-| `@napi-rs/canvas`, `terser` | MIT, BSD-2-Clause | Clear |
+| `@napi-rs/canvas`, `terser`, `marked` | MIT, BSD-2-Clause, MIT | Clear |
 
 ## Actions before launch
 
