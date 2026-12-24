@@ -47,7 +47,7 @@ const BASE = 'https://gibraltarreclaimed.com/';
 let lang = 'en';
 const T = {
   en: {
-    q: 'What if Gibraltar never stopped growing?', meta_d: 'On paper, Gibraltar is 40% bigger than it was in 1901. See how it made more room for itself, and what might happen if its growth never stopped.',
+    q: 'What if Gibraltar never stopped growing?', q_title: 'Gibraltar Reclaimed: what if it never stopped growing?', meta_d: 'On paper, Gibraltar is 40% bigger than it was in 1901. See how it made more room for itself, and what might happen if its growth never stopped.',
     q_html: 'What if Gibraltar never stopped <em>growing?</em>',
     hook_p: 'On paper, it has grown by <b>40%</b> since 1901.', cue: 'Scroll to begin', cue_t: 'Swipe up to begin', illus: 'Illustrative projection, not a geographical prediction', illus_short: 'Illustrative, not a geographical prediction', sim_drag: 'Drag to pick a year',
     card_t_yes: n => `Gibraltar is already bigger than ${n}, by area.`, card_t_not: n => `Gibraltar, bigger than ${n} by area. Eventually.`, card_a_yes: 'Areas from Spain’s national mapping agency (IGN). Real data, 2026.', card_a_not: 'Areas from Spain’s national mapping agency (IGN). Projected at Gibraltar’s average growth since 1901: 0.27% a year.', year: 'Year', existing: 'Existing', proposed: 'Hypothetical', lg_lab: 'Spanish municipalities smaller than Gibraltar, by area', u_more: 'more football pitches than today', more: 'More', sim_year: 'year', sim_muni: 'Spanish municipalities smaller', sim_slider: 'Projected year', sim_q: 'Search any Spanish municipality', sim_go: 'Show that year', sim_share: 'Share this projection', sim_next: 'Next', sim_none: 'No match', months: '5½ months',
@@ -97,7 +97,7 @@ const T = {
     stamp1: 'PLANNING', stamp2: 'PERMISSION PENDING', imagery: 'Imagery: EOX Sentinel-2 cloudless, CC BY 4.0', projection: ' (projection)', loading: 'Loading satellite imagery'
   },
   es: {
-    q: '¿Y si Gibraltar no dejara de crecer?', meta_d: 'Sobre el papel, Gibraltar ya es un 40 % más grande que en 1901. Descubre cómo le ganó espacio al mar y qué podría pasar si nunca dejara de crecer.',
+    q: '¿Y si Gibraltar no dejara de crecer?', q_title: 'Gibraltar Reclaimed: ¿y si no dejara de crecer?', meta_d: 'Sobre el papel, Gibraltar ya es un 40 % más grande que en 1901. Descubre cómo le ganó espacio al mar y qué podría pasar si nunca dejara de crecer.',
     q_html: '¿Y si Gibraltar no dejara de <em>crecer?</em>',
     hook_p: 'Sobre el papel, ha crecido un <b>40 %</b> desde 1901.', cue: 'Desliza para empezar', cue_t: 'Desliza hacia arriba para empezar', illus: 'Proyección ilustrativa, no una predicción geográfica', illus_short: 'Ilustrativa, no una predicción geográfica', sim_drag: 'Arrastra para elegir un año',
     card_t_yes: n => `Gibraltar ya es más grande que ${n} en superficie.`, card_t_not: n => `Gibraltar, más grande que ${n} en superficie. Algún día.`, card_a_yes: 'Superficies del Instituto Geográfico Nacional (IGN). Dato real, 2026.', card_a_not: 'Superficies del Instituto Geográfico Nacional (IGN). Proyección al crecimiento medio de Gibraltar desde 1901: 0,27 % al año.', year: 'Año', existing: 'Estado actual', proposed: 'Hipotético', lg_lab: 'municipios españoles más pequeños que Gibraltar, en superficie', u_more: 'campos de fútbol más que hoy', more: 'Más', sim_year: 'año', sim_muni: 'municipios españoles más pequeños', sim_slider: 'Año proyectado', sim_q: 'Busca cualquier municipio español', sim_go: 'Ver ese año', sim_share: 'Compartir esta proyección', sim_next: 'Siguiente', sim_none: 'Sin resultados', months: '5½ meses',
@@ -1502,7 +1502,7 @@ function setLang(l) {
   STOPS.forEach(s => { if (s.fig) s.fig.lastChild.textContent = L(s, 'cap'); });
   $('moments').querySelectorAll('button').forEach((b, i) => b.lastChild.textContent = shareText(MOM[i]));
   townOptions(); townUpdate();
-  document.title = t('q'); const md = document.querySelector('meta[name=description]'); if (md) md.content = t('meta_d');
+  document.title = t('q_title'); const md = document.querySelector('meta[name=description]'); if (md) md.content = t('meta_d');
   if (cur) { last = null; $('hlt').dataset.id = ''; frame(); }
 }
 document.querySelectorAll('#dirs button').forEach(b => b.addEventListener('click', () => { if (b.dataset.l !== lang) logEvent('language_select', { from: lang, to: b.dataset.l }); setLang(b.dataset.l); langURL(); }));

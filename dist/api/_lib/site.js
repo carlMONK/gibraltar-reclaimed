@@ -37,8 +37,8 @@ function geoFor(r) {
 // ---- words for every page type ----
 const Q = { en: 'What if Gibraltar never stopped growing?', es: '¿Y si Gibraltar no dejara de crecer?' };
 const HOME = {
-  en: { title: Q.en, desc: 'On paper, Gibraltar is 40% bigger than it was in 1901. See how it made more room for itself, and what might happen if its growth never stopped.' },
-  es: { title: Q.es, desc: 'Sobre el papel, Gibraltar ya es un 40 % más grande que en 1901. Descubre cómo le ganó espacio al mar y qué podría pasar si nunca dejara de crecer.' },
+  en: { title: 'Gibraltar Reclaimed: what if it never stopped growing?', social: Q.en, desc: 'On paper, Gibraltar is 40% bigger than it was in 1901. See how it made more room for itself, and what might happen if its growth never stopped.' },
+  es: { title: 'Gibraltar Reclaimed: ¿y si no dejara de crecer?', social: Q.es, desc: 'Sobre el papel, Gibraltar ya es un 40 % más grande que en 1901. Descubre cómo le ganó espacio al mar y qué podría pasar si nunca dejara de crecer.' },
 };
 function townMeta(r, lang) {
   const name = r[0], a = num(r[2], lang), yes = r[2] <= 6.8, y = yes ? 2026 : yearFor(r[2]);
@@ -63,9 +63,9 @@ function headBlock(m, lang) {
 <meta name="robots" content="${m.robots || 'index, follow, max-image-preview:large'}">
 <link rel="canonical" href="${esc(m.url)}">${alt}
 <meta property="og:site_name" content="Gibraltar Reclaimed"><meta property="og:type" content="website"><meta property="og:locale" content="${lang === 'es' ? 'es_ES' : 'en_GB'}"><meta property="og:locale:alternate" content="${lang === 'es' ? 'en_GB' : 'es_ES'}">
-<meta property="og:url" content="${esc(m.url)}"><meta property="og:title" content="${esc(m.title)}"><meta property="og:description" content="${esc(m.desc)}">
+<meta property="og:url" content="${esc(m.url)}"><meta property="og:title" content="${esc(m.social || m.title)}"><meta property="og:description" content="${esc(m.desc)}">
 <meta property="og:image" content="${esc(m.image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${esc(m.imageAlt || m.title)}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(m.title)}"><meta name="twitter:description" content="${esc(m.desc)}"><meta name="twitter:image" content="${esc(m.image)}"><meta name="twitter:image:alt" content="${esc(m.imageAlt || m.title)}"><!--/META-->`;
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(m.social || m.title)}"><meta name="twitter:description" content="${esc(m.desc)}"><meta name="twitter:image" content="${esc(m.image)}"><meta name="twitter:image:alt" content="${esc(m.imageAlt || m.title)}"><!--/META-->`;
 }
 const withHead = (html, block) => html.replace(/<!--META-->[\s\S]*?<!--\/META-->/, block);
 // the town result as plain text at the top of the text version (no-JavaScript visitors, screen readers, link checkers)
