@@ -4,7 +4,7 @@ A weekly check looks for changes, drafts any edits on a branch and builds a test
 
 ## 1. What to check
 
-Look back 14 days, so a missed run loses nothing. Skip anything the site, or an unmerged `update-*` branch, already covers.
+The check runs on Mondays from February to December. Look back 14 days, so a missed run loses nothing. On the first run of each February, look back to 24 December, because January has no runs. Skip anything the site, or an unmerged `update-*` branch, already covers.
 
 | Source | Looking for |
 |---|---|
@@ -51,7 +51,7 @@ Propose, never build, until the owner agrees. All three must be true:
 
 A proposal gives the title in both languages, the question it answers, the sources, and which pages would link to it. A new page needs at least three links in from existing pages.
 
-## 5. First run of January, April, July and October
+## 5. First run of February, May, August and November
 
 Also check every external link in `content/sources.json`, look for pages that compete for the same search, and ask the owner for a Search Console export.
 
