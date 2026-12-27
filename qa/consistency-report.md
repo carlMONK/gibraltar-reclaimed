@@ -1,6 +1,6 @@
 # Data consistency report
 
-Generated 2026-12-27T08:22 UTC by qa/consistency.js. 166 passed, 0 failed.
+Generated 2026-12-27T08:31 UTC by qa/consistency.js. 165 passed, 0 failed.
 
 | Result | Area | Check | Detail |
 |---|---|---|---|
@@ -92,7 +92,6 @@ Generated 2026-12-27T08:22 UTC by qa/consistency.js. 166 passed, 0 failed.
 | PASS | EN = ES | viaduct.note | 652 |
 | PASS | EN = ES | viaduct.card | 652 |
 | PASS | EN = ES | y1989.head | 1989 38 |
-| PASS | EN = ES | y1989.body | 1981 1989 |
 | PASS | EN = ES | y1989.note | 1989 2006 273071 325711 350000 38.25 45.6 |
 | PASS | EN = ES | y1989.card | 1989 38 |
 | PASS | EN = ES | y2017.head | 500 |
