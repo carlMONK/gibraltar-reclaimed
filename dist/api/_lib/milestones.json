@@ -3,8 +3,8 @@
 "id": "hook",
 "slug": "",
 "slugEs": "es/",
-"desc": "On paper, Gibraltar is 40% bigger than it was in 1901. What if it never stopped growing?",
-"descEs": "Sobre el papel, Gibraltar es un 40 % más grande que en 1901. ¿Y si no dejara de crecer?"
+"desc": "Gibraltar’s reported land area is 40% larger than in 1901. What if it never stopped growing?",
+"descEs": "La superficie publicada de Gibraltar es un 40 % mayor que en 1901. ¿Y si no dejara de crecer?"
 },
 {
 "id": "now",
@@ -59,22 +59,22 @@
 "id": "y2012",
 "slug": "m/y2012",
 "slugEs": "es/m/y2012",
-"desc": "Four in ten of Gibraltar’s residents live on what used to be seabed.",
-"descEs": "Cuatro de cada diez vecinos de Gibraltar viven donde antes había fondo marino."
+"desc": "In the 2022 census, four in ten of Gibraltar’s residents lived in the Reclamation Areas.",
+"descEs": "En el censo de 2022, cuatro de cada diez vecinos de Gibraltar vivían en las zonas de relleno."
 },
 {
 "id": "plans",
 "slug": "m/plans",
 "slugEs": "es/m/plans",
-"desc": "Gibraltar still isn’t finished: 14 more football pitches are planned.",
-"descEs": "Gibraltar aún no ha terminado: hay otros 14 campos de fútbol previstos."
+"desc": "Gibraltar still isn’t finished: two schemes would add about 14 more football pitches.",
+"descEs": "Gibraltar aún no ha terminado: dos proyectos sumarían unos 14 campos de fútbol más."
 },
 {
 "id": "league0",
 "slug": "already-bigger",
 "slugEs": "es/ya-mas-grande",
-"desc": "Gibraltar is already bigger than 388 Spanish municipalities, including Mislata and Portugalete.",
-"descEs": "Gibraltar ya es más grande que 388 municipios españoles, entre ellos Mislata y Portugalete."
+"desc": "By published area, Gibraltar is already bigger than 388 Spanish municipalities, including Mislata and Portugalete (IGN, 2025).",
+"descEs": "En superficie publicada, Gibraltar ya es más grande que 388 municipios españoles, entre ellos Mislata y Portugalete (IGN, 2025)."
 },
 {
 "id": "compare",

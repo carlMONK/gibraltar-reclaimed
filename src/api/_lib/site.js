@@ -37,16 +37,16 @@ function geoFor(r) {
 // ---- words for every page type ----
 const Q = { en: 'What if Gibraltar never stopped growing?', es: '¿Y si Gibraltar no dejara de crecer?' };
 const HOME = {
-  en: { title: 'Gibraltar Reclaimed: what if it never stopped growing?', social: Q.en, desc: 'On paper, Gibraltar is 40% bigger than it was in 1901. See how it made more room for itself, and what might happen if its growth never stopped.' },
-  es: { title: 'Gibraltar Reclaimed: ¿y si no dejara de crecer?', social: Q.es, desc: 'Sobre el papel, Gibraltar ya es un 40 % más grande que en 1901. Descubre cómo le ganó espacio al mar y qué podría pasar si nunca dejara de crecer.' },
+  en: { title: 'Gibraltar Reclaimed: what if it never stopped growing?', social: Q.en, desc: 'Gibraltar’s reported land area is 40% larger than in 1901. See how it made more room for itself, and what might happen if its growth never stopped.' },
+  es: { title: 'Gibraltar Reclaimed: ¿y si no dejara de crecer?', social: Q.es, desc: 'La superficie publicada de Gibraltar es un 40 % mayor que en 1901. Descubre cómo le ganó espacio al mar y qué podría pasar si nunca dejara de crecer.' },
 };
 function townMeta(r, lang) {
   const name = r[0], a = num(r[2], lang), yes = r[2] <= 6.8, y = yes ? 2026 : yearFor(r[2]);
   const es = lang === 'es';
   const title = es ? `¿Es Gibraltar más grande que ${name}?` : `Is Gibraltar bigger than ${name}?`;
   const desc = es
-    ? (yes ? `Gibraltar ya es más grande que ${name}. En superficie: ${name} mide ${a} km² y Gibraltar 6,8 km².` : `Gibraltar todavía no es más grande que ${name} (${a} km²). A su ritmo histórico, lo sería en ${y}.`)
-    : (yes ? `Gibraltar is already bigger than ${name}. By area: ${name} is ${a} km², Gibraltar 6.8 km².` : `Gibraltar isn’t bigger than ${name} (${a} km²). Yet. At its historical rate, it would be by ${y}.`);
+    ? (yes ? `Gibraltar ya es más grande que ${name}. Superficies publicadas: ${name}, ${a} km² (IGN, 2025); Gibraltar, 6,8 km².` : `Gibraltar todavía no es más grande que ${name} (${a} km²). En teoría, a su ritmo histórico, lo sería en ${y}.`)
+    : (yes ? `Gibraltar is already bigger than ${name}. Published areas: ${name} ${a} km² (IGN, 2025), Gibraltar 6.8 km².` : `Gibraltar isn’t bigger than ${name} (${a} km²). Yet. On a hypothetical projection, it would be by ${y}.`);
   const body = es
     ? (yes ? `Dato real: Gibraltar mide 6,8 km² y ${name} (${r[1]}) ${a} km², según el Instituto Geográfico Nacional.` : `Proyección hipotética: ${name} (${r[1]}) mide ${a} km² según el Instituto Geográfico Nacional. Si Gibraltar siguiera creciendo un 0,27 % al año, su media desde 1901, alcanzaría esa superficie en ${y}.`)
     : (yes ? `Real data: Gibraltar is 6.8 km² and ${name} (${r[1]}) is ${a} km², according to Spain’s national mapping agency (IGN).` : `Hypothetical projection: ${name} (${r[1]}) is ${a} km² according to Spain’s national mapping agency (IGN). If Gibraltar kept growing at 0.27% a year, its average since 1901, it would reach that area in ${y}.`);

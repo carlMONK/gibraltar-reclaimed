@@ -72,13 +72,14 @@ const appSrc = fs.readFileSync(path.join(PROTO, 'app.js'), 'utf8');
   const inEs = h => h.replace(/(<([a-z0-9]+)\b[^>]*\bdata-t="([a-z0-9_]+)"[^>]*>)([\s\S]*?)(<\/\2>)/g, (m, open, tag, k, body, close) => typeof T.es[k] === 'string' ? open + T.es[k] + close : m)
     .replace(/(<[^>]*\bdata-ta="([a-z0-9_]+)"[^>]*>)/g, (m, tag, k) => typeof T.es[k] === 'string' ? (/\baria-label="/.test(tag) ? tag.replace(/\baria-label="[^"]*"/, `aria-label="${S.esc(T.es[k])}"`) : tag) : m)
     .replace(/(<[^>]*\bdata-tp="([a-z0-9_]+)"[^>]*>)/g, (m, tag, k) => typeof T.es[k] === 'string' ? tag.replace(/\bplaceholder="[^"]*"/, `placeholder="${S.esc(T.es[k])}"`) : m);
+  const local = h => h.replace(/>6\.80</g, '>6,80<').replace('>Loading <', '>Cargando <');
   const PG = require('./pages.js');
-  const TPL = { en: EN, es: inEs(ES) };
+  const TPL = { en: EN, es: local(inEs(ES)) };
   const page = (lang, m) => S.withShare(S.withHead(TPL[lang], S.headBlock(m, lang)), m);
 
   // 4. the two indexable pages
   for (const lang of ['en', 'es']) {
-    const m = { ...S.HOME[lang], share: lang === 'es' ? 'Sobre el papel, Gibraltar es un 40 % más grande que en 1901. ¿Y si no dejara de crecer?' : 'On paper, Gibraltar is 40% bigger than it was in 1901. What if it never stopped growing?', url: ALT[lang], alt: ALT, xdefault: S.SITE, image: `${S.SITE}og/hook${lang === 'es' ? '-es' : ''}.jpg`, imageAlt: S.Q[lang] };
+    const m = { ...S.HOME[lang], share: lang === 'es' ? 'La superficie publicada de Gibraltar es un 40 % mayor que en 1901. ¿Y si no dejara de crecer?' : 'Gibraltar’s reported land area is 40% larger than in 1901. What if it never stopped growing?', url: ALT[lang], alt: ALT, xdefault: S.SITE, image: `${S.SITE}og/hook${lang === 'es' ? '-es' : ''}.jpg`, imageAlt: S.Q[lang] };
     // links to the content pages, in both languages, at the end of the text version
     const cue = h => lang === 'es' ? h.replace('<span id="cuet">Scroll to begin</span>', '<span id="cuet">Desliza para empezar</span>') : h;
     const withLinks = h => ['en', 'es'].reduce((x, l) => x.replace(new RegExp(`(<div lang="${l}"(?: hidden)?>[\\s\\S]*?</table>\\n)`), (_, a) => a + PG.homeLinks(l)), h);

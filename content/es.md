@@ -3,6 +3,7 @@ title: ¿Cuánto terreno ha ganado Gibraltar al mar?
 desc: Cerca de una décima parte de Gibraltar es terreno ganado al mar: 0,69 km² de 6,8. Todas las obras, con su superficie, su fuente y lo que aún falta.
 short: La cuenta completa, obra por obra
 rel: D,B,L,C
+updated: 2026-12-27
 ---
 Está documentado que cerca de una décima parte de Gibraltar es terreno ganado al mar: 0,69 km² de un total de 6,8. La proporción real es probablemente mayor, porque de algunas obras nunca se publicó la superficie.
 
@@ -17,6 +18,8 @@ Estos son todos los rellenos cuya superficie conocemos o podemos calcular a part
 | [Westside](@H), puerto y otras obras, 1981-1989 | 325.711 m² | 4,8 % |
 | Eastern Beach, Mid Harbour y [Eastside](@I), 2005-2017 | 114.280 m² | 1,7 % |
 | **Total** | **692.502 m²** | **10,2 %** |
+
+La cifra de la pista es la superficie prevista, así que el total recoge lo documentado y no es una medición del terreno terminado.
 
 El año en que más terreno se ganó fue 1989, con 273.071 m². Son unos 38 campos de fútbol, más de un tercio del total.
 
@@ -44,7 +47,7 @@ El 40 % compara la superficie publicada en 1901 con la actual. El 15 % parte d
 
 ## ¿Cuánta gente vive ahí?
 
-El [censo de 2022](~census22) contó 14.895 personas en las llamadas Reclamation Areas, las zonas de relleno. Es el 40 % de los residentes, en algo así como la décima parte del terreno. Más detalles en [quién vive en terreno ganado al mar](@L).
+El [censo de 2022](~census22) contó 14.895 personas en las llamadas Reclamation Areas, las zonas de relleno. Es el 40 % de las 37.314 personas contadas en las siete zonas residenciales principales de Gibraltar. Más detalles en [quién vive en terreno ganado al mar](@L).
 
 ## Lo que está previsto
 
@@ -102,7 +105,7 @@ rel: J,K,I,A
 ---
 Hay tres proyectos en marcha. En Eastside ya se vierte roca al mar, en Westview han empezado los trabajos y el nuevo relleno de Victoria Keys solo tiene un acuerdo preliminar.
 
-*Revisado el 24 de diciembre de 2026.*
+*Revisado el 27 de diciembre de 2026.*
 
 | Proyecto | Situación | Terreno nuevo | Próxima fecha |
 |---|---|---|---|
@@ -114,6 +117,7 @@ Westview y Victoria Keys suman 99.250 m². No incluimos Eastside porque las cif
 
 ## Últimos cambios
 
+- **21 de diciembre de 2026.** Se publica que la comisión de urbanismo ha permitido [algunos trabajos las 24 horas](~chron24) en Westview: los cajones y el relleno. Rechazó una petición más amplia.
 - **15 de diciembre de 2026.** El Gobierno de Gibraltar firma un [nuevo acuerdo preliminar](~pr986) para Victoria Keys.
 - **2 de octubre de 2026.** El Parlamento de Gibraltar conoce el coste del relleno de Westview: [59 millones de libras](~chron59).
 - **24 de septiembre de 2026.** La comisión de urbanismo permite [trabajar las 24 horas](~dpc2609) en el dique principal de Eastside.
@@ -283,7 +287,7 @@ Dos superficies salen de la [carta náutica 144 del Almirantazgo británico](~ch
 | Pista, la parte construida sobre el agua | Unos 120.000 m² | 50.168 m², solo el primer proyecto |
 | Terreno junto al Viaducto | Unos 47.000 m² | No hemos encontrado ninguna |
 
-Para comprobarlo, medimos del mismo modo el dique exento (Detached Mole). Salió alrededor de un 2 % más corto que los [2.720 pies documentados](~hrw). La pista tiene un margen de error de alrededor del 5 %. El del terreno del Viaducto ronda el 10 %, porque su límite por el lado de tierra es una interpretación nuestra. Son estimaciones y no entran en el total anterior.
+Para comprobarlo, medimos del mismo modo el dique exento (Detached Mole). Salió alrededor de un 2 % más corto que los [2.720 pies documentados](~hrw). La pista tiene un margen de error de alrededor del 5 %. El del terreno del Viaducto ronda el 10 %, porque su límite por el lado de tierra es una interpretación nuestra. Nadie ajeno al proyecto ha comprobado estas medidas. Son estimaciones y no entran en el total anterior.
 
 ## Lo que dejamos fuera
 
@@ -311,7 +315,7 @@ short: Qué es esto, cómo lo revisamos y correcciones
 rel: E,A,C,D
 updated: 2026-12-27
 ---
-Gibraltar Reclaimed es un proyecto independiente y no comercial sobre cómo Gibraltar se ha ido construyendo sobre el mar. No se hace para ninguna empresa, no lleva publicidad y no vende nada.
+Gibraltar Reclaimed es un proyecto personal, independiente y no comercial, sobre cómo Gibraltar se ha ido construyendo sobre el mar. No lleva publicidad y no vende nada.
 
 Empezó con una pregunta absurda: [¿y si Gibraltar no dejara de crecer?](@home) Para contestarla había que saber cuánto había crecido de verdad. Esa resultó ser la parte más difícil.
 
@@ -341,6 +345,7 @@ Si algo está mal, escribe a [hello@gibraltarreclaimed.com](mailto:hello@gibralt
 - **27 de diciembre de 2026.** Decíamos que en la portada todo eran datos oficiales hasta 2026. Algunas cifras son superficies previstas o cálculos nuestros, y ahora lo indicamos.
 - **27 de diciembre de 2026.** La portada decía que Gibraltar había sumado 272 campos de fútbol. Eso es lo que ha crecido su superficie publicada, no una medida del terreno nuevo.
 - **27 de diciembre de 2026.** La portada presentaba una central eléctrica como relleno. El relleno era otra obra, justo al lado, en el North Mole.
+- **27 de diciembre de 2026.** La portada decía que cuatro de cada diez vecinos vivían donde antes había fondo marino. El censo cuenta por distritos, y ese distrito son las zonas de relleno (*Reclamation Areas*). Ahora lo dice así.
 - **24 de diciembre de 2026.** La portada usaba el censo de 2012. Ahora usa el de 2022.
 - **24 de diciembre de 2026.** La portada situaba en 1972 las 652 viviendas de Varyl Begg. Ese fue el año del contrato. Las casas llegaron después. [La historia completa](@O).
 
@@ -518,7 +523,7 @@ El Gobierno de Gibraltar suele llamarlo relleno de Westside. Aquí usamos Westvi
 
 Fuentes: [actas de urbanismo](~dpc2605), comunicados del Gobierno de Gibraltar de [agosto](~pr627) y [noviembre](~pr887), y el [Gibraltar Chronicle](~chron59).
 
-El [comunicado de noviembre](~pr887) habla de 2.162 viviendas, pero su propio desglose suma 2.164. La construcción de las viviendas debería empezar antes de que se cumplan los 18 meses previstos para el relleno. La primera fase está en la mitad norte.
+El [comunicado del 12 de noviembre](~pr887) habla de 2.162 viviendas, pero su propio desglose suma 2.164. Otro [comunicado del Gobierno, del 25 de noviembre](~pr936), también da 2.164. La construcción de las viviendas debería empezar antes de que se cumplan los 18 meses previstos para el relleno. La primera fase está en la mitad norte.
 
 ## Para quién serán
 
@@ -541,7 +546,7 @@ También hubo una lapa. En las rocas donde el terreno nuevo se unirá al viejo v
 
 ## Lo que falta por saber
 
-En octubre, la ministra responsable [no pudo dar fecha](~chron59) para el primer vertido de arena, y el coste de las viviendas no estaba fijado. Cuando cambie algo, lo contaremos en [obras en marcha](@C).
+En octubre, la ministra responsable [no pudo dar fecha](~chron59) para el primer vertido de arena, y el coste de las viviendas no estaba fijado. No nos consta que haya terreno terminado. Cuando cambie algo, lo contaremos en [obras en marcha](@C).
 === K
 title: Victoria Keys, Gibraltar: qué se ha firmado y qué no
 desc: Victoria Keys prevé 296 viviendas en terreno que ya existe y otros 52.250 m² por ganar al mar. Esto es lo que se firmó en diciembre de 2026.
@@ -586,12 +591,12 @@ Solo la segunda parte añade terreno. Las 296 viviendas irán en suelo que ya ex
 Si se cumple el plazo, el terreno nuevo estará listo, como muy tarde, a finales de 2036.
 === L
 title: Vivir en terreno ganado al mar: 4 de cada 10 en Gibraltar
-desc: En 2022, 14.895 personas vivían en las zonas de relleno de Gibraltar, el 40 % de los residentes. Cómo ha cambiado desde 2001 y cómo son sus viviendas.
+desc: En el censo de 2022, 14.895 de 37.314 personas vivían en las zonas de relleno de Gibraltar. Cómo ha cambiado desde 2001 y cómo son sus viviendas.
 short: Quién vive donde antes había mar
 rel: H,O,J,A
 updated: 2026-12-27
 ---
-Unas cuatro de cada diez personas en Gibraltar viven en un distrito levantado donde antes había mar. El censo de 2022 contó 14.895 en las Reclamation Areas, las zonas de relleno, de un total de 37.314 en todas las zonas residenciales.
+En el censo de 2022, cuatro de cada diez personas en Gibraltar vivían en un distrito levantado en gran parte donde antes había mar. Son 14.895 en las Reclamation Areas, las zonas de relleno, de un total de 37.314 en las siete zonas residenciales principales.
 
 ## Veinte años de crecimiento
 
@@ -625,7 +630,7 @@ Así que el 40 % es una estimación de cuánta gente vive en terreno ganado al 
 
 ## Qué puede cambiar la proporción
 
-Hay más de 2.100 viviendas previstas en el terreno nuevo de [Westview](@J), y 296 en terreno ya ganado al mar en [Victoria Keys](@K). Si se construyen, la proporción debería volver a subir.
+Hay más de 2.100 viviendas previstas en el terreno nuevo de [Westview](@J), y 296 en terreno ya ganado al mar en [Victoria Keys](@K). Cómo cambiará la proporción depende de quién se mude allí y de lo que se construya en otros sitios. No hemos intentado predecirlo.
 === M
 title: El astillero de Gibraltar: el primer gran relleno
 desc: Entre la década de 1890 y 1906, el Almirantazgo británico ganó al mar al menos 20 hectáreas. La mayor parte del trabajo la hicieron obreros españoles.

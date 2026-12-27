@@ -82,7 +82,7 @@ for (const m of MS) { const s = stop(m.id); if (!s) continue; const all = nums([
 // G. town pages and images (all 8,132)
 const { BY_SLUG } = S.towns();
 check('Town pages', 'Every municipality has one unique address', BY_SLUG.size === 8132, `${BY_SLUG.size} slugs`);
-let bad = 0; for (const r of MUNI) for (const l of ['en', 'es']) { const m = S.townMeta(r, l); const yes = r[2] <= 6.8; if (yes ? /\b\d{4}\b/.test(m.desc.replace(/\b(1901|2026)\b/g, '')) : !m.desc.includes(String(yearFor(r[2])))) bad++; }
+let bad = 0; for (const r of MUNI) for (const l of ['en', 'es']) { const m = S.townMeta(r, l); const yes = r[2] <= 6.8; if (yes ? /\b\d{4}\b/.test(m.desc.replace(/\b(1901|2025|2026)\b/g, '')) : !m.desc.includes(String(yearFor(r[2])))) bad++; }
 check('Town pages', 'Every title and description carries the right year', !bad, bad ? bad + ' wrong' : '16,264 pages');
 check('Town pages', 'Preview image URL per town and language', S.townMeta(byCode('28079'), 'es').image.endsWith('/es/28079.jpg'), S.townMeta(byCode('28079'), 'es').image);
 

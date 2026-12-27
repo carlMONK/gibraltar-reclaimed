@@ -1,6 +1,6 @@
 # Data consistency report
 
-Generated 2026-12-27T08:31 UTC by qa/consistency.js. 165 passed, 0 failed.
+Generated 2026-12-27T13:40 UTC by qa/consistency.js. 168 passed, 0 failed.
 
 | Result | Area | Check | Detail |
 |---|---|---|---|
@@ -97,12 +97,15 @@ Generated 2026-12-27T08:31 UTC by qa/consistency.js. 165 passed, 0 failed.
 | PASS | EN = ES | y2017.head | 500 |
 | PASS | EN = ES | y2017.note | 10 10000 114280 16 16500 17 2005 2009 2012 34500 500 63280 |
 | PASS | EN = ES | y2017.card | 500 |
-| PASS | EN = ES | y2012.body | 14895 2022 |
-| PASS | EN = ES | y2012.note | 13356 14895 2012 2022 31604 37314 39.9 42.3 |
-| PASS | EN = ES | plans.note | 13.9 16750 2019 2026 2026 2026 21 28 47000 52250 60000 99250 |
+| PASS | EN = ES | y2012.head | 2022 |
+| PASS | EN = ES | y2012.body | 14895 2022 37314 |
+| PASS | EN = ES | y2012.note | 13356 14895 2012 2022 31604 37314 39 39.9 42.3 |
+| PASS | EN = ES | y2012.card | 2022 |
+| PASS | EN = ES | plans.note | 13.9 16750 2019 2026 2026 2026 21 28 47000 52250 6.8 60000 99250 |
 | PASS | EN = ES | plans.card | 14 |
 | PASS | EN = ES | league0.head | 388 |
-| PASS | EN = ES | league0.note | 20 2025 388 6.8 8132 |
+| PASS | EN = ES | league0.body | 2025 |
+| PASS | EN = ES | league0.note | 20 2025 384 388 394 6.75 6.8 6.85 8132 |
 | PASS | EN = ES | league0.card | 388 |
 | PASS | EN = ES | compare.body | 8132 |
 | PASS | EN = ES | turn.note | 0.27 1901 2026 4856 6.8 |
@@ -133,12 +136,12 @@ Generated 2026-12-27T08:31 UTC by qa/consistency.js. 165 passed, 0 failed.
 | PASS | Share previews | y1989 ES description | 1989 38 |
 | PASS | Share previews | y2017 EN description | 500 |
 | PASS | Share previews | y2017 ES description | 500 |
-| PASS | Share previews | y2012 EN description | (no numbers) |
-| PASS | Share previews | y2012 ES description | (no numbers) |
+| PASS | Share previews | y2012 EN description | 2022 |
+| PASS | Share previews | y2012 ES description | 2022 |
 | PASS | Share previews | plans EN description | 14 |
 | PASS | Share previews | plans ES description | 14 |
-| PASS | Share previews | league0 EN description | 388 |
-| PASS | Share previews | league0 ES description | 388 |
+| PASS | Share previews | league0 EN description | 2025 388 |
+| PASS | Share previews | league0 ES description | 2025 388 |
 | PASS | Share previews | compare EN description | 8132 |
 | PASS | Share previews | compare ES description | 8132 |
 | PASS | Share previews | turn EN description | 0.27 1901 |

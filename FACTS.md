@@ -91,7 +91,10 @@ On every projection screen and card, the site labels the moment "Hypothetical pr
 ## Wording rules (27 December 2026)
 
 - The 40% and the 272 pitches are growth in **published area**, not a measure of new land.
-- Westview: approved 28 May 2026, site works from 21 September 2026, land not finished. Say **over 2,100 homes**: the November release says 2,162, but its breakdown adds up to 2,164.
+- Westview: approved 28 May 2026, site works from 21 September 2026, land not finished. Say **over 2,100 homes**: the November release says 2,162, but its breakdown adds up to 2,164. The government statement of 25 November 2026 (936/2026) also says 2,164.
+- Census: the 40% (14,895 of 37,314, 2022) counts people in the **Reclamation Areas** district. Say that, not that they live on former seabed. Always date it.
+- 14 pitches: always "planned". 272 pitches: always growth in **reported** area.
+- 388 municipalities: published areas, IGN 2025. IGN is the source for the Spanish areas only; Gibraltar's 6.8 km² is from its Statistics Office.
 - Victoria Keys: 52,250 m² is new reclamation. The 16,750 m² is land already reclaimed, not an increase on earlier terms.
 - Residents: use the 2022 census (40%). The 2012 figure (42%) is history.
 - Annual Report 2006: entries for 1981 to 2005 add up to 388,991 m², not the printed 389,031.

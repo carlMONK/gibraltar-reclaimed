@@ -3,6 +3,7 @@ title: How much of Gibraltar is reclaimed land?
 desc: About a tenth of Gibraltar is documented reclaimed land: 0.69 km² out of 6.8. See every project, its size and source, and what is still missing.
 short: The full ledger, project by project
 rel: D,B,L,C
+updated: 2026-12-27
 ---
 About a tenth of Gibraltar is documented reclaimed land. That is 0.69 km² out of 6.8. The true share is probably higher, because some works never had a published area.
 
@@ -17,6 +18,8 @@ Every reclamation we can put a size on, using published areas or published measu
 | [Westside](@H), port and other works, 1981 to 1989 | 325,711 m² | 4.8% |
 | Eastern Beach, Mid Harbour and [Eastside](@I), 2005 to 2017 | 114,280 m² | 1.7% |
 | **Total** | **692,502 m²** | **10.2%** |
+
+The total adds up what has been documented. One figure in it, the runway's, is a planned size.
 
 The biggest single year was 1989, with 273,071 m², or about 38 football pitches. It accounts for more than a third of the whole list.
 
@@ -44,7 +47,7 @@ The 40% compares the area published in 1901 with the area published today. The 1
 
 ## How many people live on it?
 
-The [2022 census](~census22) counted 14,895 people in the Reclamation Areas. That is 40% of residents, on something like a tenth of the land. There is more on [who lives on reclaimed land](@L).
+The [2022 census](~census22) counted 14,895 people in the Reclamation Areas. That is 40% of the 37,314 counted in Gibraltar's seven main residential areas. There is more on [who lives on reclaimed land](@L).
 
 ## What is planned
 
@@ -102,7 +105,7 @@ rel: J,K,I,A
 ---
 Three projects are live. Rock is going into the sea at Eastside, site works have started at Westview, and the new reclamation at Victoria Keys is agreed in outline only.
 
-*Checked 24 December 2026.*
+*Checked 27 December 2026.*
 
 | Project | Status | New land | Next date |
 |---|---|---|---|
@@ -114,6 +117,7 @@ Westview and Victoria Keys together come to 99,250 m². We leave Eastside out of
 
 ## What changed recently
 
+- **21 December 2026.** Planners were reported to have allowed [some 24-hour work](~chron24) at Westview, covering the caissons and the filling. They turned down a wider request.
 - **15 December 2026.** The government signed [new heads of terms](~pr986), the outline of a deal, for Victoria Keys.
 - **2 October 2026.** Gibraltar's Parliament heard that the Westview reclamation would [cost £59m](~chron59).
 - **24 September 2026.** Planners allowed [round-the-clock work](~dpc2609) on the main Eastside breakwater.
@@ -283,7 +287,7 @@ Two areas come from [Admiralty Chart 144](~chart), published in 1953 and now in 
 | Runway, the part built over water | About 120,000 m² | 50,168 m², first plan only |
 | Land beside the Viaduct | About 47,000 m² | None found |
 
-As a check, we measured the Detached Mole the same way. It came out about 2% shorter than its [recorded 2,720 feet](~hrw). Treat the runway as good to within about 5%. Allow about 10% for the Viaduct land, because its landward edge is a judgement. Both are estimates, so they are not in the total above.
+As a check, we measured the Detached Mole the same way. It came out about 2% shorter than its [recorded 2,720 feet](~hrw). Treat the runway as good to within about 5%. Allow about 10% for the Viaduct land, because its landward edge is a judgement. Nobody outside this project has checked either measurement. Both are estimates, so they are not in the total above.
 
 ## What we leave out
 
@@ -311,7 +315,7 @@ short: What this is, how we check, and corrections
 rel: E,A,C,D
 updated: 2026-12-27
 ---
-Gibraltar Reclaimed is an independent, non-commercial project about how Gibraltar built itself out into the sea. It is not run for any company. It carries no advertising and sells nothing.
+Gibraltar Reclaimed is an independent, non-commercial personal project about how Gibraltar built itself out into the sea. It carries no advertising and sells nothing.
 
 It started with a daft question: [what if Gibraltar never stopped growing?](@home) Answering it meant finding out how much Gibraltar had really grown. That turned out to be the harder half.
 
@@ -341,6 +345,7 @@ If something is wrong, write to [hello@gibraltarreclaimed.com](mailto:hello@gibr
 - **27 December 2026.** We said everything on the homepage up to 2026 was reported fact. Some figures are planned sizes or our own sums, so we now say that.
 - **27 December 2026.** The homepage said Gibraltar had added 272 football pitches. That is the growth in its reported area, not a measure of new land.
 - **27 December 2026.** The homepage named a power station as a reclamation. The reclamation was a separate project beside it, at the North Mole.
+- **27 December 2026.** The homepage said four in ten residents lived on what used to be seabed. The census counts people by district, and that district is called the Reclamation Areas. It now says that.
 - **24 December 2026.** The homepage used the 2012 census. It now uses the 2022 one.
 - **24 December 2026.** The homepage tied the 652 Varyl Begg homes to 1972. That was the year the contract was awarded. The homes came later. [The full story](@O).
 
@@ -518,7 +523,7 @@ The government usually calls it the Westside reclamation. We use Westview, to ke
 
 Sources: [planning minutes](~dpc2605), government releases from [August](~pr627) and [November](~pr887), and the [Gibraltar Chronicle](~chron59).
 
-The [November release](~pr887) gives 2,162 homes, but its own breakdown adds up to 2,164. Work on the homes is due to start before the 18 months of reclamation are up. The first phase is on the northern half.
+The [12 November release](~pr887) gives 2,162 homes, but its own breakdown adds up to 2,164. A later [government statement, on 25 November](~pr936), says 2,164. Work on the homes is due to start before the 18 months of reclamation are up. The first phase is on the northern half.
 
 ## Who the homes are for
 
@@ -541,7 +546,7 @@ There was also a limpet. More than 2,000 ribbed Mediterranean limpets, a protect
 
 ## Not settled yet
 
-In October the minister responsible [could not give a date](~chron59) for the first sand going in, and the cost of the homes had not been set. We update the [tracker](@C) when either changes.
+In October the minister responsible [could not give a date](~chron59) for the first sand going in, and the cost of the homes had not been set. We have not seen a report of any finished land. We update the [tracker](@C) when there is news.
 === K
 title: Victoria Keys, Gibraltar: what is agreed so far
 desc: Victoria Keys has 296 homes planned on land that already exists and 52,250 m² still to be reclaimed. See what was signed in December 2026.
@@ -586,12 +591,12 @@ Only the second part adds land. The 296 homes go on ground that is already there
 If it is finished on time, the new land arrives by the end of 2036.
 === L
 title: Living on reclaimed land: 40% of Gibraltar's residents
-desc: In 2022, 14,895 people lived in Gibraltar's Reclamation Areas, 40% of residents. How that has changed since 2001, and how the homes there differ.
+desc: In the 2022 census, 14,895 of 37,314 people lived in Gibraltar's Reclamation Areas. How that has changed since 2001, and how the homes differ.
 short: Who lives where the sea used to be
 rel: H,O,J,A
 updated: 2026-12-27
 ---
-About four in ten people in Gibraltar live in a district built on land that used to be sea. The 2022 census counted 14,895 people in the Reclamation Areas, out of 37,314 across all the residential areas.
+In the 2022 census, four in ten people in Gibraltar lived in a district built largely on land that used to be sea. That is 14,895 in the Reclamation Areas, out of 37,314 across the seven main residential areas.
 
 ## Twenty years of growth
 
@@ -605,7 +610,7 @@ The number is still going up, but the share has slipped. The rest of Gibraltar g
 
 Three notes on the figures:
 
-- **The total.** Shares are of people living in the seven residential areas. The 2022 census counted 37,936 usual residents in all, including some outside those areas.
+- **The total.** Shares are of people living in the seven main residential areas. The 2022 census counted 37,936 usual residents in all, including some outside those areas.
 - **2001.** This figure comes from a site that republishes the census tables. We have not seen the original.
 - **2022.** The report also prints 14,965 in another table. We use 14,895 because it sits beside the 2012 figure. The share is 40% either way.
 
@@ -625,7 +630,7 @@ That makes the 40% an estimate of who lives on reclaimed land. It is the best on
 
 ## What could change the share
 
-Over 2,100 homes are planned on the new land at [Westview](@J), and 296 on existing reclaimed land at [Victoria Keys](@K). If they are built, the share should start climbing again.
+Over 2,100 homes are planned on the new land at [Westview](@J), and 296 on existing reclaimed land at [Victoria Keys](@K). What that does to the share depends on who moves in and what gets built elsewhere. We have not tried to predict it.
 === M
 title: Gibraltar's dockyard and the land the Navy made
 desc: Between the 1890s and 1906 the Navy took at least 50 acres from the sea for Gibraltar's dockyard. More than 4,000 Spanish workers did most of the building.
