@@ -81,7 +81,7 @@ const T = {
     cmp_yes_s: (n, a) => `En superficie: ${n} mide ${a} km² y Gibraltar 6,8 km².`, cmp_not_s: (n, a) => `${n} mide ${a} km². El año supone que Gibraltar sigue creciendo un 0,27 % al año.`,
     dl: 'Guardar imagen', dl_hint: 'Mantén pulsada la tarjeta para guardarla.', start_over: 'Empezar en 1901', eb_hyp: 'Proyección hipotética',
     hyp: 'Hipotético', hyp_tag: 'Proyección hipotética', proj_area: a => `Área proyectada: ${a} km²`, src_h: 'Fuentes y metodología', big272: 'campos de fútbol', leg1901: '1901: 4,86 km²', leg2026: '2026: 6,8 km²', hyp_sub: '', ppp: 'Pendiente de licencia de obras.', u_pitch: 'campos de fútbol', u_since: 'campos de fútbol desde 1901', u_gib: 'Gibraltares', u_wales: 'Andalucías', u_europe: 'Europas', u1_gib: 'Gibraltar', u1_wales: 'Andalucía', u1_europe: 'Europa', pitches_since: n => `<b>${n}</b> campos de fútbol desde 1901`, pitch_word: 'campos', nosize: 'superficie sin confirmar', told_n: (n, w) => `<b>${n}</b> ${n === 1 ? 'persona ha' : 'personas han'} ${w}`,
-    reported26: 'Superficie oficial, 2026', model: 'Huella del modelo', calib: 'Huella del modelo, ajustada a 2026',
+    reported26: 'Superficie publicada, 2026', model: 'Huella del modelo', calib: 'Huella del modelo, ajustada a 2026',
     tag_model: 'Proyección hipotética · sátira', tag_real: 'Dato real',
     bigger: n => `Más grande que ${n} en superficie`, pct: v => `+${v} % sobre 1901`, times: v => `${v} veces su tamaño de 1901`, million: 'millones',
     send_moment: 'Compártelo', share_y: y => `Compartir ${y}`, share_this: 'Compartir', shares_preview: 'veces compartido, prueba',

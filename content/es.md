@@ -215,6 +215,7 @@ title: Método y datos de los rellenos de Gibraltar
 desc: Descarga los datos de Gibraltar Reclaimed: cada obra, su superficie y su fuente. También cómo hacemos las cuentas y qué dejamos fuera.
 short: Descarga los datos y comprueba las cuentas
 rel: D,A,F,B
+updated: 2026-12-27
 ---
 Cada cifra de esta web sale de una fuente publicada, o bien de un cálculo o una medición que explicamos en esta página. Aquí tienes las fuentes y las cuentas, y puedes descargar los datos.
 
@@ -245,9 +246,33 @@ El total acumulado de la tabla oficial de 2006 tiene 40 m² de más desde la ú
 ## Las cuentas
 
 - **Crecimiento de la superficie publicada.** De 4,856 km² en 1901 a 6,8 km² en 2026 hay un 40 %. El dato de 1901 son 1⅞ millas cuadradas convertidas. [Por qué hay que mirarlo con cuidado](@D).
-- **Ritmo medio.** Ese crecimiento equivale a un 0,27 % anual. La [proyección de la portada](@home) lo prolonga hacia el futuro. Es un juego, no una previsión.
-- **Campos de fútbol.** Un campo mide 105 por 68 metros, es decir, 7.140 m².
+- **Campos de fútbol.** Un campo mide 105 por 68 metros, es decir, 7.140 m². El aumento de la superficie publicada, 1,944 km², equivale a 272 campos: de media, uno cada cinco meses y medio. No es una medida del terreno nuevo.
+- **Ritmo medio.** Ese crecimiento equivale a un 0,27 % anual compuesto.
+- **Residentes.** En 2022 vivían en las zonas de relleno 14.895 de 37.314 personas, el 40 %. En 2012 eran 13.356 de 31.604, el 42 %. [Más detalles](@L).
+- **Terreno previsto.** Westview (47.000 m²) y la parte nueva de Victoria Keys (52.250 m²) suman 99.250 m², unos 14 campos. Nada de eso está en el total anterior.
 - **Conversiones.** Una milla cuadrada son 2,59 km². Un acre son 4.046,86 m². Una yarda son 0,9144 metros.
+
+## Cómo funciona la proyección de la portada
+
+La [portada](@home) prolonga ese 0,27 % a partir de 2026. Es un juego. No es una previsión, ni un plan, ni una reivindicación territorial.
+
+- **La cuenta.** Cada año se suma alrededor de un 0,27 % a la superficie del anterior. En fórmula: 6,8 × (6,8 ÷ 4,856) elevado a (años desde 2026 ÷ 125).
+- **Las fechas de «más grande que».** Son el primer año entero en que la superficie proyectada supera la superficie publicada del lugar. A La Línea, con 26,67 km², le toca en 2534.
+- **Las fechas de «llega a».** Son otra cosa. Ampliamos en un mapa un contorno simplificado de Gibraltar, desde un punto central fijo, y miramos cuándo cubre un lugar. Cubre el centro de La Línea en 2333, dos siglos antes de que se igualen las superficies.
+- **Lo que no tiene en cuenta.** La profundidad del mar, la geología, las inundaciones, el aeropuerto y el puerto, el medio ambiente, los permisos y el coste.
+
+## Qué significan las etiquetas
+
+| Etiqueta | Significado |
+|---|---|
+| Publicado | Lo publica una fuente identificada, o se calcula con las medidas que esa fuente da |
+| Estimación nuestra | Lo hemos medido nosotros en una carta náutica antigua, y nunca se suma al total |
+| Terreno ganado al mar | Terreno que ya existe donde antes había mar |
+| Previsto, según el plan o según el proyecto | La superficie de un plan. La final puede ser distinta |
+| Acuerdo preliminar | Se han firmado los puntos principales. No hay contrato definitivo |
+| Aprobado | Tiene permiso urbanístico. No quiere decir que esté hecho |
+| En obras | Los trabajos han empezado. Puede que el terreno aún no exista |
+| Hipotético | La proyección a partir de 2026 |
 
 ## Lo que hemos medido nosotros
 
@@ -263,14 +288,18 @@ Para comprobarlo, medimos del mismo modo el dique exento (Detached Mole). Salió
 ## Lo que dejamos fuera
 
 - [Varyl Begg](@O), porque no hay superficie publicada.
-- El North Mole. La [documentación urbanística de la central eléctrica](~nmps) dice que en los años noventa se ganó allí más terreno, sin dar la superficie. También cita un proyecto posterior de unos 8.500 m². No hemos encontrado la superficie terminada de ninguno de los dos.
+- El North Mole. La [documentación urbanística de la central eléctrica](~nmps) dice que en los años noventa se ganó allí más terreno, sin dar la superficie. También cita un proyecto posterior, de unos 8.500 m² en un apartado y de menos de 10.000 m² en otro. No hemos encontrado la superficie terminada de ninguno de los dos.
 - Los cerca de 350.000 m² que un panel del Ministerio de Patrimonio de Gibraltar da para [Westside](@H). Parecen referirse al mismo terreno, pero el panel no explica el cálculo.
 - Unos 16.750 m² de [Coaling Island](@K) que el Gobierno de Gibraltar da por ganados al mar. La isla aparece en la carta de 1953, así que todo o parte puede estar incluido en la cifra del astillero.
 - [Eastside](@I) desde 2017, hasta que se publique una superficie terminada.
 
 ## Los municipios españoles
 
-Las superficies son las del [Instituto Geográfico Nacional](~ign), en el archivo revisado el 20 de octubre de 2025, con 8.132 municipios. La página de [comparaciones](@G) usa el mismo archivo.
+Las superficies son las del [Instituto Geográfico Nacional](~ign), en el archivo revisado el 20 de octubre de 2025, con 8.132 municipios, de los que 388 miden menos de 6,8 km². La página de [comparaciones](@G) usa el mismo archivo.
+
+La cifra de Gibraltar está redondeada, y eso importa cuando hay casi un empate. Con 6,75 km² serían 384 municipios, y con 6,85 km², 394.
+
+Son superficies administrativas, no de suelo urbano. Para La Línea, el Instituto de Estadística y Cartografía de Andalucía da 19,24 km², no 26,67. Usamos siempre los datos del IGN para que todas las comparaciones partan de la misma base.
 
 ## ¿Has visto un error?
 
@@ -280,6 +309,7 @@ title: Acerca de Gibraltar Reclaimed
 desc: Gibraltar Reclaimed es un proyecto independiente y no comercial sobre cómo Gibraltar se ha construido sobre el mar. Cómo se hace, revisa y corrige.
 short: Qué es esto, cómo lo revisamos y correcciones
 rel: E,A,C,D
+updated: 2026-12-27
 ---
 Gibraltar Reclaimed es un proyecto independiente y no comercial sobre cómo Gibraltar se ha ido construyendo sobre el mar. No se hace para ninguna empresa, no lleva publicidad y no vende nada.
 
@@ -287,7 +317,7 @@ Empezó con una pregunta absurda: [¿y si Gibraltar no dejara de crecer?](@home)
 
 ## Qué es un dato y qué no
 
-La [portada](@home) mezcla las dos cosas, y lo indica. Hasta 2026 son datos publicados. A partir de 2026 es una proyección al ritmo medio desde 1901, y es ridícula a propósito.
+La [portada](@home) mezcla las dos cosas, y lo indica. Hasta 2026 usa cifras publicadas, más algunas superficies previstas y cálculos nuestros, que van indicados. A partir de 2026 es una proyección al ritmo medio desde 1901, y es ridícula a propósito.
 
 El resto de las páginas recoge solo datos. La única excepción es el [comparador de tamaño](@G), que también puede mostrar el año proyectado.
 
@@ -308,6 +338,9 @@ Si algo está mal, escribe a [hello@gibraltarreclaimed.com](mailto:hello@gibralt
 
 **Registro de correcciones**
 
+- **27 de diciembre de 2026.** Decíamos que en la portada todo eran datos oficiales hasta 2026. Algunas cifras son superficies previstas o cálculos nuestros, y ahora lo indicamos.
+- **27 de diciembre de 2026.** La portada decía que Gibraltar había sumado 272 campos de fútbol. Eso es lo que ha crecido su superficie publicada, no una medida del terreno nuevo.
+- **27 de diciembre de 2026.** La portada presentaba una central eléctrica como relleno. El relleno era otra obra, justo al lado, en el North Mole.
 - **24 de diciembre de 2026.** La portada usaba el censo de 2012. Ahora usa el de 2022.
 - **24 de diciembre de 2026.** La portada situaba en 1972 las 652 viviendas de Varyl Begg. Ese fue el año del contrato. Las casas llegaron después. [La historia completa](@O).
 
@@ -319,6 +352,7 @@ title: Gibraltar comparado con Mónaco y con tu municipio
 desc: Gibraltar mide 6,8 km². Compáralo con cualquiera de los 8.132 municipios de España, mira los 388 que ya supera y qué tal queda frente a Mónaco.
 short: Compáralo con cualquier municipio de España
 rel: D,A,E,home
+updated: 2026-12-27
 ---
 Gibraltar mide 6,8 km². Son algo más de tres Mónacos, o cerca de la mitad del municipio de Cádiz. También es más grande que 388 de los 8.132 municipios de España.
 
@@ -361,7 +395,7 @@ Gibraltar tenía 37.936 residentes habituales en el [censo de 2022](~census22).
 
 ## ¿Quién es el siguiente?
 
-Canovelles, cerca de Barcelona, ocupa 6,81 km². El relleno aprobado en [Westview](@J) añadiría unos 0,047 km², suficiente para que Gibraltar adelante a Canovelles y a unos cuantos más.
+Está demasiado igualado para saberlo. Los 6,8 km² de Gibraltar son una cifra redondeada, así que la real puede estar entre 6,75 y algo menos de 6,85. En esa franja hay diez municipios españoles, entre ellos Canovelles, cerca de Barcelona, con 6,81 km². [Cómo afecta el redondeo a los 388](@E).
 
 La [portada](@home) lleva la idea mucho más lejos de lo que merece.
 
@@ -460,11 +494,12 @@ La Junta de Andalucía ha dicho que [no tiene datos](~op_env) para dar o quitar 
 España discute además de quién son esas aguas. Las posturas de los dos gobiernos están en nuestra página de [obras en marcha](@C).
 === J
 title: Relleno de Westview: viviendas en el puerto de Gibraltar
-desc: Gibraltar va a rellenar unos 47.000 m² de su puerto frente a Westview Park para más de 2.000 viviendas asequibles. Superficie, coste, plazos y quejas.
+desc: Gibraltar va a rellenar unos 47.000 m² de su puerto frente a Westview Park para más de 2.100 viviendas asequibles. Superficie, coste, plazos y quejas.
 short: 47.000 m² de puerto, para viviendas
 rel: C,H,K,L
+updated: 2026-12-27
 ---
-Westview es un nuevo relleno de unos 47.000 m² dentro del puerto de Gibraltar, frente a Westview Park. Está aprobado, los trabajos han empezado y el plan es construir más de 2.000 viviendas asequibles.
+Westview es un nuevo relleno de unos 47.000 m² dentro del puerto de Gibraltar, frente a Westview Park. Está aprobado, los trabajos han empezado y el plan es construir más de 2.100 viviendas asequibles.
 
 El Gobierno de Gibraltar suele llamarlo relleno de Westside. Aquí usamos Westview para no confundirlo con el [Westside de 1989](@H), que queda justo detrás.
 
@@ -477,17 +512,17 @@ El Gobierno de Gibraltar suele llamarlo relleno de Westside. Aquí usamos Westvi
 | Inicio de los trabajos | 21 de septiembre de 2026 |
 | Coste del relleno | 59 millones de libras, a cargo del Gobierno |
 | Plazo para crear el terreno | Unos 18 meses |
-| Viviendas | 2.300 anunciadas en agosto de 2026; 2.162 en noviembre |
+| Viviendas | Más de 2.100. En agosto de 2026 eran 2.300 |
 | Inicio de las viviendas | Finales del verano de 2027 |
 | Final de las viviendas | Unos ocho años después |
 
-Fuentes: [actas de urbanismo](~dpc2605), [comunicado del Gobierno](~pr627), [Gibraltar Chronicle](~chron59) y [Euro Weekly News](~ewn).
+Fuentes: [actas de urbanismo](~dpc2605), comunicados del Gobierno de Gibraltar de [agosto](~pr627) y [noviembre](~pr887), y el [Gibraltar Chronicle](~chron59).
 
-La construcción de las viviendas debería empezar antes de que se cumplan esos 18 meses. La primera fase está en la mitad norte.
+El [comunicado de noviembre](~pr887) habla de 2.162 viviendas, pero su propio desglose suma 2.164. La construcción de las viviendas debería empezar antes de que se cumplan los 18 meses previstos para el relleno. La primera fase está en la mitad norte.
 
 ## Para quién serán
 
-El Gobierno dice que todas serán [viviendas asequibles](~pr627) y que ninguna se venderá en el mercado libre. Según Euro Weekly News, 712 de las primeras 1.260 serán pisos para pensionistas.
+El Gobierno dice que todas serán [viviendas asequibles](~pr627) y que ninguna se venderá en el mercado libre. La primera fase tendrá 1.260 viviendas, y [712 de ellas](~pr887) serán pisos para pensionistas.
 
 ## Cómo se hará
 
@@ -554,6 +589,7 @@ title: Vivir en terreno ganado al mar: 4 de cada 10 en Gibraltar
 desc: En 2022, 14.895 personas vivían en las zonas de relleno de Gibraltar, el 40 % de los residentes. Cómo ha cambiado desde 2001 y cómo son sus viviendas.
 short: Quién vive donde antes había mar
 rel: H,O,J,A
+updated: 2026-12-27
 ---
 Unas cuatro de cada diez personas en Gibraltar viven en un distrito levantado donde antes había mar. El censo de 2022 contó 14.895 en las Reclamation Areas, las zonas de relleno, de un total de 37.314 en todas las zonas residenciales.
 
@@ -589,7 +625,7 @@ Así que el 40 % es una estimación de cuánta gente vive en terreno ganado al 
 
 ## Qué puede cambiar la proporción
 
-Hay más de 2.000 viviendas previstas en el terreno nuevo de [Westview](@J), y 296 en terreno ya ganado al mar en [Victoria Keys](@K). Si se construyen, la proporción debería volver a subir.
+Hay más de 2.100 viviendas previstas en el terreno nuevo de [Westview](@J), y 296 en terreno ya ganado al mar en [Victoria Keys](@K). Si se construyen, la proporción debería volver a subir.
 === M
 title: El astillero de Gibraltar: el primer gran relleno
 desc: Entre la década de 1890 y 1906, el Almirantazgo británico ganó al mar al menos 20 hectáreas. La mayor parte del trabajo la hicieron obreros españoles.

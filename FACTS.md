@@ -88,6 +88,14 @@ On every projection screen and card, the site labels the moment "Hypothetical pr
 - Cada pantalla y tarjeta de la proyección dice «Proyección hipotética», indica si la comparación es «En superficie» o «En el mapa», y añade «Proyección ilustrativa, no una predicción geográfica».
 - Las cifras de la historia y sus fuentes son las de la tabla en inglés.
 
+## Wording rules (27 December 2026)
+
+- The 40% and the 272 pitches are growth in **published area**, not a measure of new land.
+- Westview: approved 28 May 2026, site works from 21 September 2026, land not finished. Say **over 2,100 homes**: the November release says 2,162, but its breakdown adds up to 2,164.
+- Victoria Keys: 52,250 m² is new reclamation. The 16,750 m² is land already reclaimed, not an increase on earlier terms.
+- Residents: use the 2022 census (40%). The 2012 figure (42%) is history.
+- Annual Report 2006: entries for 1981 to 2005 add up to 388,991 m², not the printed 389,031.
+
 ## Content pages
 
 The 15 content pages link each figure to its source in the text. `content/gibraltar-reclamation.csv` is the dataset behind the 692,502 m² ledger. Two areas are our own measurements from the 1953 Admiralty chart (runway over water about 120,000 m², land beside the Viaduct about 47,000 m²). They are labelled as estimates and are not in the ledger.

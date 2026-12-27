@@ -215,6 +215,7 @@ title: Method and data: Gibraltar land reclamation figures
 desc: Download the data behind Gibraltar Reclaimed. Every project, area and source, how we do the sums, and what we leave out.
 short: Download the dataset and check our sums
 rel: D,A,F,B
+updated: 2026-12-27
 ---
 Every figure on this site comes from a published source, or from a sum or measurement explained here. This page lists the sources and shows the sums, and you can download the data.
 
@@ -245,9 +246,33 @@ The running total in the government's 2006 table is 40 m² too high from its las
 ## The sums
 
 - **Growth in published area.** 4.856 km² in 1901 to 6.8 km² in 2026 is 40%. The 1901 figure is 1⅞ square miles, converted. [Why that needs care](@D).
-- **Average rate.** That growth works out at 0.27% a year. The [homepage projection](@home) carries the rate forward. It is a thought experiment, not a forecast.
-- **Football pitches.** One pitch is 105 by 68 metres, or 7,140 m².
+- **Football pitches.** One pitch is 105 by 68 metres, or 7,140 m². The growth in published area, 1.944 km², comes to 272 of them, or one every five and a half months on average. It is not a count of new land.
+- **Average rate.** The growth works out at 0.27% a year, compounded.
+- **Residents.** 14,895 of 37,314 people lived in the Reclamation Areas in 2022, which is 40%. In 2012 it was 13,356 of 31,604, or 42%. [More on that](@L).
+- **Planned land.** Westview (47,000 m²) and the new part of Victoria Keys (52,250 m²) come to 99,250 m², about 14 pitches. None of it is in the total above.
 - **Conversions.** One square mile is 2.59 km². One acre is 4,046.86 m². One yard is 0.9144 metres.
+
+## How the homepage projection works
+
+The [homepage](@home) carries the 0.27% forward from 2026. It is a thought experiment, not a forecast, a plan or a territorial claim.
+
+- **The sum.** Each year's area is the year before plus about 0.27%. As a formula: 6.8 × (6.8 ÷ 4.856) to the power of (years since 2026 ÷ 125).
+- **"Bigger than" dates.** The first whole year in which the projected area is larger than the place's published area. La Línea, at 26.67 km², comes out at 2534.
+- **"Reaches" dates.** A different test. We scale up a simplified outline of Gibraltar on a map, from a fixed central point, and note when it covers a place. It covers the centre of La Línea in 2333, two centuries before the areas match.
+- **What it ignores.** Sea depth, geology, flooding, the airport and port, the environment, permission and cost.
+
+## What our labels mean
+
+| Label | Meaning |
+|---|---|
+| Published | Printed by a named source, or worked out from measurements it prints |
+| Our estimate | Measured by us on an old chart, and never added to the total |
+| Reclaimed land | Land already made from the sea |
+| Planned, or as planned | The size in a plan. The finished size may differ |
+| Agreed in outline | Main terms signed. No final contract |
+| Approved | Planning permission granted. It does not mean built |
+| Under way | Work has started. The land may not exist yet |
+| Hypothetical | The projection after 2026 |
 
 ## What we measured ourselves
 
@@ -263,14 +288,18 @@ As a check, we measured the Detached Mole the same way. It came out about 2% sho
 ## What we leave out
 
 - [Varyl Begg Estate](@O), because no area has been published.
-- The North Mole. [Planning papers for the power station](~nmps) say more land was reclaimed there in the 1990s, with no area given. They also list a later project of about 8,500 m². We have not found a finished area for either.
+- The North Mole. [Planning papers for the power station](~nmps) say more land was reclaimed there in the 1990s, with no area given. They also list a later project, given as about 8,500 m² in one place and under 10,000 m² in another. We have not found a finished area for either.
 - The heritage panel figure of about 350,000 m² for [Westside](@H). It appears to cover the same land, but it does not show its working.
 - About 16,750 m² at [Coaling Island](@K), which the government calls already reclaimed. The island appears on the 1953 chart, so some or all of this may be in the dockyard figure.
 - [Eastside](@I) since 2017, until a completed area is published.
 
 ## Spanish municipalities
 
-Areas come from Spain's National Geographic Institute, the [IGN](~ign), in the file revised on 20 October 2025. It lists 8,132 municipalities. The [comparison page](@G) uses the same file.
+Areas come from Spain's National Geographic Institute, the [IGN](~ign), in the file revised on 20 October 2025. It lists 8,132 municipalities, and 388 of them are smaller than 6.8 km². The [comparison page](@G) uses the same file.
+
+Gibraltar's figure is rounded, which matters when a municipality is almost the same size. At 6.75 km² the count would be 384, and at 6.85 km² it would be 394.
+
+These are administrative areas, not built-up ones. For La Línea, Andalusia's own statistics institute gives 19.24 km², not 26.67. We use the IGN throughout so that every comparison has the same basis.
 
 ## Found a mistake?
 
@@ -280,6 +309,7 @@ title: About Gibraltar Reclaimed
 desc: Gibraltar Reclaimed is an independent, non-commercial project about how Gibraltar was built from the sea. How it is made, checked and corrected.
 short: What this is, how we check, and corrections
 rel: E,A,C,D
+updated: 2026-12-27
 ---
 Gibraltar Reclaimed is an independent, non-commercial project about how Gibraltar built itself out into the sea. It is not run for any company. It carries no advertising and sells nothing.
 
@@ -287,7 +317,7 @@ It started with a daft question: [what if Gibraltar never stopped growing?](@hom
 
 ## What is fact and what is not
 
-The [homepage](@home) mixes both, and labels them. Everything up to 2026 is reported fact. Everything after 2026 is a projection at the average rate since 1901, and it is meant to be ridiculous.
+The [homepage](@home) mixes both, and labels them. Up to 2026, it uses published figures. It also has a few planned sizes and sums of our own, and both are marked. Everything after 2026 is a projection at the average rate since 1901, and it is meant to be ridiculous.
 
 The other pages are the factual record. The one exception is the [size comparison](@G), which can also show the projected year.
 
@@ -308,6 +338,9 @@ If something is wrong, write to [hello@gibraltarreclaimed.com](mailto:hello@gibr
 
 **Corrections log**
 
+- **27 December 2026.** We said everything on the homepage up to 2026 was reported fact. Some figures are planned sizes or our own sums, so we now say that.
+- **27 December 2026.** The homepage said Gibraltar had added 272 football pitches. That is the growth in its reported area, not a measure of new land.
+- **27 December 2026.** The homepage named a power station as a reclamation. The reclamation was a separate project beside it, at the North Mole.
 - **24 December 2026.** The homepage used the 2012 census. It now uses the 2022 one.
 - **24 December 2026.** The homepage tied the 652 Varyl Begg homes to 1972. That was the year the contract was awarded. The homes came later. [The full story](@O).
 
@@ -319,6 +352,7 @@ title: Gibraltar size comparison: Monaco and Spain's towns
 desc: Gibraltar is 6.8 km². Compare it with any of Spain's 8,132 municipalities, see the 388 it already beats, and find out how it measures up to Monaco.
 short: Check it against any town in Spain
 rel: D,A,E,home
+updated: 2026-12-27
 ---
 Gibraltar covers 6.8 km². That is three and a bit Monacos, or about half the city of Cádiz. It is also bigger than 388 of Spain's 8,132 municipalities.
 
@@ -361,7 +395,7 @@ Gibraltar had 37,936 usual residents at the [2022 census](~census22).
 
 ## Who is next?
 
-Canovelles, near Barcelona, covers 6.81 km². The approved reclamation at [Westview](@J) would add about 0.047 km², enough to take Gibraltar past Canovelles and several others.
+It is too close to call. Gibraltar's 6.8 km² is a rounded figure, so the true one could be anywhere from 6.75 to just under 6.85. Ten Spanish municipalities fall inside that range, including Canovelles, near Barcelona, at 6.81 km². [What rounding does to the 388](@E).
 
 The [homepage](@home) takes the idea much further than it deserves.
 
@@ -460,11 +494,12 @@ The regional government of Andalusia has said it [does not have the data](~op_en
 Spain also disputes the waters themselves. Our [tracker](@C) sets out both governments' positions.
 === J
 title: Westview reclamation: homes on Gibraltar's harbour
-desc: Gibraltar is reclaiming about 47,000 m² of harbour in front of Westview Park for more than 2,000 affordable homes. The size, cost, dates and objections.
+desc: Gibraltar is reclaiming about 47,000 m² of harbour in front of Westview Park for over 2,100 affordable homes. The size, cost, dates and objections.
 short: 47,000 m² of harbour, for homes
 rel: C,H,K,L
+updated: 2026-12-27
 ---
-Westview is a new reclamation of about 47,000 m² inside Gibraltar's harbour, in front of Westview Park. It is approved, work has begun on site, and the plan is for more than 2,000 affordable homes.
+Westview is a new reclamation of about 47,000 m² inside Gibraltar's harbour, in front of Westview Park. It is approved, work has begun on site, and the plan is for over 2,100 affordable homes.
 
 The government usually calls it the Westside reclamation. We use Westview, to keep it apart from the [Westside of 1989](@H) behind it.
 
@@ -477,17 +512,17 @@ The government usually calls it the Westside reclamation. We use Westview, to ke
 | On site | From 21 September 2026 |
 | Cost of the reclamation | £59m, paid by the government |
 | Time to create the land | About 18 months |
-| Homes | 2,300 announced in August 2026, 2,162 by November |
+| Homes | Over 2,100. The figure in August 2026 was 2,300 |
 | Homes start | Late summer 2027 |
 | Homes finish | About eight years after they start |
 
-Sources: [planning minutes](~dpc2605), [government release](~pr627), [Gibraltar Chronicle](~chron59) and [Euro Weekly News](~ewn).
+Sources: [planning minutes](~dpc2605), government releases from [August](~pr627) and [November](~pr887), and the [Gibraltar Chronicle](~chron59).
 
-Work on the homes is due to start before the 18 months of reclamation are up. The first phase is on the northern half.
+The [November release](~pr887) gives 2,162 homes, but its own breakdown adds up to 2,164. Work on the homes is due to start before the 18 months of reclamation are up. The first phase is on the northern half.
 
 ## Who the homes are for
 
-The government says all of them will be [affordable housing](~pr627), with none sold on the open market. Euro Weekly News reports that 712 of the first 1,260 units will be flats for pensioners.
+The government says all of them will be [affordable housing](~pr627), with none sold on the open market. The first phase is 1,260 homes, and [712 of them](~pr887) will be flats for pensioners.
 
 ## How it will be built
 
@@ -554,6 +589,7 @@ title: Living on reclaimed land: 40% of Gibraltar's residents
 desc: In 2022, 14,895 people lived in Gibraltar's Reclamation Areas, 40% of residents. How that has changed since 2001, and how the homes there differ.
 short: Who lives where the sea used to be
 rel: H,O,J,A
+updated: 2026-12-27
 ---
 About four in ten people in Gibraltar live in a district built on land that used to be sea. The 2022 census counted 14,895 people in the Reclamation Areas, out of 37,314 across all the residential areas.
 
@@ -589,7 +625,7 @@ That makes the 40% an estimate of who lives on reclaimed land. It is the best on
 
 ## What could change the share
 
-More than 2,000 homes are planned on the new land at [Westview](@J), and 296 on existing reclaimed land at [Victoria Keys](@K). If they are built, the share should start climbing again.
+Over 2,100 homes are planned on the new land at [Westview](@J), and 296 on existing reclaimed land at [Victoria Keys](@K). If they are built, the share should start climbing again.
 === M
 title: Gibraltar's dockyard and the land the Navy made
 desc: Between the 1890s and 1906 the Navy took at least 50 acres from the sea for Gibraltar's dockyard. More than 4,000 Spanish workers did most of the building.

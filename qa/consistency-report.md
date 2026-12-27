@@ -1,6 +1,6 @@
 # Data consistency report
 
-Generated 2026-12-24T11:30 UTC by qa/consistency.js. 165 passed, 0 failed.
+Generated 2026-12-27T08:22 UTC by qa/consistency.js. 166 passed, 0 failed.
 
 | Result | Area | Check | Detail |
 |---|---|---|---|
@@ -92,6 +92,7 @@ Generated 2026-12-24T11:30 UTC by qa/consistency.js. 165 passed, 0 failed.
 | PASS | EN = ES | viaduct.note | 652 |
 | PASS | EN = ES | viaduct.card | 652 |
 | PASS | EN = ES | y1989.head | 1989 38 |
+| PASS | EN = ES | y1989.body | 1981 1989 |
 | PASS | EN = ES | y1989.note | 1989 2006 273071 325711 350000 38.25 45.6 |
 | PASS | EN = ES | y1989.card | 1989 38 |
 | PASS | EN = ES | y2017.head | 500 |
@@ -99,7 +100,7 @@ Generated 2026-12-24T11:30 UTC by qa/consistency.js. 165 passed, 0 failed.
 | PASS | EN = ES | y2017.card | 500 |
 | PASS | EN = ES | y2012.body | 14895 2022 |
 | PASS | EN = ES | y2012.note | 13356 14895 2012 2022 31604 37314 39.9 42.3 |
-| PASS | EN = ES | plans.note | 13.9 16750 2019 2026 2026 47000 52250 60000 99250 |
+| PASS | EN = ES | plans.note | 13.9 16750 2019 2026 2026 2026 21 28 47000 52250 60000 99250 |
 | PASS | EN = ES | plans.card | 14 |
 | PASS | EN = ES | league0.head | 388 |
 | PASS | EN = ES | league0.note | 20 2025 388 6.8 8132 |
